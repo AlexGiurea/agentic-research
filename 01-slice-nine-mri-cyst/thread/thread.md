@@ -1,78 +1,62 @@
-# X thread: Slice Nine / vibe researching
+# X thread: Slice Nine / vibe research (version 2)
 
-Backup of the draft sitting in the X composer. Images are in this folder unless a path says otherwise.
+Backup of the draft sitting in the X composer. Cards are built by `v2/make.py`.
 
-**1** — images: 1_hook.png, 7_slice9.png, 2_system.png, 4_crops.png
+**1** (image: v2/1_hook.png)
 
-No lab. No grant. Just me and 28 AI agents.
+I used 28 Claude Fable 5.2 agents to do what I think will be normal by 2027: vibe research.
 
-My friend's MRI was read as 3 herniated discs. A second doctor found a cyst that was missed.
+My friend's MRI was read as 3 herniated discs. A second doctor found a cyst the first read missed.
 
-Would AI have caught it from a phone photo of the screen?
+So I ran a blind study to see if AI could catch it from a phone photo 🧵
 
-I ran a blinded study to find out. I call it vibe researching 🧵
+**2** (image: v2/2_story.png)
 
-**2** — image: 6_slice10.png
+Quick backstory. My friend had weeks of back pain and was told it was three herniated discs. Then a second doctor scrolled one image over on the same scan and spotted a cyst pressing on a nerve.
 
-The setup:
+All I had were two phone photos of that screen, so that's what the AI got too.
 
-28 copies of Claude, each working alone. None knew the answer.
+**3** (image: v2/3_setup.png)
 
-Some got no hint. Some got a small hint. Some got a wrong hint on purpose, to see if they'd be fooled.
+The setup: 28 agents, each working alone with no idea what the answer was. Some got no hint, some got a small one, some got a strong one, and a few got a wrong hint on purpose, because I wanted to see if they'd just agree with me.
 
-A separate AI graded every answer blind, against the radiologist's report.
+A separate agent graded everything blind.
 
-**3** — image: ../showcase/fig/fig3_blind_crop_photo1.png
+**4** (image: v2/4_result1.png)
 
-Result 1:
+The first result surprised me. On the first photo, 19 out of 20 answers pointed at the exact spot where the cyst sits, so they clearly saw it.
 
-On the first photo, 19 of 20 answers pointed at the exact right spot.
+But without a hint, every single reader decided it was probably a normal vein. They could find it, they just couldn't tell what it was.
 
-But with no hint, every reader called it a normal vein.
+**5** (image: v2/5_result2.png)
 
-They saw it. They just couldn't name it.
+Then I gave 6 brand new agents the photo from the next slice over, only 5 mm away, with zero hints.
 
-**4** — image: ../showcase/fig/fig1_two_slices.png
+All 6 called it a cyst and said it was the most likely cause of his pain. Same model, same question, and the only thing I changed was the image.
 
-Result 2:
+**6** (image: v2/6_loaf.png)
 
-I gave 6 fresh agents the next image over, just 5 mm away. No hints at all.
+That's when it clicked for me. An MRI is cut into slices like a loaf of bread. If the knife goes through the raisin you see the whole raisin, and if it lands 5 mm over you only catch the edge.
 
-6 of 6 called it a cyst and picked it as the cause of his pain.
+On that first photo the AI was basically staring at the edge of the raisin.
 
-Same AI. Same question. Different slice.
+**7** (image: v2/7_surprises.png)
 
-**5** — image: 5_hero.png
+Two more things I didn't see coming.
 
-So the limit wasn't the AI's eyes. It was which image it got.
+The wrong hint worked: 2 of the 5 agents who got it followed me to a perfectly healthy disc.
 
-An MRI is sliced like a loaf of bread. Cut through the raisin and you see all of it. Cut 5 mm over and you only catch its edge.
+And teams weren't better than solo agents. The "skeptic" I added sometimes talked the team out of the right answer.
 
-**6** — image: 3_results.png
+**8** (no image)
 
-Two things I didn't expect:
+Now the honest part. This is one patient, one model and one afternoon, so treat it as a pattern worth testing properly and nothing more. It's definitely not medical advice, and the real diagnosis came from doctors before I ran any of this.
 
-1. A confident wrong hint fooled 2 of the 5 agents who got it.
+**9** (image: v2/8_definition.png)
 
-2. Teams didn't beat solo agents. The "skeptic" and "chair" sometimes talked the team out of the right answer.
+This is why I think vibe research is going to be huge. I don't have a lab or a research team. I had a question I cared about, a team of agents to do the legwork, and a design that kept them honest: blind readers, decoy hints and a grader that didn't know who wrote what.
 
-**7**
-
-The honest limits:
-
-One patient. One AI model. One afternoon.
-
-It's a pattern, not proof, and it's not medical advice. The real diagnosis came from doctors, before I ran any of this.
-
-**8**
-
-That's what I mean by vibe researching:
-
-You bring the question. A team of AI agents does the legwork. You keep it honest with blind tests, decoys and a grader.
-
-You don't need a lab to ask a real question anymore. You need curiosity and an afternoon.
-
-**9** — image: 8_paper.jpg
+**10** (image: 8_paper.jpg)
 
 Everything is open to explore:
 
