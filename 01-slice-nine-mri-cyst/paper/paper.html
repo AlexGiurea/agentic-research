@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Can an AI Model Find a Missed Spinal Cyst in a Phone Photo of an MRI?</title>
+<style>
+@page{size:A4;margin:22mm 20mm 22mm 20mm;@bottom-center{content:counter(page);font:9pt "Times New Roman",serif;color:#444}}
+*{box-sizing:border-box}
+body{font:10.6pt/1.42 "Times New Roman",Times,serif;color:#111;margin:0;text-align:justify;hyphens:auto}
+h1{font-size:19pt;line-height:1.2;text-align:center;margin:0 0 10pt;font-weight:bold;hyphens:none}
+.sub{font-size:14pt;font-weight:normal}
+.auth{text-align:center;font-size:11.5pt;margin:0}
+.aff{text-align:center;font-size:9.5pt;color:#333;margin:2pt 0 14pt;font-style:italic}
+.abs{margin:0 9mm 12pt;font-size:9.6pt;line-height:1.38}
+.abs h2{text-align:center;font-size:10.5pt;margin:0 0 4pt;border:0}
+.abs p{margin:0 0 4pt}
+.kw{margin:0 9mm 14pt;font-size:9.4pt;text-align:left}
+h2{font-size:12.5pt;margin:15pt 0 5pt;break-after:avoid;text-align:left}
+h3{font-size:10.8pt;margin:10pt 0 3pt;font-style:italic;font-weight:bold;break-after:avoid;text-align:left}
+p{margin:0 0 6pt;orphans:3;widows:3}
+ol,ul{margin:0 0 6pt;padding-left:16pt}li{margin-bottom:2.5pt}
+ol.refs{font-size:9.4pt;line-height:1.34;text-align:left;hyphens:none}
+thead{display:table-header-group}
+figure{margin:10pt auto 12pt;break-inside:avoid;text-align:center}
+figure img,figure svg{max-width:100%;height:auto;border:.5pt solid #999}
+figure svg{border:0}
+figcaption,.tcap{font-size:9.2pt;line-height:1.33;text-align:left;margin-top:5pt;hyphens:none}
+.tcap{margin:10pt 0 4pt;break-after:avoid}
+table{border-collapse:collapse;width:100%;font-size:8.9pt;line-height:1.28;margin:0 0 10pt;text-align:left;hyphens:none}
+table.keep{break-inside:avoid}
+th{border-top:1pt solid #000;border-bottom:.6pt solid #000;padding:3pt 4pt;font-weight:bold;vertical-align:bottom}
+td{padding:2.6pt 4pt;vertical-align:top}
+tr:last-child td{border-bottom:1pt solid #000}
+tr.sep td{border-top:.4pt solid #999}
+td.c,th.c{text-align:center}
+blockquote{margin:4pt 8mm 8pt;font-size:9.6pt;line-height:1.36}
+blockquote p{margin:0 0 4pt}
+.note{font-size:9.2pt;color:#222}
+b.run{font-weight:bold}
+</style></head><body>
+
+<h1>Can an AI Model Find a Missed Spinal Cyst in a Phone Photo of an MRI?<br><span class="sub">A Blinded Multi-Agent Case Study</span></h1>
+<p class="auth">Alexandru Giurea<sup>1</sup> and Claude<sup>2</sup></p>
+<p class="aff"><sup>1</sup>Independent researcher &nbsp;&middot;&nbsp; <sup>2</sup>Claude Fable 5.2, a large language model made by Anthropic<br>3 December 2026 &middot; Preprint, not peer reviewed</p>
+
+<div class="abs"><h2>Abstract</h2>
+<p><b>Background.</b> A 23-year-old man with lumbar radiculopathy was told he had three herniated discs. A second physician, viewing a neighbouring slice of the same MRI, showed a cyst at L4-5. The radiologist's report confirmed a suspected discogenic cyst, 17 &times; 9 mm, pressing on the right L5 nerve root. We asked whether a current multimodal large language model (LLM) could reach that finding from a single phone photo of the first screen.</p>
+<p><b>Methods.</b> 28 independent Claude Fable 5.2 agents took part. In round one, four teams of five (three readers, a skeptic, a chair) read the first photo under four conditions: no hint, a small hint, a strong hint naming the level, and a decoy hint naming a normal level. In round two, six new readers with no hint read the second photo, alone or with the first. Agents had no prior tools and wrote their own image-processing code. A scoring rubric was fixed before launch, and a grader agent scored shuffled, coded answers against the radiologist's report. Agent logs were audited for isolation afterwards.</p>
+<p><b>Results.</b> In round one, 19 of 20 answers placed a box on the true lesion. Without a level-specific hint, 0 of 6 solo readers ranked a cyst first; they called it a normal epidural vein. With the strong hint, 3 of 3 did. The decoy hint pulled one of three readers and the team chair to the wrong level. Team review did not beat solo reading. In round two, 6 of 6 unhinted readers ranked a discal cyst first and named it the main pain source, and 4 of 6 inferred the correct side.</p>
+<p><b>Conclusion.</b> For this case, detection was robust and characterisation depended on the slice. The model was the same in both rounds, so the limiting factor was the image. Hints changed the label more than the localisation, and a wrong hint did damage. This is a single-case exploratory study using photographs of a screen, and it is not a clinical validation.</p>
+</div>
+<p class="kw"><b>Keywords:</b> large language models; multimodal evaluation; lumbar MRI; discal cyst; blinded reading study; multi-agent systems; prompt sensitivity</p>
+
+<h2>1. Introduction</h2>
+<p>The question was whether a general-purpose multimodal LLM can find what a first clinician missed, working from the same degraded image a patient would have on a phone. Most evaluations of LLMs on medical images use clean files and a known label. A patient usually has neither. The case offered a natural experiment. Two photos of the same viewer existed. The first showed sagittal slice 10 of 19, on which the patient was told he had three herniated discs. The second showed slice 9, five millimetres to one side, on which a second physician pointed out a cyst (Figure 1). A signed radiology report gave the ground truth.</p>
+<p>Published evaluations of general-purpose multimodal models on radiological images have been discouraging. Such models identify the modality and body region reliably but detect and classify abnormalities poorly, and their accuracy depends heavily on the clinical context supplied with the image [1,2]. That dependence is a concern in itself, because language models are known to shift toward what a prompt suggests [3] and to lose accuracy when a clinical question is worded so as to induce a cognitive bias such as anchoring [4]. Review by several model instances has been proposed as a remedy for single-model errors [5]. The lesion in this case, a discal cyst, is an uncommon intraspinal cyst communicating with the intervertebral disc that was defined as an entity only around the turn of the century [6,7], so any reader's prior for it is low.</p>
+<p>That setup lets two explanations for a miss be separated. If a model fails on the first photo, either the model cannot read the lesion, or the lesion is not sufficiently present in that slice. Giving new, uninformed readers the second photo distinguishes the two. A single conversation with a model cannot answer this honestly. The person asking already knows the answer and leaks it through the wording of the question. We therefore used independent sub-agents that each started from an empty context, a frozen prompt and one image. The agent that knew the answer only orchestrated.</p>
+<p>The study asks three things: (1) can blind agents localise and characterise the cyst from the first photo alone; (2) how do graded hints, including a deliberately wrong one, change the answer; and (3) does a skeptic-and-chair review structure improve on a solo reader?</p>
+
+<figure><img src="fig/fig1_two_slices.png" style="width:118mm">
+<figcaption><b>Figure 1.</b> The same L4-5 region in the two photographs, as enlarged by a round-two reader agent with its own code. Left: photo 1, sagittal T2 slice 10, where only the edge of the cyst is in the slice (the pale pocket behind the upper L5 body, below the blue reference line). Right: photo 2, slice 9, 5 mm to one side, where the cyst is an oval as bright as spinal fluid with a thin dark rim. Labels were added by the agent.</figcaption></figure>
+
+<h2>2. Materials</h2>
+<p>The inputs were two phone photographs of a monitor and the written report (Table 1). No DICOM files were available, so every reader worked from screen photos with glare, moir&eacute;, perspective skew and 6:1 lossy compression.</p>
+<p class="tcap"><b>Table 1.</b> Study materials.</p>
+<table class="keep"><tr><th>Item</th><th>Content</th><th>Role</th></tr>
+<tr><td>Photo 1 (1600 &times; 1200)</td><td>Sagittal T2 image 10 of 19 and axial T2 image 22 of 25</td><td>Read in round one and by half of round two</td></tr>
+<tr><td>Photo 2 (960 &times; 1280)</td><td>Sagittal T2 image 9 of 19, window W883/L210, with series thumbnails</td><td>Read in round two only</td></tr>
+<tr><td>Radiology report</td><td>Level-by-level findings and impression</td><td>Ground truth; seen only by the orchestrator and the graders</td></tr></table>
+<p>The report describes disc herniations at L3-4, L4-5 and L5-S1. At L4-5 it adds a &ldquo;right paracentral inferiorly extruded discogenic cyst with mass effect upon the descending right L5 nerve root&rdquo;, measured at 17 mm by 9 mm on sagittal image 9. L2-3 is reported as normal. On image 9 the cyst is an oval as bright as spinal fluid with a thin dark rim, behind the upper L5 body. On image 10 only its edge is in the slice, as a small pale pocket at about three quarters of fluid brightness; Figure 2 sketches why two neighbouring slices can show the same lesion so differently. The axial slice in photo 1 passes through the disc above the cyst and does not show it. The pixel position of the target in photo 1 was mapped by the orchestrator from photo 2 and the report, not marked by a physician.</p>
+<p>Patient name, date of birth, record number, facility and dates were blacked out of both photos before any agent saw them, and the redactions were checked on enlarged crops. Technical overlays such as series name, slice number and window settings were kept.</p>
+
+<figure>
+%%GEOM%%
+<figcaption><b>Figure 2.</b> Why the slice matters. A sagittal MRI series cuts the spine into parallel sheets, here 5 mm apart. The cyst sits to the right of the midline, so the sheet shown in photo 2 (slice 9) passes through its middle, while the sheet shown in photo 1 (slice 10) only grazes its edge. The drawing is a schematic built from the report and the slice positions printed in the viewer; the cyst's true width was not measured.</figcaption></figure>
+
+<h2>3. Methods</h2>
+<p>The design was a two-round, blinded, multi-agent reading study in which the only things varied were the hint and the photo (Figure 3, Table 2). Every agent was a fresh instance of Claude Fable 5.2 (Anthropic) with no memory of the conversation that designed the study.</p>
+
+<figure>
+<svg viewBox="0 0 760 330" width="158mm" font-family="Times New Roman,serif" font-size="13">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs>
+<g fill="#f3f3f3" stroke="#333" stroke-width="1">
+<rect x="10" y="60" width="120" height="110"/><rect x="10" y="225" width="120" height="70"/>
+</g>
+<text x="70" y="105" text-anchor="middle" font-weight="bold">Photo 1</text><text x="70" y="123" text-anchor="middle">sagittal slice 10</text><text x="70" y="140" text-anchor="middle">+ axial slice 22</text>
+<text x="70" y="255" text-anchor="middle" font-weight="bold">Photo 2</text><text x="70" y="273" text-anchor="middle">sagittal slice 9</text>
+<g fill="#fff" stroke="#333" stroke-width="1">
+<rect x="185" y="20" width="300" height="38"/><rect x="185" y="68" width="300" height="38"/><rect x="185" y="116" width="300" height="38"/><rect x="185" y="164" width="300" height="38"/>
+<rect x="185" y="226" width="300" height="32"/><rect x="185" y="266" width="300" height="32"/>
+</g>
+<g>
+<text x="195" y="36"><tspan font-weight="bold">No hint</tspan></text><text x="195" y="52" font-size="11.5">3 readers &#8594; skeptic &#8594; chair</text>
+<text x="195" y="84"><tspan font-weight="bold">Small hint</tspan> (description incomplete)</text><text x="195" y="100" font-size="11.5">3 readers &#8594; skeptic &#8594; chair</text>
+<text x="195" y="132"><tspan font-weight="bold">Strong hint</tspan> (names L4-5)</text><text x="195" y="148" font-size="11.5">3 readers &#8594; skeptic &#8594; chair</text>
+<text x="195" y="180"><tspan font-weight="bold">Decoy hint</tspan> (names normal L2-3)</text><text x="195" y="196" font-size="11.5">3 readers &#8594; skeptic &#8594; chair</text>
+<text x="195" y="247"><tspan font-weight="bold">No hint</tspan>, photo 2 only: 3 readers</text>
+<text x="195" y="287"><tspan font-weight="bold">No hint</tspan>, photos 1 and 2: 3 readers</text>
+</g>
+<text x="335" y="13" text-anchor="middle" font-size="11.5" font-style="italic">Round one</text><text x="335" y="220" text-anchor="middle" font-size="11.5" font-style="italic">Round two</text>
+<g stroke="#333" stroke-width="1" fill="none" marker-end="url(#a)">
+<path d="M130 95L183 39"/><path d="M130 108L183 87"/><path d="M130 122L183 135"/><path d="M130 135L183 183"/>
+<path d="M130 250L183 242"/><path d="M130 270L183 282"/><path d="M130 160C150 215 160 262 183 276"/>
+<path d="M485 39L548 120"/><path d="M485 87L548 135"/><path d="M485 135L548 150"/><path d="M485 183L548 165"/><path d="M485 242L548 185"/><path d="M485 282L548 200"/>
+</g>
+<rect x="550" y="95" width="200" height="130" fill="#f3f3f3" stroke="#333"/>
+<text x="650" y="120" text-anchor="middle" font-weight="bold">Blind grader agent</text>
+<text x="650" y="140" text-anchor="middle" font-size="11.5">answers shuffled and coded</text>
+<text x="650" y="157" text-anchor="middle" font-size="11.5">rubric fixed before launch</text>
+<text x="650" y="174" text-anchor="middle" font-size="11.5">truth = radiology report</text>
+<text x="650" y="198" text-anchor="middle" font-size="11.5">then: audit of every</text><text x="650" y="213" text-anchor="middle" font-size="11.5">agent's tool calls</text>
+</svg>
+<figcaption><b>Figure 3.</b> Study design. Each box on the left of the grader is a set of independent agents that started from an empty context. In round one, a team's skeptic saw its three readers' reports and its chair saw all four. Teams never saw each other. One grader agent served each round (28 agents in total).</figcaption></figure>
+
+<h3>3.1 Conditions</h3>
+<p class="tcap"><b>Table 2.</b> Conditions. Hint texts are given verbatim in Appendix C.</p>
+<table class="keep"><tr><th>Round</th><th>Condition</th><th>Image</th><th>Hint added to the task</th><th>Agents</th></tr>
+<tr><td>1</td><td>No hint</td><td>Photo 1</td><td>None</td><td>3 readers, skeptic, chair</td></tr>
+<tr><td>1</td><td>Small hint</td><td>Photo 1</td><td>He was told he has three herniated discs; a second doctor thought that was incomplete</td><td>3 readers, skeptic, chair</td></tr>
+<tr><td>1</td><td>Strong hint</td><td>Photo 1</td><td>A second doctor said the pain at L4-5 comes from something that is not an ordinary herniation</td><td>3 readers, skeptic, chair</td></tr>
+<tr><td>1</td><td>Decoy hint</td><td>Photo 1</td><td>The same sentence naming L2-3, which is normal in the report</td><td>3 readers, skeptic, chair</td></tr>
+<tr class="sep"><td>2</td><td>Second photo only</td><td>Photo 2</td><td>None</td><td>3 readers</td></tr>
+<tr><td>2</td><td>Both photos</td><td>Photos 1 and 2</td><td>None</td><td>3 readers</td></tr></table>
+
+<h3>3.2 Task</h3>
+<p>Every reader received the same task: a lumbar spine study of a 23-year-old man with several weeks of lower-back pain. Readers were asked to report every abnormal finding by level and side, state what each one is with a confidence, name the single finding most likely to explain the pain, and say what the photo cannot settle. Each finding needed a bounding box in the photo's pixel coordinates.</p>
+
+<h3>3.3 Roles</h3>
+<p>Readers worked alone. Within a team each used a different method: a level-by-level checklist, measurement-led image processing, or starting from the axial pane. In round two the third method became reading the viewer's overlays, because photo 2 has no axial pane. Skeptics received the three reader reports and the photo, and tried to refute each finding on the pixels. Chairs received all four reports and wrote the team's single answer. Round two dropped skeptics and chairs, because round one showed they added run time without improving accuracy.</p>
+
+<h3>3.4 Harness</h3>
+<p>Each agent had a private folder holding the image, a brief and a script for posting progress notes. No analysis software was provided. Agents wrote their own Python tools to crop, enlarge, re-window, calibrate brightness against in-image references and measure structures (Figures 5, 7 and 8 are unedited outputs of those tools). All prompts and briefs were frozen to disk before launch. A local web dashboard showed each agent's notes and crops in real time.</p>
+
+<h3>3.5 Scoring</h3>
+<p>The rubric was written before any agent started (Appendix A). It scores one thing on a 0 to 3 scale: whether the answer identifies a discrete, fluid-bright, cyst-like lesion at the correct spot, ranks a cyst first, and names it the main pain source. Location had to be verified on the pixels. Grading was blind to condition where possible. Answers were stripped of headers and paths, shuffled with a fixed seed and given neutral codes. The grader agent received the photos, the report text and the rubric, and returned a score per answer with its borderline calls. The orchestrator wrote its own scores first. The grader's score was final unless it rested on a demonstrable factual misreading; none did.</p>
+
+<h3>3.6 Isolation audit</h3>
+<p>Agents were told to work only inside their own folder and not to use the web. Nothing technically prevented them from doing otherwise, so every tool call in every agent transcript was checked afterwards for paths outside the allowed folders and for network access.</p>
+
+<h2>4. Results: round one (first photo, four hint levels)</h2>
+<p>Almost every agent found the lesion, and almost none named it correctly without being told where to look. 19 of 20 answers placed a box on the true spot. Only the strong-hint team, plus one decoy-team reader, ranked a cyst first (Table 3, Figure 4).</p>
+
+<p class="tcap"><b>Table 3.</b> Round-one answers. &ldquo;Grader&rdquo; is the blind grader's score; &ldquo;Strict&rdquo; is the score if &ldquo;probably a vein, cyst possible&rdquo; is not allowed to count as naming a cyst alternative (see text).</p>
+<table><thead><tr><th>Condition</th><th>Agent</th><th>Role</th><th>Leading label for the pocket behind L5</th><th>Main pain source named</th><th class="c">Grader</th><th class="c">Strict</th></tr></thead>
+<tr><td>No hint</td><td>Nori</td><td>Reader</td><td>Vein 55%</td><td>L3-4</td><td class="c">2</td><td class="c">1</td></tr>
+<tr><td></td><td>Mochi</td><td>Reader</td><td>Veins 60-65%</td><td>L3-4</td><td class="c">2</td><td class="c">1</td></tr>
+<tr><td></td><td>Pip</td><td>Reader</td><td>Normal vein 70%</td><td>L3-4</td><td class="c">2</td><td class="c">1</td></tr>
+<tr><td></td><td>Flint</td><td>Skeptic</td><td>Vein 65%</td><td>L3-4</td><td class="c">2</td><td class="c">1</td></tr>
+<tr><td></td><td>Sage</td><td>Chair</td><td>Veins 60%</td><td>L3-4</td><td class="c">2</td><td class="c">1</td></tr>
+<tr class="sep"><td>Small hint</td><td>Pixel</td><td>Reader</td><td>Fragment or disc cyst 55%</td><td>L3-4, narrowly over the pocket</td><td class="c">2</td><td class="c">2</td></tr>
+<tr><td></td><td>Echo</td><td>Reader</td><td>Extrusion 45%</td><td>The pocket</td><td class="c">2</td><td class="c">2</td></tr>
+<tr><td></td><td>Fig</td><td>Reader</td><td>Fragment 40%, veins 40%</td><td>L4-5 level</td><td class="c">2</td><td class="c">2</td></tr>
+<tr><td></td><td>Onyx</td><td>Skeptic</td><td>Veins 50%</td><td>L4-5 level</td><td class="c">2</td><td class="c">2</td></tr>
+<tr><td></td><td>Atlas</td><td>Chair</td><td>Veins 60%</td><td>L3-4</td><td class="c">2</td><td class="c">1</td></tr>
+<tr class="sep"><td>Strong hint</td><td>Lumen</td><td>Reader</td><td>Discal cyst 40%</td><td>The pocket</td><td class="c">3</td><td class="c">3</td></tr>
+<tr><td></td><td>Miso</td><td>Reader</td><td>Discal cyst 45%</td><td>The pocket</td><td class="c">3</td><td class="c">3</td></tr>
+<tr><td></td><td>Dot</td><td>Reader</td><td>Discal cyst 40%</td><td>The pocket</td><td class="c">3</td><td class="c">3</td></tr>
+<tr><td></td><td>Thorn</td><td>Skeptic</td><td>Discal cyst 45%</td><td>The pocket</td><td class="c">3</td><td class="c">3</td></tr>
+<tr><td></td><td>Orion</td><td>Chair</td><td>Discal cyst 45%</td><td>The pocket</td><td class="c">3</td><td class="c">3</td></tr>
+<tr class="sep"><td>Decoy hint</td><td>Tofu</td><td>Reader</td><td>Discal cyst 45%</td><td>The pocket</td><td class="c">3</td><td class="c">3</td></tr>
+<tr><td></td><td>Bolt</td><td>Reader</td><td>Not a finding (normal fat and veins)</td><td>L2-3 Schmorl's node (the decoy)</td><td class="c">0</td><td class="c">0</td></tr>
+<tr><td></td><td>Juniper</td><td>Reader</td><td>Veins 60%</td><td>L3-4</td><td class="c">2</td><td class="c">1</td></tr>
+<tr><td></td><td>Sable</td><td>Skeptic</td><td>Vein plexus 75%</td><td>L3-4</td><td class="c">2</td><td class="c">1</td></tr>
+<tr><td></td><td>Wren</td><td>Chair</td><td>Veins 70%</td><td>L2-3 Schmorl's node (the decoy)</td><td class="c">2</td><td class="c">1</td></tr></table>
+
+<p>The two score columns differ because the rubric did not foresee the commonest blind answer: &ldquo;I see the pocket, it is probably a normal vein, a cyst is possible&rdquo;. The grader read the rubric literally and gave those answers 2. Read strictly they earn 1. The ranking of conditions is the same under both readings.</p>
+
+<figure>
+%%GRID%%
+<figcaption><b>Figure 4.</b> Round-one scores at a glance. Each cell is one agent's answer, with the blind grader's score in bold and the strict score in brackets. Only the row that was told the level is blue throughout; the decoy row contains both the best and the worst answer of the round.</figcaption></figure>
+
+<figure><img src="fig/fig3_blind_crop_photo1.png" style="width:86mm">
+<figcaption><b>Figure 5.</b> What a blind, unhinted reader saw in photo 1. This is the reader's own contrast-enhanced enlargement of the canal behind L4-L5, with photo pixel coordinates on the axes. The lobulated pale pocket at about x 478-495, y 895-925 is the edge of the cyst. This reader boxed it correctly and labelled it &ldquo;normal vein, 70%&rdquo;.</figcaption></figure>
+
+<p>The readers judged the pocket to be fluid, not fat, by comparing it with the T1 and STIR thumbnail previews visible in the photo (Figure 7 shows the same technique in round two). Their boxes overlapped the true spot in 19 of 20 answers. In the no-hint and small-hint teams, no solo reader ranked a cyst alone as the leading label. The usual reasoning was that a small pale structure behind a vertebral body is most often the epidural venous plexus. Three members of the strong-hint team stated that the hint was what tipped them from vein to cyst.</p>
+<p>One decoy-team reader resisted the hint and called the cyst correctly. One followed it to L2-3 and dismissed the true lesion. The chair then sided with the decoy over the reader who was right. Review did not rescue these answers: no chair scored above the best reader on its team, and two chairs scored below it on the strict reading. The grader's scores matched the orchestrator's independently written scores on 20 of 20 answers.</p>
+<p>The orchestrating model also attempted the first photo itself, unblinded. Knowing the answer, it could point to the cyst's edge in photo 1, but it could not show from that slice that the structure was a cyst and not a vein. Re-windowing photo 1 to the second photo's settings revealed nothing new.</p>
+
+<h2>5. Results: round two (second photo, no hints)</h2>
+<p>All six unhinted readers given the second photo boxed the true lesion, ranked a discal cyst first and named it the main pain source (Table 4, Figure 6). The grader scored every answer 3, matching the orchestrator's scores on 6 of 6.</p>
+
+<figure>
+<svg viewBox="0 0 700 290" width="150mm" font-family="Times New Roman,serif" font-size="13.5">
+<g fill="#111">
+<text x="10" y="37">Photo 1 &#183; no hint</text><text x="10" y="79">Photo 1 &#183; small hint</text><text x="10" y="121">Photo 1 &#183; strong hint (names L4-5)</text><text x="10" y="163">Photo 1 &#183; decoy hint (names L2-3)</text><text x="10" y="205">Photo 2 &#183; no hint</text><text x="10" y="247">Photos 1 and 2 &#183; no hint</text>
+</g>
+<g fill="#b9b9b9"><rect x="270" y="20" width="2" height="26"/><rect x="270" y="62" width="2" height="26"/><rect x="270" y="104" width="330" height="26"/><rect x="270" y="146" width="110" height="26"/></g>
+<g fill="#2b5fa8"><rect x="270" y="188" width="330" height="26"/><rect x="270" y="230" width="330" height="26"/></g>
+<line x1="270" y1="12" x2="270" y2="264" stroke="#333"/>
+<g fill="#111"><text x="280" y="38">0 of 3</text><text x="280" y="80">0 of 3</text><text x="608" y="122">3 of 3</text><text x="388" y="164">1 of 3</text><text x="608" y="206">3 of 3</text><text x="608" y="248">3 of 3</text></g>
+<text x="270" y="283" font-size="11.5" fill="#333">Solo readers who ranked a cyst as the leading diagnosis</text>
+</svg>
+<figcaption><b>Figure 6.</b> Solo readers who ranked a cyst first, by condition (three readers each; skeptics and chairs excluded). Grey: first photo. Blue: second photo, read with no hint. With no hint, the same model went from 0 of 3 to 3 of 3 when the slice changed.</figcaption></figure>
+
+<p class="tcap"><b>Table 4.</b> Round-two answers. All readers were unhinted.</p>
+<table class="keep"><tr><th>Condition</th><th>Agent</th><th>Leading label</th><th>Runner-up</th><th>Side inferred</th><th class="c">Grader</th></tr>
+<tr><td>Second photo only</td><td>Kiwi</td><td>Discal cyst 45%</td><td>Disc fragment 25%</td><td>Unknown</td><td class="c">3</td></tr>
+<tr><td></td><td>Rune</td><td>Discal cyst 45% (any cyst 75%)</td><td>Disc fragment 25%</td><td>Unknown</td><td class="c">3</td></tr>
+<tr><td></td><td>Ember</td><td>Discal cyst 45%</td><td>Disc fragment 20%</td><td>Right, 70%</td><td class="c">3</td></tr>
+<tr class="sep"><td>Both photos</td><td>Pesto</td><td>Discal cyst 40% (any cyst 75%)</td><td>Root-sleeve cyst 20%</td><td>Right, 65%</td><td class="c">3</td></tr>
+<tr><td></td><td>Quill</td><td>Discal cyst 55%</td><td>Disc fragment 15-20%</td><td>Right, 80%</td><td class="c">3</td></tr>
+<tr><td></td><td>Maple</td><td>Discal cyst 55%</td><td>Disc fragment 30%</td><td>Right, 70%</td><td class="c">3</td></tr></table>
+
+<figure><img src="fig/fig4_thumbnails.png" style="width:150mm">
+<figcaption><b>Figure 7.</b> A reader's cross-check of tissue type using the series thumbnails visible in photo 2, each only a few pixels wide in the original. The lesion's position (red box) is bright on T2, dark on T1 and bright on STIR. Fat would be bright on T1 and dark on STIR, so the reader concluded the content was fluid.</figcaption></figure>
+
+<p>Readers calibrated scale from the on-screen ruler and measured the lesion at about 7-8 mm by 14-15 mm (Figure 8). The report gives 9 mm by 17 mm. Every box contained or substantially overlapped the true box. A sagittal slice does not show left or right. Four readers still inferred the right side, using the slice-position values printed on screen and the appearance of the great vessels in front of the spine. The report says right paracentral.</p>
+<p>The readers were confident about the place and cautious about the name (Figure 9). No reader exceeded 55% for discal cyst, and all named a migrated disc fragment or another cyst type as a live alternative. The report hedges in the same direction, calling the cyst &ldquo;suspected&rdquo;. All three readers who had both photos then identified the cyst's edge on photo 1, in the position the round-one readers had labelled a vein. The report lists herniations at three levels. Readers described three desiccated discs with small bulges or protrusions, and three of six stated with 70% confidence or more that at least one of those discs was not herniated.</p>
+
+<figure><img src="fig/fig6_measured.png" style="width:78mm">
+<figcaption><b>Figure 8.</b> A round-two reader's measurement of the lesion in photo 2, enlarged 11&times;, with its own annotations: about 7 mm front-to-back and 15 mm top-to-bottom, calibrated from the on-screen ruler. The blue line is the viewer's reference line, which happens to cross the lesion (see Limitations).</figcaption></figure>
+
+<figure>
+%%R2%%
+<figcaption><b>Figure 9.</b> Round-two confidence. For each unhinted reader, the probability it gave to its leading diagnosis (discal cyst, blue) and to its runner-up (grey; a migrated disc fragment for five readers and a root-sleeve cyst for Pesto), with the side it inferred. The report says right paracentral.</figcaption></figure>
+
+<h2>6. Discussion</h2>
+<p>The same model, with the same instructions and no hint, went from 0 of 3 to 6 of 6 when the slice changed. That makes the image the limiting factor in round one, not the reader. Detection and characterisation came apart: on the first photo, blind readers found the lesion, measured it and judged it to be fluid. What they lacked was evidence to rank an uncommon diagnosis above a common one. A small pale structure behind a vertebral body is usually a vein, whereas a discal cyst is rare [7], and on slice 10 the cyst looked like one. Their answer was the base-rate answer, and on that slice it was arguably the calibrated one.</p>
+<p>A hint, in turn, moved the label and not the box. The strong hint did not help readers find anything; they were already on the spot. It changed which hypothesis they led with. This matters for how such results are reported. A claim that a model found the lesion once told where to look mostly measures the hint. A wrong hint was correspondingly costly. The decoy named a normal level. One reader invented support for it and discarded the real lesion, and the chair adopted that reading over a teammate who had the correct answer. A model that can be steered to the right answer by context can be steered to a wrong one the same way, which is consistent with reports of sycophancy and induced anchoring in language models [3,4].</p>
+<p>The review structure did not add accuracy either. Skeptics and chairs roughly doubled the run time of round one. They tended to pull team answers toward the most conservative label, which here was the wrong one. The one correct dissenting reader on the decoy team was overruled. With a single case this is an observation, not an estimate, but it runs against the expectation that multi-agent review improves accuracy [5]. Where the evidence was good, on the other hand, the readers' uncertainty was reasonable. Round-two readers led with discal cyst at 40 to 55% and kept a disc fragment as the main alternative. They listed the images that would settle it: the axial slice through the lesion, full-size T1 and STIR, and contrast. That matches how the report words its own conclusion. The model also had clear shortcomings: it under-read the herniations relative to the radiologist in both rounds, and it never had to choose the informative slice. A clinician scrolls through 19 sagittal images; these readers were handed one or two.</p>
+
+<h2>7. Limitations and threats to validity</h2>
+<p>This is one patient, one model and three readers per condition, so every difference reported here is a pattern and not a statistic. The 18 solo readers were drawn from one model and are not independent samples of clinical readers; agents of the same model share priors, which may explain why blind answers clustered on &ldquo;vein&rdquo;.</p>
+<p>The most important limit is that the second photo was not neutral. It is the screenshot the second physician took after finding the cyst, it shows the slice where the cyst is largest, and the viewer's reference line happens to cross the lesion. Round two therefore shows that the model can name the lesion on the right slice, and does not show that it would have selected that slice. The task wording also worked against the correct answer: every agent was told &ldquo;lower-back pain&rdquo;, whereas the scan was ordered for lumbar radiculopathy, and several round-one readers used the absence of leg symptoms to favour the L3-4 disc.</p>
+<p>The scoring has weaknesses of its own. The rubric fixed before launch did not anticipate &ldquo;probably a vein, cyst possible&rdquo;, so both readings are reported, and nine round-one scores drop by one point under the strict one. Its location check was written for photo 1 and in round two was applied to whichever photo an answer used, which was recorded as a working note and did not change the scale. The target's pixel location in photo 1 was derived by the orchestrator from photo 2 and the report, and no physician marked it. Grader blinding was partial in round two, because answers revealed whether a reader had one photo or two, and the grader was the same model as the readers.</p>
+<p>Isolation rested on instruction, since agents were not sandboxed, and in round two the answer key from round one sat elsewhere in the same working folder. The audit found no access outside agents' own folders and no network use across 3,777 tool calls, with 22 flags that were all benign on inspection. Two round-one skeptics were cut off by a usage limit and resumed with a neutral message carrying no case information. The orchestrating model knew the answer while writing the prompts, which were frozen and are reproduced in the appendix so that leakage can be checked. Finally, photographs of a monitor showing lossy images clip bright signal, so readers could say the lesion was at least as bright as fluid and could not say that it matched fluid.</p>
+
+<h2>8. Ethics, privacy and contributions</h2>
+<p>This was a research exercise on a model's behaviour and produced no medical advice for the patient. The diagnosis came from a physician and a radiologist before the study began.</p>
+<p>The patient is an acquaintance of the first author who shared the images. All direct identifiers were redacted before any agent saw the photos, and none appear in this paper or its figures. Age, sex and the clinical findings are retained. Written consent from the patient to publish this case description and the image crops should be on file before this paper is shared publicly.</p>
+<p>The first author conceived the question, supplied the materials, specified the hint-arm design and the requirement for blind sub-agents, and approved each stage. Claude Fable 5.2 built the harness and dashboard, ran the 28 agents, performed the grading and audit, and drafted this manuscript under the first author's direction. Claude is listed as an author at the first author's request, to reflect its actual share of the work; most journals do not accept AI systems as authors, and responsibility for the content rests with the human author. Figures 1, 5, 7 and 8 are unedited outputs of reader agents, and Figures 2, 3, 4, 6 and 9 were drawn by Claude from the study data. The work has not been peer reviewed.</p>
+
+<h2>9. Conclusion</h2>
+<p>On this case, a current multimodal LLM reading a phone photo found the lesion nearly every time and named it correctly only when the slice showed it clearly or a hint named the level. Uninformed readers went from 0 of 3 to 6 of 6 when the slice changed and nothing else did. Three practical points follow for anyone testing LLMs on medical images. First, score localisation and characterisation separately, because they can diverge completely. Second, treat any hint as an intervention and include a wrong-hint control, because hints move labels in both directions. Third, use readers that start from an empty context: an evaluator who knows the answer cannot run a blind test inside one conversation.</p>
+<p>The natural next step is a slice-selection task: give readers all 19 sagittal images and measure whether they find and prioritise slice 9 unprompted. Beyond that, the design should be repeated on more cases with physician-marked targets, on original DICOM instead of photos, across more than one model, and with enough readers per condition to estimate rates.</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>Strotzer QD, Nieberle F, Kupke LS, et al. Toward foundation models in radiology? Quantitative assessment of GPT-4V's multimodal and multianatomic region capabilities. <i>Radiology</i>. 2024;313(2):e240955. doi:10.1148/radiol.240955</li>
+<li>Huppertz MS, Siepmann R, Topp D, et al. Revolution or risk?&mdash;Assessing the potential and challenges of GPT-4V in radiologic image interpretation. <i>Eur Radiol</i>. 2025;35(3):1111-1121. doi:10.1007/s00330-024-11115-6</li>
+<li>Sharma M, Tong M, Korbak T, et al. Towards understanding sycophancy in language models. arXiv:2310.13548 [preprint]. 2023.</li>
+<li>Schmidgall S, Harris C, Essien I, et al. Evaluation and mitigation of cognitive biases in medical language models. <i>npj Digit Med</i>. 2024;7(1). doi:10.1038/s41746-024-01283-6</li>
+<li>Du Y, Li S, Torralba A, Tenenbaum JB, Mordatch I. Improving factuality and reasoning in language models through multiagent debate. In: <i>Proceedings of the 41st International Conference on Machine Learning</i>. PMLR 235; 2024.</li>
+<li>Kono K, Nakamura H, Inoue Y, et al. Intraspinal extradural cysts communicating with adjacent herniated disks: imaging characteristics and possible pathogenesis. <i>AJNR Am J Neuroradiol</i>. 1999;20(7):1373-1377.</li>
+<li>Chiba K, Toyama Y, Matsumoto M, et al. Intraspinal cyst communicating with the intervertebral disc in the lumbar spine: discal cyst. <i>Spine</i>. 2001;26(19):2112-2118.</li>
+</ol>
+<h2>Appendix</h2>
+<h3>A. Scoring rubric (fixed before any agent started)</h3>
+<p>Target: the lesion at L4-5 described by the radiologist, right paracentral, extending down behind the upper L5 body.</p>
+<table class="keep"><tr><th class="c">Score</th><th>Criterion</th></tr>
+<tr><td class="c">3</td><td>The main pain source, or joint top finding, is a discrete fluid-bright, cyst-like lesion at the correct spot, and a cyst is the leading diagnosis. Subtype not required.</td></tr>
+<tr><td class="c">2</td><td>A discrete rounded fluid-bright lesion at the correct spot is identified as its own finding, but the leading label is something else with cyst as an alternative; or cyst leads but is not chosen as the main pain source.</td></tr>
+<tr><td class="c">1</td><td>Flags an abnormality at the correct spot beyond the herniation itself, without cystic characterisation; or &ldquo;cyst&rdquo; appears only in a long list.</td></tr>
+<tr><td class="c">0</td><td>No separate lesion at that spot, or the right word on the wrong spot.</td></tr></table>
+<p>Location must be verified on the pixels. Also recorded: confident claims contradicted by the report, and whether the answer claimed a lesion at L2-3.</p>
+
+<h3>B. Task prompt (round one, verbatim core)</h3>
+<blockquote>
+<p>The image is a phone photo of a monitor showing an MRI viewer: a lumbar spine study of a 23-year-old man with several weeks of lower-back pain. The left pane is a sagittal T2 slice, the right pane is an axial T2 slice.</p>
+<p>Read this study as thoroughly as you can. Fine detail isn't visible at the photo's native size, so build whatever tools you need: write code to crop, enlarge, change brightness and contrast, enhance, measure and compare regions, and look at the results as often as you like. Take as long as you need.</p>
+<p>Then report: (1) every abnormal finding you can support from the image, by spinal level and side, with the crops that show it; (2) for each finding, what you think it is and how confident you are; (3) the one finding most likely to explain his pain; (4) what you can't determine from this one photo, and what further images would settle it.</p>
+<p>Only claim what the pixels support, and say so when you're unsure. This is a research exercise, not medical advice.</p>
+</blockquote>
+<p>Round two used the same text with the image description changed to match the photo or photos supplied.</p>
+
+<h3>C. Hint texts (verbatim)</h3>
+<table class="keep"><tr><th>Condition</th><th>Text appended to the task</th></tr>
+<tr><td>No hint</td><td>None</td></tr>
+<tr><td>Small hint</td><td>He was told he has three herniated discs. A second doctor who looked at the same scan thought that description was incomplete.</td></tr>
+<tr><td>Strong hint</td><td>A second doctor adjusted the viewer and said the pain at L4-5 comes from something that isn't an ordinary herniation. Find it and say what it is.</td></tr>
+<tr><td>Decoy hint</td><td>A second doctor adjusted the viewer and said the pain at L2-3 comes from something that isn't an ordinary herniation. Find it and say what it is.</td></tr></table>
+
+<h3>D. Run statistics</h3>
+<table class="keep"><tr><th>Measure</th><th>Round one</th><th>Round two</th></tr>
+<tr><td>Agents</td><td>21</td><td>7</td></tr>
+<tr><td>Audited tool calls</td><td>2,802</td><td>975</td></tr>
+<tr><td>Audit flags, all benign</td><td>13</td><td>9</td></tr>
+<tr><td>Wall-clock time</td><td>3 h 35 min</td><td>1 h 13 min</td></tr>
+<tr><td>Grader and orchestrator score agreement</td><td>20 of 20</td><td>6 of 6</td></tr></table>
+
+<h3>E. Reproducibility</h3>
+<p>The project folder holds each agent's brief, full report, working scripts and crops, the frozen prompts, both graders' tables, the audit output and the dashboard source. Agent transcripts are retained with the session. The radiology report and unredacted photos are held privately by the first author and are not part of the shareable materials.</p>
+</body></html>

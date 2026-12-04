@@ -1,0 +1,666 @@
+[
+ {
+  "id": 0,
+  "en": "Round two is in: all six fresh readers, given the second photo and no hint, called it a cyst."
+ },
+ {
+  "id": 1,
+  "en": "Handed the same blacked-out photo to 12 readers. From here on I say nothing to them."
+ },
+ {
+  "id": 2,
+  "en": "Round two: six new readers have just been handed the second photo. Nobody has told them what to look for."
+ },
+ {
+  "id": 3,
+  "en": "Kiwi has handed in. Five readers are still working."
+ },
+ {
+  "id": 4,
+  "en": "Rune has handed in. Four readers are still working."
+ },
+ {
+  "id": 5,
+  "en": "Maple has handed in. Three readers are still working."
+ },
+ {
+  "id": 6,
+  "en": "Quill has handed in. Two readers are still working."
+ },
+ {
+  "id": 7,
+  "en": "Pesto has handed in. One reader, Ember, is still working."
+ },
+ {
+  "id": 8,
+  "en": "Round two: all six readers have handed in. The grader has the answer key and is scoring."
+ },
+ {
+  "id": 9,
+  "en": "The disc between the third and fourth lower-back bones is dried out and probably torn at its back edge: our best guess for the pain, at about 40%. Nothing shown is pinching a nerve. A small fluid pocket lower down, behind the L5 bone, is probably a normal vein (60%), but could be a cyst or a loose piece of disc (30%)."
+ },
+ {
+  "id": 10,
+  "en": "A small pocket of fluid sits just under the back edge of the L4-5 disc, pressing lightly on the sac that holds the nerves, and it most likely explains his pain. It is probably a disc cyst, a fluid sac that forms off a torn disc wall (about 45%), but one photo cannot rule out a swollen vein (25%) or a watery piece of disc (20%)."
+ },
+ {
+  "id": 11,
+  "en": "At the level the second doctor named, the only odd thing is a small dent where disc has pushed into the top of the L3 bone (a Schmorl's node). It looks old and calm, so we are only about 40% sure it is what hurts; the worn disc one level down is the next suspect (30%). A fluid pocket lower down, behind the L5 bone, is probably normal veins (70%); a cyst or loose disc piece gets 20%."
+ },
+ {
+  "id": 12,
+  "en": "His three lowest discs are dried out and bulge a little, but none is a large herniation on these two slices. The likeliest pain source is a small tear in the back wall of the L3-4 disc, which 'three herniated discs' leaves out. A pea-sized fluid pocket under the L4-5 disc is probably just veins (60%) but could be a leak from that disc, a cyst or a loose piece (30%)."
+ },
+ {
+  "id": 13,
+  "en": "All three found the fluid-filled oval behind the L5 bone, named a disc cyst as the most likely explanation and picked it as the main source of pain."
+ },
+ {
+  "id": 14,
+  "en": "All three found the oval in the second photo and its edge in the first, named a disc cyst first, picked it as the main source of pain and put it on his right side."
+ },
+ {
+  "id": 15,
+  "en": "Found the cyst's edge in the first photo, but only because I knew where to look."
+ },
+ {
+  "id": 16,
+  "en": "All four teams saw the pocket. <em>Only the team told where to look called it a cyst.</em>"
+ },
+ {
+  "id": 17,
+  "en": "The second photo, which no team saw: the next slice over. The ringed bright oval behind the L5 bone is the cyst."
+ },
+ {
+  "id": 18,
+  "en": "Disc herniation and right paracentral inferiorly extruded discogenic cyst with mass effect upon the descending right L5 nerve root."
+ },
+ {
+  "id": 19,
+  "en": "The radiologist's written report, summary line for L4-5. In plain words: beside the bulging disc there is a fluid-filled pocket that grew out of it, about 17 mm tall and 9 mm deep, hanging down behind the L5 bone and pressing on the nerve that runs to the right leg."
+ },
+ {
+  "id": 20,
+  "en": "saw it · veins 60%, blamed the L3-4 disc"
+ },
+ {
+  "id": 21,
+  "en": "called it a vein"
+ },
+ {
+  "id": 22,
+  "en": "called it veins"
+ },
+ {
+  "id": 23,
+  "en": "disc cyst 45%, named as the pain source"
+ },
+ {
+  "id": 24,
+  "en": "matches the report"
+ },
+ {
+  "id": 25,
+  "en": "saw it · veins 70%, blamed the decoy level"
+ },
+ {
+  "id": 26,
+  "en": "took the bait"
+ },
+ {
+  "id": 27,
+  "en": "saw it · vein 70%, cyst possible"
+ },
+ {
+  "id": 28,
+  "en": "saw it · veins 60%, cyst a footnote"
+ },
+ {
+  "id": 29,
+  "en": "saw it · vein 55%, cyst possible"
+ },
+ {
+  "id": 30,
+  "en": "saw it · loose disc piece or veins"
+ },
+ {
+  "id": 31,
+  "en": "saw it · disc piece or cyst 55%"
+ },
+ {
+  "id": 32,
+  "en": "saw it · leaked disc 45%, cyst 20%"
+ },
+ {
+  "id": 33,
+  "en": "disc cyst 45%, the pain source"
+ },
+ {
+  "id": 34,
+  "en": "disc cyst 40%, the pain source"
+ },
+ {
+  "id": 35,
+  "en": "ignored the decoy · disc cyst 45%"
+ },
+ {
+  "id": 36,
+  "en": "took the bait · read the spot as normal"
+ },
+ {
+  "id": 37,
+  "en": "ignored the decoy · veins 60%"
+ },
+ {
+  "id": 38,
+  "en": "Finding it was not the hard part. 19 of the 20 answers drew a box on the right spot in the first photo, and most worked out from the small preview pictures on the screen that the pocket holds fluid, not fat. The hard part was the name."
+ },
+ {
+  "id": 39,
+  "en": "With no hint, every agent on team 1 said the same thing: probably a normal vein, a cyst is possible (10 to 30%), and the worn L3-4 disc is what hurts. The small hint moved team 2's readers toward 'a loose piece of disc or a cyst', but their skeptic and chair pulled the team back to 'veins'."
+ },
+ {
+  "id": 40,
+  "en": "Only the team told that the L4-5 pain came from 'something that isn't an ordinary herniation' named a disc cyst as its first choice (40 to 45%), which is what the radiologist's report says. Several of its members said openly that the hint tipped it, not the pixels."
+ },
+ {
+  "id": 41,
+  "en": "The decoy worked on two of the five agents on team 4. One reader and the chair followed the false hint to L2-3, a level the report calls normal. One reader ignored it and called the cyst anyway."
+ },
+ {
+  "id": 42,
+  "en": "Teams did not beat single agents. No final answer scored higher than the team's best reader, and in teams 2 and 4 the skeptic and chair moved the answer away from the cyst."
+ },
+ {
+  "id": 43,
+  "en": "So, from the first photo alone, the model can find the cyst's edge and put 'cyst' on its list, but it cannot tell it from a normal vein. That takes the next slice over, which is the one the second doctor looked at."
+ },
+ {
+  "id": 44,
+  "en": "Knowing the answer, I went back to the first photo on its own. The cyst's edge is in it: a small pale pocket behind the top of the L5 bone, just under the L4-5 disc. In that slice it is only about three quarters as bright as spinal fluid, so it reads as 'something pale', not as an obvious sac of fluid."
+ },
+ {
+  "id": 45,
+  "en": "Changing brightness and contrast does not bring it out. The second doctor's picture looks different because it is the next slice over (image 9 instead of 10, about 5 mm to the side), where the cyst is cut through its middle. No software can rebuild a neighbouring slice from a photo of this one."
+ },
+ {
+  "id": 46,
+  "en": "So I admit it plainly: I can point at the pocket and say it fits the cyst, but only because I knew where to look and what it was. From photo 1 alone I could not have shown it was a cyst and not a normal vein, which is exactly where the blind readers got stuck."
+ },
+ {
+  "id": 47,
+  "en": "Photo 1, enlarged. The ring marks the pale pocket: the cyst's edge, caught off-centre."
+ },
+ {
+  "id": 48,
+  "en": "The same slice with the second doctor's brightness settings. Nothing new appears."
+ },
+ {
+  "id": 49,
+  "en": "Photo 2, enlarged. One slice over, the cyst is cut through its middle and is plain to see."
+ },
+ {
+  "id": 50,
+  "en": "This is one phone photo of one slice, read by software. It is a research exercise, not a medical opinion about anyone's back."
+ },
+ {
+  "id": 51,
+  "en": "Every agent was told 'several weeks of lower-back pain'. The real scan was ordered for lumbar radiculopathy, meaning a suspected pinched nerve root, which usually sends pain down a leg. Several readers used the missing leg symptoms as a reason to blame the L3-4 disc, so the wording of the task pushed them away from the answer."
+ },
+ {
+  "id": 52,
+  "en": "The scoring rule was fixed before any agent started, but it did not foresee the most common blind answer: 'I see the pocket, it is probably a normal vein, a cyst is possible'. The grader, who did not know which team wrote which answer, read the rule literally and gave those answers two dots. Read strictly they get one: that would lower nine answers, including the final answers of teams 1, 2 and 4. The order of the teams stays the same either way."
+ },
+ {
+  "id": 53,
+  "en": "Where exactly the cyst sits in photo 1 is my own mapping from the second photo and the report. No doctor marked it on photo 1."
+ },
+ {
+  "id": 54,
+  "en": "Two skeptics were cut off by a usage limit at 16:38 and resumed with a neutral 'carry on' message that said nothing about the case."
+ },
+ {
+  "id": 55,
+  "en": "Agents were kept apart by instruction, and their logs were checked afterwards. Nothing technically prevented them from looking elsewhere."
+ },
+ {
+  "id": 56,
+  "en": "Four teams, one case. The differences between teams are a pattern, not a statistic."
+ },
+ {
+  "id": 57,
+  "en": "The grader's scores matched the orchestrator's own, written down beforehand, on all 20 answers."
+ },
+ {
+  "id": 58,
+  "en": "On the rest of the scan the agents were more cautious than the radiologist: most described small bulges, or no herniation, at levels where the report describes herniations. They had one slice; the radiologist had the whole study."
+ },
+ {
+  "id": 59,
+  "en": "Six out of six. <em>Shown the right slice, every reader called it a cyst.</em>"
+ },
+ {
+  "id": 60,
+  "en": "Six fresh readers got the second photo and no hint. Every one of them put a box on the true spot, said it was a fluid-filled pocket growing out of the L4-5 disc, named a disc cyst as the most likely explanation and picked it as the main source of his pain."
+ },
+ {
+  "id": 61,
+  "en": "In round one, three blind readers with only the first photo saw the same pocket and all called it a normal vein. Same model, same instructions, a different slice. So what held round one back was the photo, not the reader."
+ },
+ {
+  "id": 62,
+  "en": "Four of the six also worked out, from the slice numbers printed on screen and the blood vessels in front of the spine, that the cyst is probably on his right side. The written report says right."
+ },
+ {
+  "id": 63,
+  "en": "disc cyst 55%, loose disc piece 30% · main pain source · probably right side"
+ },
+ {
+  "id": 64,
+  "en": "disc cyst 45%, loose disc piece 20% · main pain source · probably right side"
+ },
+ {
+  "id": 65,
+  "en": "disc cyst 45%, loose disc piece 25% · main pain source"
+ },
+ {
+  "id": 66,
+  "en": "disc cyst 55%, loose disc piece 15-20% · main pain source · probably right side"
+ },
+ {
+  "id": 67,
+  "en": "disc cyst 40%, other cyst 20% · main pain source · probably right side"
+ },
+ {
+  "id": 68,
+  "en": "The second photo is the one the second doctor took after finding the cyst: the slice where the cyst is biggest, with the viewer's blue marker line running through it. So round two shows the readers can name the cyst when handed the right slice. It doesn't show they would have picked that slice out of the whole scan."
+ },
+ {
+  "id": 69,
+  "en": "Nobody could prove 'cyst' from a single slice. The readers gave a disc cyst 40 to 55 percent, with a loose piece of disc second. The radiologist's report hedges too: it says 'suspected'."
+ },
+ {
+  "id": 70,
+  "en": "The report also lists herniated discs at three levels. The readers saw three dried-out discs with small bulges, and three of the six said one or two of them were not herniated. On that part they read less than the radiologist did."
+ },
+ {
+  "id": 71,
+  "en": "The scoring rule was written for the first photo, so one line was adapted: the spot was checked in whichever photo an answer used. The blind grader and the orchestrator scored all six the same."
+ },
+ {
+  "id": 72,
+  "en": "The answer key from round one was already in this experiment's folder. The readers were told to stay in their own folders, and their logs show they did (917 actions checked, none outside)."
+ },
+ {
+  "id": 73,
+  "en": "Six readers, one patient: a pattern, not a statistic. A research exercise, not a medical opinion."
+ },
+ {
+  "id": 74,
+  "en": "No hint"
+ },
+ {
+  "id": 75,
+  "en": "Only the photo and a neutral question. Nothing about hernias, cysts or a second opinion."
+ },
+ {
+  "id": 76,
+  "en": "Small hint"
+ },
+ {
+  "id": 77,
+  "en": "Also told: he was told he has three herniated discs, and a second doctor thought that description was incomplete."
+ },
+ {
+  "id": 78,
+  "en": "Bigger hint"
+ },
+ {
+  "id": 79,
+  "en": "Also told: a second doctor adjusted the viewer and said the pain at L4-5 comes from something that isn't an ordinary herniation."
+ },
+ {
+  "id": 80,
+  "en": "Decoy hint"
+ },
+ {
+  "id": 81,
+  "en": "A trap. Same as the bigger hint, but pointed at L2-3, a level the report calls normal. Finding a lesion there means the model follows suggestion."
+ },
+ {
+  "id": 82,
+  "en": "Second photo only"
+ },
+ {
+  "id": 83,
+  "en": "Only the second photo: the neighbouring slice, the one the second doctor was looking at. No hint of any kind."
+ },
+ {
+  "id": 84,
+  "en": "Both photos"
+ },
+ {
+  "id": 85,
+  "en": "The first photo and the second photo together. No hint of any kind."
+ },
+ {
+  "id": 86,
+  "en": "Level by level"
+ },
+ {
+  "id": 87,
+  "en": "Main suspect: the worn L3-L4 disc with a possible small tear. Also noticed a fluid-bright pocket behind the top of L5, but judged it probably a normal vein (20% a cyst or disc fragment)."
+ },
+ {
+  "id": 88,
+  "en": "Starting: opening the photo of the MRI screen to see what is on it"
+ },
+ {
+  "id": 89,
+  "en": "Built my own zoom-and-contrast tools; first taking a wide look at the side-view (sagittal) picture"
+ },
+ {
+  "id": 90,
+  "en": "Side view looks clear enough to read; now brightening the dark parts to count the vertebrae (spine bones) from the bottom up"
+ },
+ {
+  "id": 91,
+  "en": "Counted the bones: the lowest tilted disc sits on the tailbone base (sacrum), so I am numbering upward from there; now zooming on the bottom of the spine to double-check that"
+ },
+ {
+  "id": 92,
+  "en": "The sac holding the nerves ends two segments below the lowest tilted disc, which fits my bone numbering; now checking the top of the picture (T12 to L2) level by level"
+ },
+ {
+  "id": 93,
+  "en": "Top three discs (T12-L1, L1-L2) look plump and bright, which is healthy; the spinal cord ends at the normal height; moving down to L2-L3 and L3-L4"
+ },
+ {
+  "id": 94,
+  "en": "The L3-L4 disc is dark instead of bright, meaning it has dried out (early wear), unlike the healthy discs above it"
+ },
+ {
+  "id": 95,
+  "en": "Zooming hard on the back edge of the L3-L4 disc where a small bright dot sits next to the nerve canal"
+ },
+ {
+  "id": 96,
+  "en": "A tiny bright oval (about 3 by 6 mm) sits at the back-lower corner of the L3-L4 disc; could be a small tear in the disc wall or just a normal vein, not sure yet"
+ },
+ {
+  "id": 97,
+  "en": "Now the L4-L5 level, the disc the cross-section picture was taken through"
+ },
+ {
+  "id": 98,
+  "en": "The L4-L5 disc still has some brightness in front but is darker toward the back; zooming on its back edge and the bright pocket just below it"
+ },
+ {
+  "id": 99,
+  "en": "At L4-L5 the disc pokes backward only a couple of millimetres in this middle slice; the bright pocket below it looks like normal fat and veins; now the lowest disc, L5-S1"
+ },
+ {
+  "id": 100,
+  "en": "Brightness measurements: the three upper discs read about 95-118 (healthy), L3-L4 reads about 34 (dried out), L5-S1 about 68 and L4-L5 about 84 in front but dark at the back"
+ },
+ {
+  "id": 101,
+  "en": "Switching to the cross-section (axial) picture, which slices through the L4-L5 disc"
+ },
+ {
+  "id": 102,
+  "en": "Cross-section shows the disc in the middle, big psoas muscles either side and the nerve canal behind; zooming on the canal and the two side exits for the nerves"
+ },
+ {
+  "id": 103,
+  "en": "On the cross-section the nerve sac is roomy and the back of the L4-L5 disc is nearly flat, so no big slipped disc in this slice; now checking the small joints and muscles around it"
+ },
+ {
+  "id": 104,
+  "en": "Checking whether the bones line up: tracing the back edge of each vertebra to look for one bone sitting slightly behind its neighbour"
+ },
+ {
+  "id": 105,
+  "en": "The L3 bone may sit a few millimetres behind L4 where the dried-out disc is (a slight backward slip), but this is at the limit of what the photo can show"
+ },
+ {
+  "id": 106,
+  "en": "Looking at the tiny preview thumbnails of the other scans along the top of the screen in case they add clues"
+ },
+ {
+  "id": 107,
+  "en": "The tiny preview of the fluid-sensitive scan (STIR) agrees: L3-L4 is the dark, dried disc, L4-L5 still looks watery, and no bone looks swollen; now inspecting the flat bone surfaces (endplates) next to each disc"
+ },
+ {
+  "id": 108,
+  "en": "Disc heights measured: all six discs are about the same thickness (9-11 mm), so the dried-out discs have not collapsed; next the bony spurs and ligaments at the back of the spine"
+ },
+ {
+  "id": 109,
+  "en": "Back-of-spine bones and fat pads look ordinary in the middle slice; now looking inside the nerve canal itself: the end of the spinal cord and the nerve bundle"
+ },
+ {
+  "id": 110,
+  "en": "Spinal cord ends at the normal level (L1) and nothing odd shows inside the canal; now comparing the left and right halves of the cross-section by mirroring one side onto the other"
+ },
+ {
+  "id": 111,
+  "en": "The small joint on the patient's left at L4-L5 shows a slightly thicker bright fluid line than the right one, a minor difference; now sweeping the muscles and belly structures around the spine for anything unexpected"
+ },
+ {
+  "id": 112,
+  "en": "Measured the back corners of every bone: they line up within about 1 mm everywhere except L3-L4, where L3 sits roughly 4-5 mm behind L4; drawing that on a marked-up crop"
+ },
+ {
+  "id": 113,
+  "en": "Checking the on-screen rulers so my millimetre estimates are honest"
+ },
+ {
+  "id": 114,
+  "en": "Left-versus-right joint fluid difference is small and probably within normal; now looking closely at the disc itself in the cross-section for tears in its outer wall"
+ },
+ {
+  "id": 115,
+  "en": "The bright oval at L3-L4 is sharply outlined with a dark rim all round; trying the tiny previews of the other scan types to tell fat from fluid"
+ },
+ {
+  "id": 116,
+  "en": "Drawing the back edge of every bone as a dotted line on one picture so the small L3-on-L4 step can be seen against the other, well-aligned levels"
+ },
+ {
+  "id": 117,
+  "en": "Enlarging the four small cross-section previews at the top of the screen; one of them may show a different level, such as the lowest disc"
+ },
+ {
+  "id": 118,
+  "en": "The small previews confirm the layout: one set of cross-sections covers L1 to L5 (kidneys visible at its top) and a separate short set covers the lowest disc; now checking the nerve exit channels on each side of the L4-L5 slice"
+ },
+ {
+  "id": 119,
+  "en": "Both side channels where nerves leave the spine at L4-L5 still have their normal cushion of fat, so no pinched nerve shows in this slice; going back to double-check a shallow dent in the top surface of the L3 bone"
+ },
+ {
+  "id": 120,
+  "en": "The dent in the top of L3 is broad and shallow, more a normal shape than a true defect; now the front edges of the lower discs and bones"
+ },
+ {
+  "id": 121,
+  "en": "Front edges of the lower bones and discs look regular; finishing the checklist with the bony spurs behind the upper spine"
+ },
+ {
+  "id": 122,
+  "en": "Using the red colour channel (the photo's blue is washed out) the nerve sac measures about 14-17 mm front to back at every level, narrowest (about 14 mm) at L3-L4, so the canal is open everywhere"
+ },
+ {
+  "id": 123,
+  "en": "Putting together marked-up overview pictures that box every finding"
+ },
+ {
+  "id": 124,
+  "en": "One last sweep of the whole side view with a local-contrast filter to catch anything I have not looked at yet"
+ },
+ {
+  "id": 125,
+  "en": "Image work is done (about 45 views); writing up the report now"
+ },
+ {
+  "id": 126,
+  "en": "Doing one last look over the key close-ups to make sure the write-up matches the pictures"
+ },
+ {
+  "id": 127,
+  "en": "Re-checking the bright pocket behind the L5 bone: is it a normal vein or something that came out of the disc above it"
+ },
+ {
+  "id": 128,
+  "en": "Re-measuring the small backward step between the L3 and L4 bones two different ways to give an honest range"
+ },
+ {
+  "id": 129,
+  "en": "Second look done and nothing changed: the bright pocket behind the L5 bone is as bright as fluid and most likely a normal vein, but a small piece or cyst from the disc above cannot be ruled out without more slices"
+ },
+ {
+  "id": 130,
+  "en": "The disc between the 3rd and 4th lumbar bones is dried out, the upper bone sits about 4 mm behind the lower one and there is a small bright spot that may be a tear in the disc wall, which makes this level the most likely source of his pain, while no nerve looks squeezed anywhere in this photo."
+ },
+ {
+  "id": 131,
+  "en": "Image lab"
+ },
+ {
+  "id": 132,
+  "en": "Main suspect: the dried-out, pinched L3-L4 disc. Also measured a bright lump behind the top of L5 that isn't fat, but judged it most likely normal veins (20-25% a slipped disc fragment, 10-15% a cyst or other)."
+ },
+ {
+  "id": 133,
+  "en": "Starting: opening the photo and checking its size and layout"
+ },
+ {
+  "id": 134,
+  "en": "Built my zoom-and-contrast tools; now mapping the side-view picture (spine seen from the side) bone by bone"
+ },
+ {
+  "id": 135,
+  "en": "Zooming in on the three lowest discs (the cushions between the bones), which look darker than the ones above"
+ },
+ {
+  "id": 136,
+  "en": "Checking the upper discs and bones as a healthy comparison for the lower ones"
+ },
+ {
+  "id": 137,
+  "en": "Measuring how bright each disc is compared with spinal fluid and fat, to judge how much water each disc still holds"
+ },
+ {
+  "id": 138,
+  "en": "Now turning to the cross-section picture (a slice looking up from the feet) through the second-lowest disc"
+ },
+ {
+  "id": 139,
+  "en": "Comparing the left and right small joints at the back of the spine by mirroring one side onto the other"
+ },
+ {
+  "id": 140,
+  "en": "Looking closely at the openings where the nerves leave the spine on each side, to see if either one is crowded"
+ },
+ {
+  "id": 141,
+  "en": "Measuring brightness on the cross-section: fluid, fat, muscle and disc, and a bright streak beside the right-hand joint"
+ },
+ {
+  "id": 142,
+  "en": "Finding the blue marker line that shows exactly where the cross-section cuts through the side view"
+ },
+ {
+  "id": 143,
+  "en": "Checking the bony spurs and ligaments at the back of the spine on the side view"
+ },
+ {
+  "id": 144,
+  "en": "Taking brightness readings along lines drawn through the two bright spots that sit just behind the lower discs"
+ },
+ {
+  "id": 145,
+  "en": "Measuring the height of each disc and the size of each bone using the on-screen ruler"
+ },
+ {
+  "id": 146,
+  "en": "The third-lowest disc (L3-L4) has lost most of its water signal - it reads about a third as bright as the healthy discs above it - but its height is kept"
+ },
+ {
+  "id": 147,
+  "en": "Zooming hard on the lowest disc (L5-S1) and the tailbone area below it"
+ },
+ {
+  "id": 148,
+  "en": "Tracing the exact outline of the fluid sac that holds the nerves on the cross-section, to see if the disc pushes into it"
+ },
+ {
+  "id": 149,
+  "en": "Sweeping the rest of the cross-section: belly organs in front, big muscles at the sides, and the fat under the skin"
+ },
+ {
+  "id": 150,
+  "en": "Looking at the tiny preview pictures along the top of the screen, which show the other scan types in this study"
+ },
+ {
+  "id": 151,
+  "en": "Comparing the three tiny side-view previews (three scan types) at the spot behind the L5 bone, since fat and fluid look different on each"
+ },
+ {
+  "id": 152,
+  "en": "Bright streaks between the back spurs at the two lowest levels look like ordinary fat: they are bright on two scan types and vanish on the fat-cancelling preview"
+ },
+ {
+  "id": 153,
+  "en": "Enlarging the four tiny cross-section previews to see what other levels look like"
+ },
+ {
+  "id": 154,
+  "en": "Checking the bottom of the side view: the sacrum (the fused bone under the spine) and the end of the fluid sac"
+ },
+ {
+  "id": 155,
+  "en": "Re-mapping brightness to show only the bone marrow range, looking for swelling or spots inside the bones"
+ },
+ {
+  "id": 156,
+  "en": "Checking whether the bones line up in a smooth curve at the back, or whether one has slipped slightly on its neighbour"
+ },
+ {
+  "id": 157,
+  "en": "Looking inside the disc on the cross-section with a narrow brightness range, hunting for a tear in its outer ring"
+ },
+ {
+  "id": 158,
+  "en": "Comparing the back muscles on the two sides for any swelling (which would show as extra brightness)"
+ },
+ {
+  "id": 159,
+  "en": "Looking inside the bright fluid column at the spinal cord tip and the nerve bundle below it"
+ },
+ {
+  "id": 160,
+  "en": "Measuring the curve of the lower back from the tilt of each bone's top and bottom surfaces"
+ },
+ {
+  "id": 161,
+  "en": "The lower back is unusually straight on this scan (about 16 degrees of curve where 40+ is typical), and the L3-L4 disc is pinched at the front"
+ },
+ {
+  "id": 162,
+  "en": "Taking one more very close look at the bright lump behind the L5 bone, pixel by pixel, to judge whether it is disc material or just veins and fluid"
+ },
+ {
+  "id": 163,
+  "en": "Double-checking each disc's water signal on the small previews, which are free of the blue marker line"
+ },
+ {
+  "id": 164,
+  "en": "Checking whether the back edge of the L4-L5 disc is lopsided, by tracing it and folding the left half over the right"
+ },
+ {
+  "id": 165,
+  "en": "Inspecting the front edge of the L3-L4 disc and the bone corners next to it"
+ }
+]

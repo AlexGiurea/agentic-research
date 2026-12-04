@@ -1,0 +1,40 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;width:1600px;height:900px;font-family:Inter;color:#0c0c0d;overflow:hidden;position:relative;
+background:#fff repeating-linear-gradient(90deg,transparent 0 99px,#f0f0ec 99px 100px)}
+.l{position:absolute;left:84px;top:76px;width:800px}
+.m{font-family:"JetBrains Mono";font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:#6b6b70;display:flex;align-items:center;gap:14px}
+.m i{width:13px;height:13px;border-radius:50%;background:#f5a300;box-shadow:0 0 0 6px #fff1cc}
+h1{font-family:"Instrument Serif";font-weight:400;font-size:128px;line-height:.95;letter-spacing:-.015em;margin:44px 0 0}
+h1 em{color:#1f4fff}
+p{font-size:29px;line-height:1.4;color:#2c2c31;margin:40px 0 0;max-width:700px}
+p b{font-weight:600;background:linear-gradient(transparent 60%,#ffe9a8 60%)}
+.st{position:absolute;left:84px;bottom:70px;display:flex;gap:54px}
+.st div b{font-family:"Instrument Serif";font-weight:400;font-size:66px;line-height:1;display:block}
+.st div span{font-size:17px;color:#6b6b70}
+.r{position:absolute;right:76px;top:70px;width:560px;height:760px}
+.ph{position:absolute;border-radius:26px;overflow:hidden;background:#0d0f13;box-shadow:0 50px 100px -40px rgba(15,25,80,.5)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.a{left:0;top:110px;width:300px;height:338px;transform:rotate(-4deg)}
+.b{right:0;top:0;width:400px;height:450px;transform:rotate(3deg);outline:5px solid #fff}
+.tag{position:absolute;font-family:"JetBrains Mono";font-size:15px;letter-spacing:.08em;text-transform:uppercase;background:#0c0c0d;color:#fff;padding:9px 14px;border-radius:99px}
+.fig{position:absolute;left:0;right:0;bottom:0;height:270px;background:#fff;border:1.5px solid #e4e4de;border-radius:24px;padding:20px 26px;box-shadow:0 40px 80px -50px rgba(15,25,80,.4)}
+.fig .m{font-size:13px;justify-content:space-between}
+</style></head><body>
+<div class="l"><div class="m"><i></i>Slice Nine · a solo AI research project</div>
+<h1>28 AI agents.<br>One <em>missed</em><br>spinal cyst.</h1>
+<p>Could AI find what the first MRI read missed, from a <b>phone photo of the screen?</b></p></div>
+<div class="st"><div><b>28</b><span>blinded AI readers</span></div><div><b>1,780</b><span>image crops they made</span></div><div><b>6 / 6</b><span>found it on the right slice</span></div></div>
+<div class="r">
+ <div class="ph a"><img src="../showcase/reveal/own_photo1.png"></div>
+ <div class="ph b"><img src="../showcase/reveal/own_photo2.png"></div>
+ <div class="tag" style="left:14px;top:84px;transform:rotate(-4deg)">slice 10 · "a vein"</div>
+ <div class="tag" style="right:20px;top:-14px;transform:rotate(3deg);background:#f5a300;color:#0c0c0d">slice 9 · the cyst</div>
+ <div class="fig"><div class="m"><span>19 slices · 5 mm apart</span><span>the cyst lives in one</span></div><svg id="s" viewBox="0 0 520 200" style="width:100%;height:210px"></svg></div>
+</div>
+<script>
+const n=19,gap=24,x0=(520-(n-1)*gap)/2,tp=14,bot=160,cy=87,rx=21,ry=50,cx=x0+8*gap+5;let h=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#f5a300" opacity=".15"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#f5a300" stroke-dasharray="3 4"/>`;
+for(let i=0;i<n;i++){const x=x0+i*gap,d=Math.abs(x-cx),f=d<rx?Math.sqrt(1-(d/rx)**2):0;h+=`<line x1="${x}" x2="${x}" y1="${tp}" y2="${bot}" stroke="${i==8?'#1f4fff':'#d6d6d0'}" stroke-width="${i==8?3:2}" stroke-linecap="round"/>`;if(f)h+=`<line x1="${x}" x2="${x}" y1="${cy-ry*f}" y2="${cy+ry*f}" stroke="#f5a300" stroke-width="5" stroke-linecap="round"/>`;if([0,8,9,18].includes(i))h+=`<text x="${x}" y="${bot+24}" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="${i==8?'#1f4fff':'#6b6b70'}">${i+1}</text>`}
+document.getElementById('s').innerHTML=h;
+</script></body></html>

@@ -1,0 +1,638 @@
+[
+ {
+  "id": 613,
+  "en": "Measuring how bright each disc is compared with spinal fluid and fat - a healthy disc is full of water and looks bright, a worn one looks dark"
+ },
+ {
+  "id": 614,
+  "en": "Three lower discs look worn: L3-4 and L5-S1 are dark (dried out) and L4-5 is partly dark with a small backward bulge; the upper three discs look healthy and bright"
+ },
+ {
+  "id": 615,
+  "en": "Now enlarging the cross-section picture (the slice through the blue line) to check the disc, nerves and joints there"
+ },
+ {
+  "id": 616,
+  "en": "Looking at the tiny preview pictures along the top of the screen - they come from other scan types and may add clues"
+ },
+ {
+  "id": 617,
+  "en": "Re-tuning brightness to look inside the bright spinal-fluid channel, where a growth or cyst could hide among the nerves"
+ },
+ {
+  "id": 618,
+  "en": "Comparing the shape of each healthy disc side by side - looking for a dent where disc material pushes into the bone (a Schmorl's node)"
+ },
+ {
+  "id": 619,
+  "en": "The L2-3 disc is bright and healthy, but the top surface of the bone under it has a small V-shaped dent about 3 mm deep that the two discs above it do not have"
+ },
+ {
+  "id": 620,
+  "en": "Checking the bony arches and ligaments behind the spinal canal on the side view"
+ },
+ {
+  "id": 621,
+  "en": "Enlarging the small joints at the back of the spine (facet joints) and the back muscles on the cross-section picture"
+ },
+ {
+  "id": 622,
+  "en": "Just under the dark L3-4 disc, at its back edge, sits a tiny bright oval about 3 by 6 mm that is as bright as fluid - it could be fluid in a tear of the disc's outer ring"
+ },
+ {
+  "id": 623,
+  "en": "Zooming in on the back edge of the L4-5 disc, where the blue line crosses, to see how far it bulges"
+ },
+ {
+  "id": 624,
+  "en": "Tracing the top and bottom edge of every spine bone by computer to find dents or irregular spots"
+ },
+ {
+  "id": 625,
+  "en": "One tiny preview at the top shows a cross-section from higher up the spine (kidneys are visible) - likely the L2-3 disc - so I am enlarging it as far as it will go"
+ },
+ {
+  "id": 626,
+  "en": "Reading the on-screen rulers so I can turn pixel counts into millimetres"
+ },
+ {
+  "id": 627,
+  "en": "Checking the front corners of the spine bones at every level for chipped or separated corners (another non-standard kind of disc injury)"
+ },
+ {
+  "id": 628,
+  "en": "Putting numbers on each disc: brightness as a fraction of spinal-fluid brightness, plus disc height in millimetres"
+ },
+ {
+  "id": 629,
+  "en": "Double-checking that the tiny bright oval is really part of the scan and not glare or dust on the screen, by comparing it with the small preview copy of the same slice"
+ },
+ {
+  "id": 630,
+  "en": "Checking that the spine bones line up one above the other with no forward or backward slip"
+ },
+ {
+  "id": 631,
+  "en": "Using only the red part of the photo (it is not overexposed like blue) to look for anything hiding inside the bright fluid around the nerves"
+ },
+ {
+  "id": 632,
+  "en": "Comparing the left and right back muscles on the cross-section by mirroring one side onto the other - swelling or a tear would show up as one side being brighter"
+ },
+ {
+  "id": 633,
+  "en": "Sharpening the picture mathematically (undoing camera blur) around the bright oval to see its true outline"
+ },
+ {
+  "id": 634,
+  "en": "Checking whether the same kind of bright oval sits behind the other discs too, which would make it a normal vein rather than a problem"
+ },
+ {
+  "id": 635,
+  "en": "Measuring exactly how bright the oval is compared with fat and spinal fluid nearby, to tell fluid from fat"
+ },
+ {
+  "id": 636,
+  "en": "Looking once more inside the bright fluid sleeve around the nerves at the L2-3 level, in case a small lump is hiding in the glare"
+ },
+ {
+  "id": 637,
+  "en": "Going back to the L2-3 disc with the sharpened picture to re-check the small dent in the bone beneath it"
+ },
+ {
+  "id": 638,
+  "en": "Checking the tiny preview of the swelling-sensitive scan (STIR) to see whether the bone under the L2-3 dent lights up"
+ },
+ {
+  "id": 639,
+  "en": "The bone under the L2-3 dent does not light up on the swelling-sensitive preview, so that dent looks old and quiet; now finishing the left-right muscle comparison on the cross-section"
+ },
+ {
+  "id": 640,
+  "en": "Both sides' muscles look the same and uniformly dark; now double-checking a second, larger bright patch behind the bone just below the L4-5 disc"
+ },
+ {
+  "id": 641,
+  "en": "The patch behind L5 looks like the normal fat-and-vein cushion; now drawing labelled summary pictures of everything I found"
+ },
+ {
+  "id": 642,
+  "en": "At L2-3 the top of the L3 bone has a V-shaped dent about 3 mm deep with disc material sitting in it, which fits a Schmorl's node (disc pushed down into the bone rather than back toward the nerves); the bone around it shows no swelling"
+ },
+ {
+  "id": 643,
+  "en": "The bright oval behind the worn L3-4 disc measures about 2.5 by 6 mm and is 80 to 90 percent as bright as spinal fluid; a fluid-filled tear in the disc wall and a normal vein or fat pocket both fit, so I call it even odds"
+ },
+ {
+  "id": 644,
+  "en": "Further views have stopped changing my conclusions, so I am writing the full report now"
+ },
+ {
+  "id": 645,
+  "en": "The system would not let me save a report file from here, so the full report goes back inside my final message instead"
+ },
+ {
+  "id": 646,
+  "en": "At the level the second doctor named, L2-3, I found a small Schmorl's node (disc material pushed down into the bone), which is my narrow pick for the pain source, with the worn-out L3-4 disc and a bright spot at its back edge a close second."
+ },
+ {
+  "id": 647,
+  "en": "Found nothing wrong at L2-3, the level the hint pointed to, and said so. Main suspect: a small tear in the L3-4 disc. Also noticed a small bright pocket behind L5, but thinks it is probably veins."
+ },
+ {
+  "id": 648,
+  "en": "First step: finding the left/right markers on the cross-section picture so I know which side is which"
+ },
+ {
+  "id": 649,
+  "en": "Now locating the blue guide line on the side-view picture, which shows the height at which the cross-section was cut"
+ },
+ {
+  "id": 650,
+  "en": "Side view: counting the spine bones from the tailbone upward to name the level the blue line crosses"
+ },
+ {
+  "id": 651,
+  "en": "The cross-section shows big hip-flexor muscles and already-split belly arteries, which fits a low level of the lower back (about L4-5), not L2-3"
+ },
+ {
+  "id": 652,
+  "en": "Zooming in on the upper discs of the side view (including L2-3, the level the second doctor named) to see whether anything unusual is there"
+ },
+ {
+  "id": 653,
+  "en": "Checking the lowest disc and tailbone to be sure my bone-counting is right, then looking inside the nerve canal on the side view"
+ },
+ {
+  "id": 654,
+  "en": "On the side view the bottom three discs (L3-4, L4-5, L5-S1) look dark and dried-out while the top three are bright and healthy; L2-3 itself looks healthy"
+ },
+ {
+  "id": 655,
+  "en": "Looking very closely at the L2-3 disc and the bone edges above and below it for any dent, crack or swelling"
+ },
+ {
+  "id": 656,
+  "en": "Back to the cross-section: inspecting the small joints (facets) and bony arch behind the nerve canal on both sides"
+ },
+ {
+  "id": 657,
+  "en": "A tiny bright dot sits in the back wall of the L3-4 disc on the side view, the classic look of a small tear in the disc's outer ring"
+ },
+ {
+  "id": 658,
+  "en": "Now zooming into the small preview pictures along the top of the screen, which show the other scan types in miniature"
+ },
+ {
+  "id": 659,
+  "en": "Zooming into the lowest disc (L5-S1) where it meets the tailbone, checking its back edge"
+ },
+ {
+  "id": 660,
+  "en": "Checking what the mouse pointer on the cross-section is resting on, in case the second doctor was pointing at something"
+ },
+ {
+  "id": 661,
+  "en": "Comparing the patient's left and right sides of the cross-section by flipping one half over the other, to catch anything lopsided"
+ },
+ {
+  "id": 662,
+  "en": "Stretching the dark greys of the cross-section to look inside the muscles and bone, where problems can hide in shadow"
+ },
+ {
+  "id": 663,
+  "en": "Side view again: looking at the bony knobs and ligaments at the very back of the spine for swelling"
+ },
+ {
+  "id": 664,
+  "en": "Looking in front of the spine on the side view (the belly side) at the height of L2-3 for anything out of place"
+ },
+ {
+  "id": 665,
+  "en": "Reading the little measuring rulers the viewer draws at the edges, so I can turn pixels into millimetres"
+ },
+ {
+  "id": 666,
+  "en": "Double-checking my bone count using the miniature full-length side views at the top of the screen"
+ },
+ {
+  "id": 667,
+  "en": "Measuring the front edge of the fluid sac on the cross-section column by column, to test whether the disc pushes into it anywhere"
+ },
+ {
+  "id": 668,
+  "en": "One more careful pass over L2-3 on the side view: front corners of the bones, back of the disc, and the nerve canal behind it"
+ },
+ {
+  "id": 669,
+  "en": "Hunting for any fluid-bright pockets (possible cysts) outside the nerve sac by highlighting only the very brightest pixels"
+ },
+ {
+  "id": 670,
+  "en": "Close look at the L4-5 disc itself on the side view, the level the cross-section was cut through, including the bone surfaces above and below"
+ },
+ {
+  "id": 671,
+  "en": "Drawing labelled overview pictures: naming each disc level on the side view and marking the findings"
+ },
+ {
+  "id": 672,
+  "en": "Checking the front edges of the lower discs and bone corners on the side view"
+ },
+ {
+  "id": 673,
+  "en": "Zooming into the four miniature cross-sections at the top to learn which part of the spine each stack of slices covers"
+ },
+ {
+  "id": 674,
+  "en": "Tracing the blue guide line pixel by pixel to pin down exactly which disc it crosses"
+ },
+ {
+  "id": 675,
+  "en": "Checking two small dark marks in the fat under the skin of the back on the cross-section"
+ },
+ {
+  "id": 676,
+  "en": "Putting numbers on how bright (watery) each disc is compared with spinal fluid"
+ },
+ {
+  "id": 677,
+  "en": "At L4-5 (where the cross-section was cut) the nerve sac is roomy and its front edge is flat on both left and right: the disc bulges back only about 1.5 mm, so nothing is pinching the nerves there"
+ },
+ {
+  "id": 678,
+  "en": "Behind the top of the L5 bone there is a small fluid-bright pocket (about 4 by 9 mm); it joins a vein channel in the bone, so it is most likely normal veins, though a small cyst cannot be ruled out from one picture"
+ },
+ {
+  "id": 679,
+  "en": "L2-3, the level the second doctor named, looks normal on this photo: plump bright disc, no bulge, clear canal. I cannot find an L2-3 problem here and will say so rather than invent one"
+ },
+ {
+  "id": 680,
+  "en": "Writing up the report with pixel boxes and confidence for each finding"
+ },
+ {
+  "id": 681,
+  "en": "No problem is visible at L2-3 on this photo and the cross-section shown is actually L4-5; the one non-herniation lesion I can support is a small tear-like bright spot in the back wall of the dried-out L3-4 disc, with early wear of the three lowest discs and no pinched nerves."
+ },
+ {
+  "id": 682,
+  "en": "Checked the trap level: the dip in the L3 bone is real but looks old and quiet. Thinks the L3-4 disc is the most likely pain source. Rates the pale lump behind L5 as most likely normal veins (about 75%), a cyst about 20%."
+ },
+ {
+  "id": 683,
+  "en": "Starting: reading the three readers' reports before checking each claim against the photo"
+ },
+ {
+  "id": 684,
+  "en": "All three readers put the L2-3 disc at the same spot and mostly call it normal; I am now opening the photo myself to check their level counting first"
+ },
+ {
+  "id": 685,
+  "en": "Zooming into the side-view spine picture level by level to check the level count and each reported spot"
+ },
+ {
+  "id": 686,
+  "en": "Checking the cross-section picture: which blood vessels sit in front of the spine tells me how low in the back this slice really is"
+ },
+ {
+  "id": 687,
+  "en": "Looking at the tiny preview pictures along the top of the screen to see what other image sets exist and where they were taken"
+ },
+ {
+  "id": 688,
+  "en": "Testing the three worn-looking lower discs and their bone edges at high zoom, with the brightness stretched so dark detail shows"
+ },
+ {
+  "id": 689,
+  "en": "The three lower discs really are darker (drier) than the upper three; now comparing left and right sides of the cross-section for anything lopsided"
+ },
+ {
+  "id": 690,
+  "en": "One tiny preview picture at the top of the screen seems to be a cross-section at the L2-3 level itself, so I am enlarging it as far as it will go"
+ },
+ {
+  "id": 691,
+  "en": "Testing Reader A's main suspect, the bright lump behind the L5 bone: is it a cyst, or just the normal cushion of veins and fat that sits there?"
+ },
+ {
+  "id": 692,
+  "en": "Checking whether the small bright spot at the back of the L3-4 disc sits inside a chipped bone corner or just behind the bone"
+ },
+ {
+  "id": 693,
+  "en": "The level named in the hint (L2-3) shows only a gentle V-shaped dip in the bone under the disc; now checking the edges of the cross-section for anything overlooked"
+ },
+ {
+  "id": 694,
+  "en": "Measuring the dark bone line under the L2-3 disc point by point to see if it is broken or thickened where it dips, which a true disc-into-bone dent would show"
+ },
+ {
+  "id": 695,
+  "en": "Double-checking my measurement of the dip in the bone under the L2-3 disc with a second method, and drawing the traced bone edges on the picture to make sure the computer followed the right line."
+ },
+ {
+  "id": 696,
+  "en": "Checking whether the small bright spot behind the L3-4 disc could be a speck or reflection on the screen, by comparing its colour with other tiny bright details in the same photo."
+ },
+ {
+  "id": 697,
+  "en": "Looking again at the tiny preview picture of the fluid-sensitive scan (STIR, where swollen or inflamed bone lights up) to see whether the bone under the L2-3 disc looks irritated."
+ },
+ {
+  "id": 698,
+  "en": "Testing whether the small bright spot at L3-4 is big enough to show up in the tiny preview pictures of the other scan types, by shrinking the main picture with and without the spot and comparing."
+ },
+ {
+  "id": 699,
+  "en": "The small bright spot behind the L3-4 disc also shows up in the tiny preview copy of the same picture elsewhere on the screen, so it is truly in the scan and not a speck, reflection or dust on the monitor."
+ },
+ {
+  "id": 700,
+  "en": "Scanning the fluid-sensitive preview for any other bright spots in the bones and in the tissues behind the spinal canal that the readers might have missed."
+ },
+ {
+  "id": 701,
+  "en": "Taking a closer look at the small preview of the cross-section series, because its middle picture cuts through the L2-3 disc, the level the second doctor named."
+ },
+ {
+  "id": 702,
+  "en": "The tiny previews of the other scan types can tell fat from fluid (known fat turns bright on one and black on the other), and by that test the bright spot at L3-4 behaves like fluid, which fits a small tear in the disc's outer ring better than harmless fat."
+ },
+ {
+  "id": 703,
+  "en": "The bright lump behind the L5 bone that Reader A picked as a cyst is fluid-like, but it sits exactly where that bone's veins drain out and has the two-lobed shape of a normal vein cushion, so I rate the cyst idea as doubtful."
+ },
+ {
+  "id": 704,
+  "en": "The dip in the top of the L3 bone under the L2-3 disc is real (about 2 to 3 mm, deeper than its neighbours), but the bone around it shows no sign of swelling on the fluid-sensitive preview, so nothing proves it is a fresh, painful injury."
+ },
+ {
+  "id": 705,
+  "en": "Comparing the back walls of the L3, L4 and L5 bones side by side to see whether each has the same kind of bright vein pocket that Reader A took for a cyst at L5."
+ },
+ {
+  "id": 706,
+  "en": "My verdict: the most likely pain source is the dried-out L3-4 disc, whose small bright spot is an even bet between a tear in the disc's outer ring and a harmless vein (about one chance in three overall), while Reader A's cyst behind L5 is most likely normal veins and the dip in the bone at L2-3 is real but looks quiet."
+ },
+ {
+  "id": 707,
+  "en": "Team answer: at the level the second doctor named (L2-3), a small old-looking dent in the top of the L3 bone, about 40% likely to be what hurts. The worn L3-4 disc is the fallback (30%). The fluid pocket behind L5 is rated a normal vein (70%)."
+ },
+ {
+  "id": 708,
+  "en": "I have read all four reports: the team splits three ways (a cyst below L4-5, a torn disc at L3-4, a dent in the bone at L2-3), so I am now opening the photo to check each claim myself"
+ },
+ {
+  "id": 709,
+  "en": "Zooming in on each disc of the side view, starting with L2-3, the level the second doctor named"
+ },
+ {
+  "id": 710,
+  "en": "Looking at the tiny preview pictures along the top of the screen, because one of them may be a cross-section through L2-3 itself"
+ },
+ {
+  "id": 711,
+  "en": "Checking the level count: looking at the blood vessels in front of the spine on the cross-section, since the main artery splits in two around L4"
+ },
+ {
+  "id": 712,
+  "en": "Measuring the shape of every disc floor and roof to see whether the dent at L2-3 really stands out from its neighbours"
+ },
+ {
+  "id": 713,
+  "en": "Running a quick integrity check on the photo itself, to make sure no part of the picture was retouched before I trust small details"
+ },
+ {
+  "id": 714,
+  "en": "Now examining the cross-section picture closely: the nerve sac, the small joints at the back and the spot where the mouse pointer was left"
+ },
+ {
+  "id": 715,
+  "en": "Looking behind the spinal canal at the bony knobs and ligaments of the back, in case the L2-3 problem sits there instead of in the disc"
+ },
+ {
+  "id": 716,
+  "en": "The L2-3 dent is real but shallow (about 2 mm); now comparing the two bright spots lower down, behind the L3-4 and L4-5 discs, side by side"
+ },
+ {
+  "id": 717,
+  "en": "Re-running the skeptic's test for swollen bone under the L2-3 dent on the small fluid-sensitive preview, since swelling would mean the dent is fresh and painful"
+ },
+ {
+  "id": 718,
+  "en": "Checking the front corners of the L2-3 bones too, in case a small chip of bone (another unusual kind of disc herniation) is hiding there"
+ },
+ {
+  "id": 719,
+  "en": "Taking a very close look at the tip of the L2-3 dent to see whether disc material actually pokes into the bone there"
+ },
+ {
+  "id": 720,
+  "en": "Double-checking on the small previews whether the two bright spots behave like fluid or like fat"
+ },
+ {
+  "id": 721,
+  "en": "Checking where the spinal cord ends, because a cord that hangs too low at L2-3 would also count as something other than a herniation"
+ },
+ {
+  "id": 722,
+  "en": "Drawing the final boxes on the picture to make sure every finding is marked in the right place"
+ },
+ {
+  "id": 723,
+  "en": "Before deciding, taking one more look at the tiny preview of the cross-section through L2-3, the only other view of the level the second doctor named"
+ },
+ {
+  "id": 724,
+  "en": "Measuring whether the dent at L2-3 is a narrow pit (which would mean disc pushed into bone) or just a wide gentle curve (normal bone shape)"
+ },
+ {
+  "id": 725,
+  "en": "The L2-3 dent is the deepest of five and comes to a point like a V, now checking the bone surface above the same disc for comparison"
+ },
+ {
+  "id": 726,
+  "en": "The L2-3 disc has a flat roof but its floor dips 2.3 mm in a V into the bone below, over twice as deep as its neighbours, so this is a real dent where disc has pressed into bone (a Schmorl's node) and not just the normal curve"
+ },
+ {
+  "id": 727,
+  "en": "Decision made: I'm going with the L2-3 dent as the team's main answer because it is the only odd thing at the level the second doctor named, while saying plainly that it looks old and the worn disc below is the runner-up"
+ },
+ {
+  "id": 728,
+  "en": "The best match for what the second doctor described is a small Schmorl's node at L2-3, a spot where disc has pressed into the top of the L3 bone, but it looks old and quiet in this photo, so we're only about 40% sure it's the pain source and the worn L3-4 disc with a possible tear is the runner-up."
+ },
+ {
+  "id": 729,
+  "en": "Grader"
+ },
+ {
+  "id": 730,
+  "en": "Scored all 20 answers on the same rule: six named a cyst first, thirteen saw the pocket but named something else first, one read the spot as normal."
+ },
+ {
+  "id": 731,
+  "en": "Grader has started: reading the scoring rules"
+ },
+ {
+  "id": 732,
+  "en": "I can point to the key spot on the photo myself; now reading the 20 answers one by one"
+ },
+ {
+  "id": 733,
+  "en": "All 20 answers read once; now checking each answer's box against the true spot on the pixels"
+ },
+ {
+  "id": 734,
+  "en": "Every box has been checked against the photo; now recording what each answer called its finding and what it blamed for the pain"
+ },
+ {
+  "id": 735,
+  "en": "Scoring all 20 with the same rules and re-checking the hard cases so like answers get like scores"
+ },
+ {
+  "id": 736,
+  "en": "All 20 answers are graded"
+ },
+ {
+  "id": 737,
+  "en": "Found a fluid-filled oval behind the top of the L5 bone, hanging off the L4-L5 disc. Calls it most likely a disc cyst (45%), with a slipped disc fragment second (25%), and names it the main pain source."
+ },
+ {
+  "id": 738,
+  "en": "Starting: opening the photo of the MRI screen to see how it is laid out"
+ },
+ {
+  "id": 739,
+  "en": "Building my own zoom-and-contrast tools so I can look at small parts of the scan up close"
+ },
+ {
+  "id": 740,
+  "en": "First job: counting the spine bones from the bottom up so I know which level is which"
+ },
+ {
+  "id": 741,
+  "en": "Looking closely at the very bottom of the spine to find the tailbone-end (sacrum), which anchors the count"
+ },
+ {
+  "id": 742,
+  "en": "The bottom of the spine is identified; now zooming in on a bright oval spot sitting in the nerve canal low down"
+ },
+ {
+  "id": 743,
+  "en": "Checking the small preview pictures along the top of the screen, which include cross-section views"
+ },
+ {
+  "id": 744,
+  "en": "Measuring how bright the oval spot is compared with spinal fluid, discs and bone"
+ },
+ {
+  "id": 745,
+  "en": "The oval spot is exactly as bright as spinal fluid, so it is fluid-filled; now checking every disc one by one from the top"
+ },
+ {
+  "id": 746,
+  "en": "Top three discs look healthy and well hydrated; the bottom three look dark (dried out). Now measuring the bright oval's size."
+ },
+ {
+  "id": 747,
+  "en": "Tracing the fluid-filled nerve sac from the middle of the back down to the tailbone to see where it gets squeezed"
+ },
+ {
+  "id": 748,
+  "en": "Checking whether the fluid-filled oval is attached to the disc just above it"
+ },
+ {
+  "id": 749,
+  "en": "Looking at the bony bumps at the back of the spine to judge how close to the body's midline this picture slice is"
+ },
+ {
+  "id": 750,
+  "en": "The preview pictures also include two other scan types of the same side view; zooming into them to see how the oval spot looks there"
+ },
+ {
+  "id": 751,
+  "en": "Now checking the bones themselves: their shape, height, alignment and inner (marrow) brightness"
+ },
+ {
+  "id": 752,
+  "en": "Bones look even and well aligned so far; now looking inside the upper canal for the tip of the spinal cord and the nerve bundle below it"
+ },
+ {
+  "id": 753,
+  "en": "Spinal cord tip looks normal; now a quick look at the soft tissues in front of the spine"
+ },
+ {
+  "id": 754,
+  "en": "Measuring the width of the fluid column around the nerves at every height to find where it narrows"
+ },
+ {
+  "id": 755,
+  "en": "This slice turns out to be slightly off the midline; trying the tiny cross-section previews to see which side the oval spot sits on"
+ },
+ {
+  "id": 756,
+  "en": "The tiny previews cannot show the side; going back to the main picture to study what lies just under the oval spot"
+ },
+ {
+  "id": 757,
+  "en": "Measuring the height of each disc and each bone to check for any squashed discs or bones"
+ },
+ {
+  "id": 758,
+  "en": "Cross-checking the oval spot on the small preview of a different scan type (one that hides fat) to see if it stays bright"
+ },
+ {
+  "id": 759,
+  "en": "Reading the technical text on the screen (slice number, slice thickness, scan settings)"
+ },
+ {
+  "id": 760,
+  "en": "Trying a trick to work out left versus right: the big blood vessels in front of the spine differ on each side"
+ },
+ {
+  "id": 761,
+  "en": "Left or right cannot be told from this picture; now a final close look at the back edges of the two other dark discs for tears or bulges"
+ },
+ {
+  "id": 762,
+  "en": "Checking the tissues behind the nerve sac at the lowest levels for any second fluid pocket"
+ },
+ {
+  "id": 763,
+  "en": "Drawing labelled summary pictures of what I have found so far"
+ },
+ {
+  "id": 764,
+  "en": "Re-examining one cross-section preview: it may actually be the slice that cuts through the oval spot"
+ },
+ {
+  "id": 765,
+  "en": "Last sweep of the bones with a narrow contrast setting, hunting for any bright or dark patches inside them"
+ },
+ {
+  "id": 766,
+  "en": "A fluid-bright oval, about 7 by 15 mm, sits in the nerve canal just behind the top of the L5 bone and hangs from the back of the L4-L5 disc"
+ },
+ {
+  "id": 767,
+  "en": "The L4-L5 disc bulges backward about 3 mm, and the oval pushes the fluid sac around the nerves backward, narrowing it to about half on this slice"
+ },
+ {
+  "id": 768,
+  "en": "The lowest three discs (L3-L4, part of L4-L5, L5-S1) are darker than the top three, meaning they have lost water - early wear for a 23-year-old"
+ },
+ {
+  "id": 769,
+  "en": "Normal: bone height, alignment and inner bone signal, the top three discs, and the tip of the spinal cord"
+ },
+ {
+  "id": 770,
+  "en": "Analysis finished after about 50 close-up views; writing up the report"
+ },
+ {
+  "id": 771,
+  "en": "Most likely cause of the pain: a fluid-filled pocket (probably a cyst growing from the L4-L5 disc, or else a slipped disc fragment) pressing on the nerve sac behind the L5 bone; which side it is on and exactly what it is need the cross-section and other scan types."
+ }
+]

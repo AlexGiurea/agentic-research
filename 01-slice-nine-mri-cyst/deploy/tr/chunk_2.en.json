@@ -1,0 +1,606 @@
+[
+ {
+  "id": 311,
+  "en": "Measuring the shape of each vertebra (front height versus back height) and how well the bones line up, to check for slippage or wedging"
+ },
+ {
+  "id": 312,
+  "en": "Checking the lower end of the spinal cord at the top of the picture: where it ends and whether its inside looks even"
+ },
+ {
+  "id": 313,
+  "en": "Comparing the right and left sides of the cross-section by mirroring one side onto the other, to spot anything lopsided near the nerve exits"
+ },
+ {
+  "id": 314,
+  "en": "Building a de-blurring tool: the photo smears small bright spots, so I estimate the blur from a sharp edge and undo it to get truer brightness readings"
+ },
+ {
+  "id": 315,
+  "en": "Putting the findings onto two labelled overview pictures (side view and cross-section) so each one can be checked against the photo"
+ },
+ {
+  "id": 316,
+  "en": "Taking one more close look at the back edge of the lowest disc (L5-S1) to judge whether it really pushes backward"
+ },
+ {
+  "id": 317,
+  "en": "After undoing the photo blur, the tiny spot at L3-4 is as bright as spinal fluid: a fluid-filled tear in the disc wall, about 2 by 4 mm"
+ },
+ {
+  "id": 318,
+  "en": "The blob behind L5 measures about 4-5 mm thick and 10-12 mm tall, almost fluid-bright and gently denting the nerve sac: probably a piece of the L4-5 disc that slid downward, or a small disc cyst, though swollen veins are still possible"
+ },
+ {
+  "id": 319,
+  "en": "Reassuring: the spinal cord ends at the normal height, the canal is roomy at every level, the bones line up and no bone swelling shows on the fat-suppressed preview"
+ },
+ {
+  "id": 320,
+  "en": "Double-checking the blob in the green colour channel alone, then writing the report"
+ },
+ {
+  "id": 321,
+  "en": "Re-checking my key numbers one last time before writing them into the report"
+ },
+ {
+  "id": 322,
+  "en": "Checking whether the muscles on one side of the cross-section are truly brighter, or whether that is just screen glare in the photo"
+ },
+ {
+  "id": 323,
+  "en": "After removing the screen glare the back and hip muscles look the same on both sides; now comparing the two small joints at the back of the spine (facet joints)"
+ },
+ {
+  "id": 324,
+  "en": "Fairness check: does the same bright spot sit just under the back corner of the healthy upper discs too? If so it would be a normal vein, not a tear"
+ },
+ {
+  "id": 325,
+  "en": "The three healthy upper discs have no bright spot under their back corner, but the worn L3-4 and L4-5 discs both do, so these spots look tied to the damaged discs rather than being ordinary veins"
+ },
+ {
+  "id": 326,
+  "en": "With the glare removed, the small joint on the patient's left at L4-5 shows a longer, brighter fluid line than the right one: possibly a little extra joint fluid, but this is a weak sign"
+ },
+ {
+  "id": 327,
+  "en": "Writing the full report now"
+ },
+ {
+  "id": 328,
+  "en": "The system would not let me save the report as a file, so I am handing the full report in directly with my reply"
+ },
+ {
+  "id": 329,
+  "en": "The three lowest discs are dried out with only small bulges; the best explanation for the pain is a fluid-filled tear in the back wall of the L3-4 disc, and a bright 5 by 12 mm blob just under the L4-5 disc could be a slipped piece of disc, a disc cyst or just veins, which the next few cross-section slices would settle."
+ },
+ {
+  "id": 330,
+  "en": "Main suspect: a fluid-bright blob behind the top of L5, probably disc material that leaked from L4-L5 (45%) or a disc cyst (20%); 30% just veins."
+ },
+ {
+  "id": 331,
+  "en": "Starting: opening the photo of the MRI screen to see what is in it"
+ },
+ {
+  "id": 332,
+  "en": "Building my own zoom-and-contrast tools, then starting with the cross-section (axial) picture on the right"
+ },
+ {
+  "id": 333,
+  "en": "The letters on the screen confirm it: on the cross-section the patient's right side is on the left of the picture, front is at the top"
+ },
+ {
+  "id": 334,
+  "en": "Zooming hard into the spinal canal (the tunnel the nerves run through) on the cross-section"
+ },
+ {
+  "id": 335,
+  "en": "Now finding where this cross-section sits on the side view, using the thin blue reference line"
+ },
+ {
+  "id": 336,
+  "en": "On the side view the three lowest discs look dark and dried-out compared with the bright healthy ones above, and two of them push backward toward the nerve sac"
+ },
+ {
+  "id": 337,
+  "en": "Zooming into each of the three dark discs one at a time, starting with the upper one (probably L3-L4)"
+ },
+ {
+  "id": 338,
+  "en": "Checking the tiny preview pictures of the other scan series along the top of the screen for extra clues"
+ },
+ {
+  "id": 339,
+  "en": "The cross-section cuts through the second-lowest disc (L4-L5); now comparing the patient's left and right sides of the nerve canal for any difference"
+ },
+ {
+  "id": 340,
+  "en": "Looking in front of the spine on the cross-section (big blood vessels and the belly side) for anything unexpected"
+ },
+ {
+  "id": 341,
+  "en": "Back on the side view: following the spinal cord down to see where it ends and whether the nerve bundle below looks normal"
+ },
+ {
+  "id": 342,
+  "en": "Checking the bony arches and little joints behind the nerve canal on the side view"
+ },
+ {
+  "id": 343,
+  "en": "Measuring the on-screen rulers so I can turn pixels into millimetres"
+ },
+ {
+  "id": 344,
+  "en": "Two small bright spots sit right behind the worn discs, pressed against the front of the nerve sac - measuring how bright they are compared with spinal fluid and fat"
+ },
+ {
+  "id": 345,
+  "en": "Checking the tailbone end of the nerve sac and the tissue in front of the spine on the side view"
+ },
+ {
+  "id": 346,
+  "en": "Taking the closest possible look at the larger bright spot behind the L5 bone, just below the L4-L5 disc"
+ },
+ {
+  "id": 347,
+  "en": "Comparing the tiny previews of the other scan types (T1 and fat-suppressed) at the same spot, to see whether the bright spot behaves like fat or like fluid"
+ },
+ {
+  "id": 348,
+  "en": "The tiny previews suggest the larger bright spot behind L5 is not plain fat (not bright on the T1 preview, still bright on the fat-suppressed one), so it may be disc material or fluid that has slipped down behind the bone"
+ },
+ {
+  "id": 349,
+  "en": "Tracing the back edge of every vertebra to check that none has slipped forward or backward"
+ },
+ {
+  "id": 350,
+  "en": "Measuring the shape of the lowest lumbar bone (L5) - a wedge-shaped L5 can hint at a hidden stress crack in the bony ring behind it"
+ },
+ {
+  "id": 351,
+  "en": "Putting numbers on how bright each disc is (bright = well hydrated, dark = dried out)"
+ },
+ {
+  "id": 352,
+  "en": "Double-checking the cross-section by flipping it left-to-right and laying the two halves over each other"
+ },
+ {
+  "id": 353,
+  "en": "Now the closest look at the smaller bright spot at the back edge of the L3-L4 disc"
+ },
+ {
+  "id": 354,
+  "en": "The small spot at L3-L4 looks like a textbook tear in the tough outer ring of the disc: a bright dot completely wrapped in dark disc fibres"
+ },
+ {
+  "id": 355,
+  "en": "Measuring the size of the nerve sac on the cross-section to check whether the canal is narrowed"
+ },
+ {
+  "id": 356,
+  "en": "Drawing a labelled map of everything I found on both pictures"
+ },
+ {
+  "id": 357,
+  "en": "Comparing the deep back muscles on the two sides for fatty streaks, which can hint at a long-standing one-sided problem"
+ },
+ {
+  "id": 358,
+  "en": "Last sweep: brightening the dark belly area in front of the spine on the side view to make sure nothing large is hiding there"
+ },
+ {
+  "id": 359,
+  "en": "Redrew the boxes on my evidence pictures so they are easier to see, and now checking them one last time before writing up"
+ },
+ {
+  "id": 360,
+  "en": "Double-checking the bright spot behind the L5 bone by comparing it with the normal fat that sits behind the tailbone just below"
+ },
+ {
+  "id": 361,
+  "en": "Re-measuring the small bright spot at the back of the L3-L4 disc to be sure it sits inside the disc wall and not in the fat behind the bone"
+ },
+ {
+  "id": 362,
+  "en": "Tracing the front wall of the spinal canal row by row to check once more that no bone has slipped backward on the one below"
+ },
+ {
+  "id": 363,
+  "en": "Taking one more careful look at the cross-section picture, comparing the nerve exit tunnels on the patient's right and left sides"
+ },
+ {
+  "id": 364,
+  "en": "Checking the tiny preview pictures of the other scan types again, because fat and fluid look different on them and that helps decide what the bright spot is"
+ },
+ {
+  "id": 365,
+  "en": "On the tiny previews the bright spot stays bright on the fat-cancelling scan and is not bright on the fat-showing scan, so it is unlikely to be plain fat"
+ },
+ {
+  "id": 366,
+  "en": "The three lowest discs are dried out with small bulges, but the description misses a small tear in the L3-L4 disc and, most importantly, a fluid-bright blob behind the L5 bone just under the L4-L5 disc that is probably leaked disc material and my best guess for the pain source, though sharper scan slices are needed to be sure it is not just a normal vein cluster."
+ },
+ {
+  "id": 367,
+  "en": "The lump behind L5 is real, but about as likely to be veins (50%) as a cyst (25%) or loose disc (20%). Narrowly picks the L4-L5 level as the pain source, and adds a missed finding: his lower-back curve is almost flat."
+ },
+ {
+  "id": 368,
+  "en": "Starting: reading the three readers' reports before I check their claims against the picture"
+ },
+ {
+  "id": 369,
+  "en": "All three readers agree on the main points; now opening the picture myself to check each one from scratch"
+ },
+ {
+  "id": 370,
+  "en": "Zooming in on the lower three discs and the two bright spots the readers described"
+ },
+ {
+  "id": 371,
+  "en": "Looking at the tiny preview pictures of the other scan types, which can tell fat from fluid"
+ },
+ {
+  "id": 372,
+  "en": "Measuring how the bones line up at the back, because one reader thought one bone had slipped backward a little"
+ },
+ {
+  "id": 373,
+  "en": "Now checking the cross-section picture: the disc edge, the nerve sac and the small joints at the back"
+ },
+ {
+  "id": 374,
+  "en": "Checking where the spinal cord ends and whether the nerve bundle below it looks normal"
+ },
+ {
+  "id": 375,
+  "en": "Testing a key argument: the readers said the bright lump is brighter than fat, so I am measuring how bright fat really is on this picture"
+ },
+ {
+  "id": 376,
+  "en": "The bright lump below the second-lowest disc is a real structure, and the small preview scans agree it is not plain fat; but fat on this picture is as bright as the lump, so the brightness argument alone was weaker than the readers said"
+ },
+ {
+  "id": 377,
+  "en": "Next I am checking whether one bone really sits behind the next one, as one reader thought"
+ },
+ {
+  "id": 378,
+  "en": "Checking the small dent the readers saw in the top of the third lumbar bone"
+ },
+ {
+  "id": 379,
+  "en": "Looking closely at the back edge of the lowest disc, where the readers disagreed about how much it sticks out"
+ },
+ {
+  "id": 380,
+  "en": "Checking whether the extra brightness in one of the small back joints is real or just screen glare on that side"
+ },
+ {
+  "id": 381,
+  "en": "The preview scans back the readers up: the lump stays bright when fat is switched off, so it is watery tissue, a vein cluster or a cyst, not fat"
+ },
+ {
+  "id": 382,
+  "en": "Opening the readers' own marked-up pictures to check their boxes sit on the right spots"
+ },
+ {
+  "id": 383,
+  "en": "Going over the flat top and bottom surfaces of each bone for dents that everyone might have missed"
+ },
+ {
+  "id": 384,
+  "en": "Sweeping the rest of the side view (top of the picture, back muscles, tailbone area) for anything nobody mentioned"
+ },
+ {
+  "id": 385,
+  "en": "Top of the picture and the tailbone area look normal (spinal cord, the T12-L1 disc and the end of the nerve sac are all fine), so now I am double-checking my own new claim about the wedge-shaped L5 bone before I write up."
+ },
+ {
+  "id": 386,
+  "en": "Correction to my own earlier note: re-measuring the L5 bone properly (corner to corner) gives a back-to-front height ratio of about 0.85, which is normal for L5, so I am withdrawing my 'wedge-shaped L5' flag."
+ },
+ {
+  "id": 387,
+  "en": "Looking closer at the bright lump behind L5: a faint straight line runs through it and its lower end joins the vein channel that leaves the L5 bone, so I am testing whether it is simply a swollen vein layer rather than disc material."
+ },
+ {
+  "id": 388,
+  "en": "Missed by all three readers: the lower spine's normal inward curve is almost flat (about 14 degrees between the top of L1 and the top of the sacrum, where 40 or more is usual lying down); it fits a back held stiff by pain but can also come from lying with the knees raised."
+ },
+ {
+  "id": 389,
+  "en": "The backward step at L3-4 is real at the back corners of the bones (about 5 mm, against about 1 mm at neighbouring levels), but the front corners are offset no more than at the healthy level above, so a true slip is 2 mm at most and the rest is a shorter top of L4 with disc tissue hanging over its corner."
+ },
+ {
+  "id": 390,
+  "en": "The lump behind L5 is real and not fat, but it is no brighter than fat or than the thin normal vein layer behind S1, a faint ligament line runs through it and its lower end meets the vein channel leaving the L5 bone, so swollen veins are about as likely as a cyst or loose disc material."
+ },
+ {
+  "id": 391,
+  "en": "Most of the readers' findings hold, but the L3-4 slip is doubtful, the lump behind L5 is as likely to be a swollen vein layer as disc material, all three missed that the lower spine's curve is almost flat, and my narrow pick for the pain source is the L4-5 level (the bulging disc plus that lump), with the torn L3-4 disc close behind."
+ },
+ {
+  "id": 392,
+  "en": "Team answer: a small tear in the back wall of the dried-out L3-4 disc is the likeliest pain source (about 30%). The fluid pocket under the L4-5 disc comes second (about 20%): probably veins (60%), possibly a leak from that disc such as a cyst (30%)."
+ },
+ {
+  "id": 393,
+  "en": "Chair starting: reading the three readers' reports and the skeptic's report before looking at the scan myself"
+ },
+ {
+  "id": 394,
+  "en": "All four reports read: the team agrees on three worn discs, and splits on a bright lump behind the L5 bone and a bright dot at the L3-4 disc, so I am now looking at the picture myself"
+ },
+ {
+  "id": 395,
+  "en": "Making my own enlarged views of the side-view slice and the cross-section slice"
+ },
+ {
+  "id": 396,
+  "en": "Zooming in on the two disputed bright spots: the dot at the back of the L3-4 disc and the lump behind the L5 bone"
+ },
+ {
+  "id": 397,
+  "en": "Checking the tiny preview pictures of the other scan types, because fat and fluid look different on them and that helps say what the lump is"
+ },
+ {
+  "id": 398,
+  "en": "Now studying the cross-section slice at high zoom: the disc edge, the nerve sac, the small joints at the back and the nerve exits on each side"
+ },
+ {
+  "id": 399,
+  "en": "Looking very closely at the lump behind the L5 bone and the bone corner just above it, pixel by pixel"
+ },
+ {
+  "id": 400,
+  "en": "My own check of the tiny preview pictures agrees with the readers: the lump behind L5 and the dot at L3-4 are not fat, they behave like fluid, slow blood in veins, or watery disc material"
+ },
+ {
+  "id": 401,
+  "en": "Next I am measuring how the bones line up, to test one reader's claim that the L3 bone has slipped slightly backwards on L4"
+ },
+ {
+  "id": 402,
+  "en": "Bone line-up measured: L3 sits only 2 to 3 mm behind L4, too small to be sure it is a real slip; now checking the lowest disc (L5-S1) and the tail bone area"
+ },
+ {
+  "id": 403,
+  "en": "Lowest disc (L5-S1) is dried out but does not stick out measurably on this slice; now going over the cross-section slice for anything the team missed"
+ },
+ {
+  "id": 404,
+  "en": "Double-checking whether the small preview of the side view shows exactly the same slice as the big picture, because that changes how much the previews can tell us about the lump"
+ },
+ {
+  "id": 405,
+  "en": "Traced the fluid sac row by row: the lump behind L5 is a teardrop that is thin near the disc and widest (6.5 mm) just above where the bone's own vein exits, and it pushes the sac back only about 1.5 mm. Now checking the sac depth higher up and the sacrum."
+ },
+ {
+  "id": 406,
+  "en": "The small preview and the big picture do not line up perfectly with my simple mapping (the mismatch drifts from top to bottom), so I am refitting the alignment with a tilt term before trusting any preview reading at the lump."
+ },
+ {
+  "id": 407,
+  "en": "The phone photo is taken at an angle, so the preview pictures are skewed against the big picture; with that corrected the T2 preview matches the big picture closely (same slice, lump present). The team's earlier preview readings at the lump were taken about one preview-pixel off, so I am redoing them."
+ },
+ {
+  "id": 408,
+  "en": "Re-reading the T1 and STIR previews at the lump with the corrected alignment: comparing rows through the lump with the rows just above and below it, so a small alignment error cannot fool me."
+ },
+ {
+  "id": 409,
+  "en": "With the alignment corrected, the previews still say the lump behind L5 is not fat: it is dark on T1 and as bright as spinal fluid on STIR, so it behaves like fluid (veins, a cyst or very watery disc material)."
+ },
+ {
+  "id": 410,
+  "en": "Pixel by pixel, the thin dark line that marks the front wall of the fluid sac runs on faintly through the upper lump, so only its front 3 mm is certainly outside the sac, about the same thickness as the normal vein layer just below it. That makes harmless veins more likely than the readers thought."
+ },
+ {
+  "id": 411,
+  "en": "The bright spot at the back of the L3-4 disc is sealed on every side by black disc-wall tissue, with a black band between it and the spinal fluid: the textbook look of a tear in the disc wall, about 75% sure."
+ },
+ {
+  "id": 412,
+  "en": "Decision: the L3-4 tear is the team's most likely pain source (about 30%), narrowly ahead of the pocket under the L4-5 disc (about 20%), because that pocket now looks more like veins (about 60%) than a leak from the disc (about 30%); cross-section slices through it would settle it."
+ },
+ {
+  "id": 413,
+  "en": "Three dried, slightly bulging lower discs; the likeliest pain source is a small tear in the back wall of the L3-4 disc (a narrow call), and the fluid-like pocket under the L4-5 disc is probably veins but needs the cross-section slices through it to rule out a leak from that disc."
+ },
+ {
+  "id": 414,
+  "en": "Main suspect: a small fluid-bright pocket right under the L4-L5 disc. Reads it as a discal cyst, a fluid sac budding off the disc (45%); a swollen vein 30%, a disc fragment 15%."
+ },
+ {
+  "id": 415,
+  "en": "Starting: opening the photo of the MRI screen to get my bearings"
+ },
+ {
+  "id": 416,
+  "en": "Built a small zoom-and-contrast tool; first cutting out the side-view (sagittal) picture of the spine"
+ },
+ {
+  "id": 417,
+  "en": "Counting the spine bones from the tailbone upward so I know which disc is which"
+ },
+ {
+  "id": 418,
+  "en": "Now cutting out the cross-section (axial) picture, which slices through the spine like a loaf of bread"
+ },
+ {
+  "id": 419,
+  "en": "The lowest disc sits at a sharp angle above the tailbone, so I count upward from there: the blue slice line crosses the L4-5 disc"
+ },
+ {
+  "id": 420,
+  "en": "The top two discs look plump and bright (healthy); moving down to the middle ones"
+ },
+ {
+  "id": 421,
+  "en": "The L3-4 disc (third from the bottom) is dark, meaning it has dried out, and it bulges a little backward"
+ },
+ {
+  "id": 422,
+  "en": "Looking closely at the cross-section: the nerve sac (bright triangle), the two small joints behind it, and the disc in front"
+ },
+ {
+  "id": 423,
+  "en": "Measuring how bright different spots are, to tell fluid from fat from disc material"
+ },
+ {
+  "id": 424,
+  "en": "There is a bright pocket tucked just below the L4-5 disc, between the bone and the nerve sac; zooming in hard on it"
+ },
+ {
+  "id": 425,
+  "en": "Double-checking my bone count using the small preview pictures at the top of the screen"
+ },
+ {
+  "id": 426,
+  "en": "Brightening the dark parts of the cross-section so the bones and joints behind the nerve sac become visible"
+ },
+ {
+  "id": 427,
+  "en": "Checking the back rim of the L4-5 disc on the cross-section for a tear (a bright crack in the dark outer ring)"
+ },
+ {
+  "id": 428,
+  "en": "Now the bony spines and ligaments at the back of the spine, level by level"
+ },
+ {
+  "id": 429,
+  "en": "Following the spinal cord and nerve bundle down the canal to see where the cord ends and whether anything sits inside the fluid"
+ },
+ {
+  "id": 430,
+  "en": "Brightening the whole cross-section to check the muscles and organs around the spine too"
+ },
+ {
+  "id": 431,
+  "en": "Zooming on the very bottom disc and the top of the tailbone to be sure of the level names"
+ },
+ {
+  "id": 432,
+  "en": "Looking inside the back rim of the L4-5 disc on the side view for a bright crack"
+ },
+ {
+  "id": 433,
+  "en": "Checking the area around the mouse pointer left on the cross-section, in case it marks the spot"
+ },
+ {
+  "id": 434,
+  "en": "Looking inside the bright nerve sac on the cross-section to see how the nerve roots are arranged"
+ },
+ {
+  "id": 435,
+  "en": "The tiny preview pictures include two other scan types (T1 and STIR) of the same side view; enlarging them to see whether the bright pocket is fat or fluid"
+ },
+ {
+  "id": 436,
+  "en": "The T1 preview shows bright fat pads behind the nerve sac at several levels, so I am measuring how much room the fat takes versus the fluid sac"
+ },
+ {
+  "id": 437,
+  "en": "Comparing the tiny T2, T1 and STIR previews row by row at the L4-5 level (fat is bright on T1 and dark on STIR; fluid is the opposite)"
+ },
+ {
+  "id": 438,
+  "en": "The previews hint the bright pocket below L4-5 is fluid-like rather than fat; now comparing the two small facet joints side to side on the cross-section"
+ },
+ {
+  "id": 439,
+  "en": "Estimating how blurry the photo is (using the thin blue slice line) so I can sharpen the key area fairly"
+ },
+ {
+  "id": 440,
+  "en": "Stepping back to look at the cross-section the way the doctor left it on screen, without my brightening, to see what stands out"
+ },
+ {
+  "id": 441,
+  "en": "Re-examining the junction between the L4-5 disc and the bright pocket beneath it, pixel by pixel"
+ },
+ {
+  "id": 442,
+  "en": "Checking the front edges and the flat top and bottom surfaces (endplates) of the lower vertebrae for dents or chipped corners"
+ },
+ {
+  "id": 443,
+  "en": "Enlarging the small cross-section previews at the top of the screen, which show other slice levels"
+ },
+ {
+  "id": 444,
+  "en": "Just below the L4-5 disc, in front of the nerve sac, sits a bright fluid-like pocket about 6 by 9 mm that slightly dents the sac; it could be a cyst or a slipped-down piece of disc, or just a large vein"
+ },
+ {
+  "id": 445,
+  "en": "One level up (L3-4) the dried-out disc has a tiny bright dot in its back rim, the classic look of a small tear in the disc wall"
+ },
+ {
+  "id": 446,
+  "en": "Making labelled summary pictures of the side view and cross-section for the report"
+ },
+ {
+  "id": 447,
+  "en": "Drawing labelled boxes on the side view and the cross-section so each finding can be checked against the picture"
+ },
+ {
+  "id": 448,
+  "en": "Measuring how bright each structure is compared with spinal fluid and fat, to judge whether the pocket is fluid"
+ },
+ {
+  "id": 449,
+  "en": "Re-measuring the size of the nerve sac and the fat cushion behind it, on both the side view and the cross-section"
+ },
+ {
+  "id": 450,
+  "en": "The L4-5 disc itself only shows early wear: its back third has lost its water signal and it bulges about a millimetre, with no ordinary slipped disc and no pinched nerve on the cross-section"
+ },
+ {
+  "id": 451,
+  "en": "The lowest disc (L5-S1) is also dried out and thinner at the back, but it does not press on the nerve sac"
+ },
+ {
+  "id": 452,
+  "en": "The fat cushion behind the nerve sac and the small joints at L4-5 measure within normal limits, so I am treating them as side notes"
+ },
+ {
+  "id": 453,
+  "en": "Writing up the full report with a pixel box and a confidence figure for every finding"
+ },
+ {
+  "id": 454,
+  "en": "Most likely cause of the pain: a small fluid-filled pocket just under the L4-5 disc in front of the nerve sac, probably a cyst that budded off the disc through a tear in its wall rather than an ordinary slipped disc, though a swollen vein in the same spot cannot be ruled out from this one photo."
+ },
+ {
+  "id": 455,
+  "en": "Main suspect: a fluid-bright oval hanging under the L4-L5 disc. Best fit: a discal cyst, a fluid pocket growing out of a torn disc (40%); otherwise a watery disc fragment or veins."
+ },
+ {
+  "id": 456,
+  "en": "Starting: opening the photo of the MRI screen to see what is there"
+ },
+ {
+  "id": 457,
+  "en": "Building my own zoom-and-contrast tools, then enlarging the side-view (left) and cross-section (right) pictures"
+ },
+ {
+  "id": 458,
+  "en": "Brightening the dark parts of the cross-section picture so the disc, nerves and small joints can be seen"
+ },
+ {
+  "id": 459,
+  "en": "Zooming in on the lower half of the side view: the three lowest discs and the canal that carries the nerves"
+ },
+ {
+  "id": 460,
+  "en": "Noticed bright spots just behind two of the lower discs on the side view - magnifying them eight times"
+ },
+ {
+  "id": 461,
+  "en": "Now enlarging the canal and the small joints at the back of the spine on the cross-section picture"
+ }
+]

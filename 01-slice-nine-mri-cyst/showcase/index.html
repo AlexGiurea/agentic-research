@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Slice Nine — Can an AI find a missed cyst in a phone photo of an MRI?</title>
+<meta name="description" content="A blinded multi-agent case study: 28 isolated AI readers, two phone photos of an MRI screen, one missed discal cyst.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--soft:#f6f6f3;--ink:#0c0c0d;--mute:#6b6b70;--faint:#a5a5aa;--line:#e7e7e2;--acc:#1f4fff;--acc-soft:#eef2ff;--amber:#f5a300;--amber-soft:#fff6de;--red:#e5484d;
+--serif:"Instrument Serif",Georgia,serif;--sans:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.6vw,56px);line-height:1.05}
+h2 em,h1 em{font-style:italic;color:var(--acc)}
+section{padding:110px 0;position:relative}
+.lead{font-size:19px;color:#333338;max-width:640px}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
+.sec-head .mono{display:block;margin-bottom:18px}
+.sec-head p{margin:0;color:#3c3c42;font-size:17px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.s{border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:var(--serif);font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px var(--amber-soft)}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-size:13.5px;color:var(--mute);transition:color .2s}
+nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}
+.btn.p{background:var(--ink);color:#fff}.btn.p:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.btn.g{border:1px solid var(--line)}.btn.g:hover{border-color:var(--ink)}
+nav .btn{padding:8px 14px;font-size:13px}
+
+/* hero */
+.hero{padding:150px 0 70px;background:
+ linear-gradient(var(--bg),rgba(255,255,255,0) 30%),
+ repeating-linear-gradient(90deg,transparent 0 79px,#f1f1ed 79px 80px)}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center}
+h1{font-size:clamp(46px,6.6vw,92px);line-height:.98;margin:22px 0 26px}
+.answer{font-size:20px;max-width:560px;color:#2c2c31}
+.answer b{font-weight:600;background:linear-gradient(transparent 62%,var(--amber-soft) 62%)}
+.by{margin-top:26px;font-size:14px;color:var(--mute)}
+.by b{color:var(--ink);font-weight:500}
+.cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.figcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 22px 18px;box-shadow:0 30px 80px -40px rgba(20,30,80,.25)}
+.figcard svg{width:100%;height:auto;display:block;touch-action:none;cursor:ew-resize}
+.figfoot{display:flex;gap:16px;align-items:center;border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+.tile{flex:none;width:76px;height:76px;border-radius:12px;background:#0d0f13;position:relative;overflow:hidden}
+.tile:before{content:"";position:absolute;left:52%;top:0;bottom:0;width:13px;background:#3a3f48;opacity:.7}
+.tile i{position:absolute;left:38%;top:50%;width:14px;height:36px;border-radius:50%;background:#f4f4f0;transform:translate(-50%,-50%) scale(0);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.figfoot b{display:block;font-weight:600;font-size:15px}
+.figfoot span{font-size:13.5px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);margin-top:80px}
+.stat{padding:26px 0 0;border-right:1px solid var(--line);padding-left:22px}
+.stat:first-child{padding-left:0}.stat:last-child{border:0}
+.stat b{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,54px);line-height:1;display:block}
+.stat span{font-size:13px;color:var(--mute)}
+
+/* marquee */
+.mq{padding:40px 0 0;overflow:hidden}
+.mq-row{display:flex;gap:12px;width:max-content;animation:mq 90s linear infinite;margin-bottom:12px}
+.mq-row.r{animation-direction:reverse;animation-duration:110s}
+.mq:hover .mq-row{animation-play-state:paused}
+.mq-row button{flex:none;width:150px;height:150px;border-radius:14px;overflow:hidden;background:#0d0f13;transition:transform .3s}
+.mq-row button:hover{transform:scale(1.04)}
+.mq-row img{width:100%;height:100%;object-fit:cover}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq-cap{display:flex;justify-content:space-between;gap:24px;align-items:baseline;margin-bottom:26px;flex-wrap:wrap}
+.mq-cap h3{font-size:30px}
+.mq-cap p{margin:0;max-width:520px;color:var(--mute);font-size:15px}
+
+/* case */
+.case{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.cmp{position:relative;border-radius:20px;overflow:hidden;background:#0d0f13;aspect-ratio:960/1080;max-width:470px}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;margin:26px 0 18px;background:#fff}
+.seg button{padding:8px 16px;border-radius:999px;font-size:13.5px;color:var(--mute);transition:all .25s}
+.seg button.on{background:var(--ink);color:#fff}
+.case p{color:#3c3c42}
+.cap{font-size:15px;min-height:76px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:70px;border-top:1px solid var(--line)}
+.steps div{padding:24px 26px 0 0}
+.steps div+div{padding-left:26px;border-left:1px solid var(--line)}
+.steps h3{font-size:24px;margin:10px 0 8px}
+.steps p{margin:0;font-size:14.5px;color:var(--mute)}
+
+/* system */
+#system{background:var(--soft)}
+.sys-scroll{overflow-x:auto;margin:0 -28px;padding:0 28px 8px}
+.sys{position:relative;min-width:1060px;display:grid;grid-template-columns:repeat(6,1fr);column-gap:14px;row-gap:0}
+.sys svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.wires path{fill:none;stroke:#c9c9c4;stroke-width:1.2;transition:stroke .3s,opacity .3s,stroke-width .3s}
+.wires path.flow{stroke:var(--acc);stroke-width:1.6;stroke-dasharray:3 13;stroke-linecap:round;animation:flow 1.6s linear infinite;opacity:.55}
+.wires path.key{stroke-dasharray:2 5;stroke:var(--amber)}
+@keyframes flow{to{stroke-dashoffset:-32}}
+.sys.dim .wires path:not(.hot){opacity:.12}
+.sys.dim .wires path.hot{stroke:var(--acc);opacity:1}
+.sys.dim .wires path.flow.hot{stroke-width:2.2}
+.sys.dim .col:not(.hot),.sys.dim .gr:not(.hot){opacity:.35}
+.oprow{grid-column:1/-1;display:flex;justify-content:center;padding-bottom:64px;position:relative;z-index:1}
+.op{background:var(--ink);color:#fff;border-radius:18px;padding:16px 24px;text-align:center;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);position:relative}
+.op b{font-family:var(--serif);font-weight:400;font-size:24px;display:block;line-height:1.1}
+.op span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.65}
+.op:after{content:"";position:absolute;inset:-6px;border-radius:24px;border:1px solid rgba(12,12,13,.25);animation:ring 2.8s ease-out infinite}
+@keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.18,1.4)}}
+.rlab{grid-row:2;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:0 2px 12px;border-bottom:1px solid var(--line);margin-bottom:16px;position:relative;z-index:1;background:var(--soft)}
+.rlab.a{grid-column:1/5}.rlab.b{grid-column:5/7}
+.rlab b{color:var(--ink);font-weight:500}
+.col{grid-row:3;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:34px;transition:opacity .3s;cursor:default}
+.hint{width:100%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;transition:border-color .25s,box-shadow .25s,transform .25s}
+.hint:hover,.col.sel .hint{border-color:var(--ink);box-shadow:0 10px 30px -14px rgba(0,0,0,.25)}
+.hint small{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase}
+.hint b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.15;margin-top:2px}
+.hint span{font-size:11.5px;color:var(--mute);display:block;margin-top:4px;line-height:1.35}
+.rd{display:flex;gap:8px;justify-content:center;width:100%}
+.nd{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;color:var(--mute);transition:transform .2s}
+.nd:hover{transform:translateY(-3px);color:var(--ink)}
+.nd .av{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-family:var(--serif);font-size:20px;color:var(--ink);position:relative;transition:border-color .2s,box-shadow .2s}
+.nd:hover .av{border-color:var(--ink);box-shadow:0 8px 20px -8px rgba(0,0,0,.3)}
+.nd .av[data-s="3"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nd .av[data-s="2"]{background:linear-gradient(90deg,#dcdcd7 50%,#fff 50%)}
+.nd .av[data-s="0"]{border-color:var(--red);color:var(--red)}
+.nd.wide{flex-direction:row;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px 5px 5px;gap:9px}
+.nd.wide .av{width:32px;height:32px;font-size:16px}
+.nd.wide:hover{border-color:var(--ink)}
+.nd.wide small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);line-height:1}
+.nd.wide b{font-weight:500;color:var(--ink);font-size:13px;line-height:1.3}
+.nd.wide div{text-align:left}
+.gr{grid-row:4;display:flex;justify-content:center;padding-top:60px;position:relative;z-index:1;transition:opacity .3s}
+.gr.a{grid-column:1/5}.gr.b{grid-column:5/7}
+.gr .nd.wide{border-color:var(--amber);background:var(--amber-soft)}
+.legend{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;font-size:13px;color:var(--mute);align-items:center}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid var(--line);vertical-align:-2px;margin-right:6px;background:#fff}
+.legend i.s3{background:var(--ink);border-color:var(--ink)}.legend i.s2{background:linear-gradient(90deg,#dcdcd7 50%,#fff 50%)}.legend i.s0{border-color:var(--red)}
+.readout{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 30px;display:grid;grid-template-columns:.8fr 1.2fr auto;gap:36px;align-items:start}
+.readout h3{font-size:30px;margin:6px 0 8px}
+.readout p{margin:0;font-size:14.5px;color:#3c3c42}
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.badge.s3{background:var(--ink);color:#fff}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line)}
+.rules div{padding:20px 22px 0 0;font-size:14px;color:var(--mute)}
+.rules div+div{padding-left:22px;border-left:1px solid var(--line)}
+.rules b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+
+/* agents */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.chips button{padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mute);transition:all .2s}
+.chips button:hover{border-color:var(--ink);color:var(--ink)}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{text-align:left;border:1px solid var(--line);border-radius:18px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:12px;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--ink);box-shadow:0 22px 44px -26px rgba(0,0,0,.35)}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start}
+.card h3{font-size:27px;line-height:1}
+.card .role{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:5px}
+.dots{display:flex;gap:4px}
+.dots i{width:8px;height:8px;border-radius:50%;border:1px solid #c9c9c4}
+.dots i.f{background:var(--ink);border-color:var(--ink)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:10px;overflow:hidden}
+.strip img{aspect-ratio:1;object-fit:cover;width:100%;background:#0d0f13}
+.card p{margin:0;font-size:13px;line-height:1.45;color:#3c3c42;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;gap:14px;font-family:var(--mono);font-size:10.5px;color:var(--mute);margin-top:auto}
+
+/* results */
+#results{background:var(--ink);color:#fff}
+#results .mono{color:#8d8d94}#results h2 em{color:var(--amber)}
+#results .sec-head p{color:#b9b9c0}
+.big3{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #2a2a2e}
+.big3 div{padding:30px 30px 10px 0}
+.big3 div+div{padding-left:30px;border-left:1px solid #2a2a2e}
+.big3 b{font-family:var(--serif);font-weight:400;font-size:clamp(60px,8vw,110px);line-height:1;display:block}
+.big3 b small{font-size:.45em;color:#8d8d94}
+.big3 p{margin:10px 0 0;color:#b9b9c0;font-size:15px;max-width:300px}
+.chart{margin-top:80px;display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.chart h3{font-size:28px;margin-bottom:22px}
+.bar{display:grid;grid-template-columns:130px 1fr 44px;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid #222226;font-size:14px}
+.bar .tr{height:10px;border-radius:99px;background:#222226;overflow:hidden}
+.bar .tr i{display:block;height:100%;width:0;border-radius:99px;background:#fff;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.bar.r2 .tr i{background:var(--amber)}
+.bar span:last-child{font-family:var(--mono);font-size:12px;color:#b9b9c0;text-align:right}
+.bar small{display:block;font-family:var(--mono);font-size:9.5px;color:#77777e;letter-spacing:.08em;text-transform:uppercase}
+.find{counter-reset:f}
+.find p{margin:0 0 18px;padding-left:42px;position:relative;color:#d6d6db;font-size:15px}
+.find p:before{counter-increment:f;content:"0" counter(f);position:absolute;left:0;top:2px;font-family:var(--mono);font-size:11px;color:var(--amber)}
+.truth{margin-top:80px;display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:center;border-top:1px solid #2a2a2e;padding-top:60px}
+.truth img{border-radius:16px}
+.truth blockquote{margin:0;font-family:var(--serif);font-size:clamp(24px,2.6vw,34px);line-height:1.25}
+.truth cite{display:block;font:normal 14px/1.5 var(--sans);color:#8d8d94;margin-top:18px;max-width:560px}
+
+/* limits */
+.lim{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+.lim div{border-top:1px solid var(--line);padding:20px 0 26px}
+.lim b{font-weight:600;display:block;margin-bottom:4px}
+.lim p{margin:0;font-size:14.5px;color:var(--mute)}
+
+/* paper */
+#paper{background:var(--soft)}
+.paper{display:grid;grid-template-columns:1fr 340px;gap:56px;align-items:start}
+.viewer{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 40px 90px -50px rgba(20,30,80,.35)}
+.pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pages::-webkit-scrollbar{display:none}
+.pages img{flex:none;width:100%;scroll-snap-align:start}
+.vbar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--mute)}
+.vbar button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);transition:all .2s}
+.vbar button:hover{border-color:var(--ink);color:var(--ink)}
+.dl{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.dl a{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none;font-size:14px;transition:all .2s}
+.dl a:hover{border-color:var(--ink);transform:translateX(3px)}
+.dl a small{display:block;color:var(--mute);font-size:12px}
+.dl a i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--mute)}
+.abs{font-size:14.5px;color:#3c3c42}
+footer{padding:44px 0 60px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(12,12,13,.3);opacity:0;pointer-events:none;transition:opacity .35s;z-index:80}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(600px,100vw);background:#fff;z-index:90;transform:translateX(102%);transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-30px 0 80px -30px rgba(0,0,0,.3)}
+.drawer.on{transform:none}
+.dh{padding:24px 28px 18px;border-bottom:1px solid var(--line)}
+.dh .x{position:absolute;top:20px;right:22px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);font-size:16px}
+.dh h3{font-size:44px;line-height:1;margin:8px 0 10px}
+.dh p{margin:0;font-size:14.5px;color:#3c3c42}
+.dstats{display:flex;gap:22px;margin-top:14px;font-family:var(--mono);font-size:11.5px;color:var(--mute);flex-wrap:wrap}
+.dstats b{color:var(--ink);font-weight:500}
+.tabs{display:flex;gap:22px;padding:0 28px;border-bottom:1px solid var(--line)}
+.tabs button{padding:13px 0;font-size:13.5px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-color:var(--ink)}
+.db{flex:1;overflow-y:auto;padding:22px 28px 40px}
+.feed div{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid #f0f0ec;font-size:13.5px;line-height:1.5}
+.feed time{font-family:var(--mono);font-size:10.5px;color:var(--faint);padding-top:3px}
+.feed .finding{background:var(--amber-soft);margin:0 -10px;padding:9px 10px;border-radius:8px;border:0}
+.feed .done{font-weight:500}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gal button{border-radius:10px;overflow:hidden;background:#0d0f13;aspect-ratio:1}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gal button:hover img{transform:scale(1.06)}
+.gal-note{font-size:12.5px;color:var(--mute);margin:0 0 14px}
+.lb{position:fixed;inset:0;background:rgba(8,8,10,.92);z-index:120;display:none;place-items:center;padding:30px;cursor:zoom-out}
+.lb.on{display:grid}
+.lb img{max-height:86vh;max-width:92vw;border-radius:10px}
+.lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#aaa;font-family:var(--mono);font-size:11.5px;margin:0}
+
+@media(max-width:980px){
+ nav ul{display:none}
+ section{padding:76px 0}
+ .hero{padding-top:110px}
+ .hero-grid,.sec-head,.case,.chart,.truth,.paper,.readout{grid-template-columns:1fr;gap:28px}
+ .stats{grid-template-columns:repeat(3,1fr);margin-top:50px}.stat:nth-child(3){border:0}.stat:nth-child(4){padding-left:0}
+ .steps,.rules,.big3,.lim{grid-template-columns:1fr}
+ .steps div+div,.rules div+div,.big3 div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:20px}
+ .big3 div+div{border-color:#2a2a2e}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .truth img{max-width:300px}
+ .mq-row button{width:110px;height:110px}
+}
+@media(max-width:560px){.wrap{padding:0 18px}.grid{grid-template-columns:1fr}.sys-scroll{margin:0 -18px;padding:0 18px 8px}.bar{grid-template-columns:96px 1fr 36px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap">
+ <a class="brand" href="#top"><i></i>Slice Nine</a>
+ <ul><li><a href="#case">The case</a></li><li><a href="#system">The system</a></li><li><a href="#agents">Agents</a></li><li><a href="#results">Results</a></li><li><a href="#limits">Limits</a></li><li><a href="#paper">Paper</a></li></ul>
+ <a class="btn p" href="#paper">Read the paper</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+ <div class="hero-grid">
+  <div>
+   <span class="mono rv">A blinded multi-agent case study · December 2026</span>
+   <h1 class="rv">Can an AI find a missed cyst in a <em>phone photo</em> of an MRI?</h1>
+   <p class="answer rv">On the slice that cuts through it, yes: six of six unprompted readers named it. On the slice next door, 19 of 20 pointed at the right spot and still called it a vein. <b>The limit was the slice, not the reader.</b></p>
+   <p class="by rv"><b>Alexandru Giurea</b> and <b>Claude</b> (Fable 5.2, Anthropic) · preprint, not peer reviewed</p>
+   <div class="cta rv"><a class="btn p" href="#system">See how it was run ↓</a><a class="btn g" href="paper/AI_Missed_Spinal_Cyst_MRI_Photo_EN.pdf" download>Download PDF</a></div>
+  </div>
+  <div class="figcard rv">
+   <div class="mono" style="display:flex;justify-content:space-between"><span>19 slices, 5 mm apart</span><span>drag across</span></div>
+   <svg id="slices" viewBox="0 0 520 290"></svg>
+   <div class="figfoot"><div class="tile"><i id="tileo"></i></div><div><b id="sl-t">Slice 9</b><span id="sl-c">cuts through the middle of the cyst</span></div></div>
+  </div>
+ </div>
+ <div class="stats rv" id="stats">
+  <div class="stat"><b data-n="28">0</b><span>isolated AI agents</span></div>
+  <div class="stat"><b data-n="6">0</b><span>teams, four hint levels</span></div>
+  <div class="stat"><b data-n="1780">0</b><span>image crops they made</span></div>
+  <div class="stat"><b data-n="822">0</b><span>lab-notebook entries</span></div>
+  <div class="stat"><b data-n="22.4" data-d="1">0</b><span>agent-hours of reading</span></div>
+  <div class="stat"><b data-n="2">0</b><span>phone photos, one patient</span></div>
+ </div>
+</div></header>
+
+<div class="mq"><div class="wrap"><div class="mq-cap rv"><h3>Every crop is something an agent built.</h3><p>No reader was handed tools. Each wrote its own code to zoom, re-window, measure and annotate the photo. These are a few of the 1,780 images they produced; click any to open the agent that made it.</p></div></div>
+ <div class="mq-row" id="mq1"></div><div class="mq-row r" id="mq2"></div>
+</div>
+
+<section id="case"><div class="wrap">
+ <div class="sec-head rv"><div><span class="mono">01 · The case</span><h2>Three herniated discs, and one thing <em>nobody mentioned.</em></h2></div>
+ <p>A 23-year-old with lower-back pain was told his MRI showed three herniated discs. A second doctor scrolled one image over and found a discal cyst pressing on a nerve root. The radiologist's written report confirms it. All we had were two phone photos of the viewer screen.</p></div>
+ <div class="case">
+  <div class="rv"><div class="cmp"><img id="c1" src="reveal/own_photo1.png" alt="Slice 10, enlarged, with the cyst edge ringed"><img id="c2" src="reveal/own_photo2.png" alt="Slice 9, enlarged, with the cyst ringed" style="opacity:0"></div></div>
+  <div class="rv">
+   <span class="mono">Same spot, 5 mm apart</span>
+   <div><div class="seg" id="seg"><button class="on" data-i="0">Slice 10 · first photo</button><button data-i="1">Slice 9 · second photo</button></div></div>
+   <p class="cap" id="cap"></p>
+   <p>An MRI is a stack of thin slices, like a loaf of bread. A small cyst can sit almost entirely inside one slice, so the neighbouring slice only shows its rim. That is the whole story of this experiment: the lesion was always there, but how much of it a reader could see depended on which slice they were handed.</p>
+  </div>
+ </div>
+ <div class="steps rv">
+  <div><span class="mono">Why not just ask?</span><h3>The question leaks the answer.</h3><p>Asking a model "do you see the cyst?" tells it there is one. So no reader was told anything about cysts, and each started with no memory of the case.</p></div>
+  <div><span class="mono">What we varied</span><h3>How much help, and which slice.</h3><p>Round one gave slice 10 with four levels of hint, including a decoy pointing at a healthy disc. Round two gave fresh readers slice 9 and no hint at all.</p></div>
+  <div><span class="mono">How it was scored</span><h3>Blind, against the report.</h3><p>A separate grader held the radiologist's report and a rule fixed in advance, and scored shuffled answers without knowing which team wrote them.</p></div>
+ </div>
+</div></section>
+
+<section id="system"><div class="wrap">
+ <div class="sec-head rv"><div><span class="mono">02 · The system</span><h2>One operator, six teams, <em>no one talking.</em></h2></div>
+ <p>This is the actual configuration that ran. An operator model handed out the photo and then said nothing. Readers worked alone in separate folders; a skeptic attacked their reports; a chair wrote one team answer; a blind grader scored it. Hover a team to trace its path, click any agent to open its notebook.</p></div>
+ <div class="sys-scroll rv"><div class="sys" id="sys"><svg class="wires" id="wires"></svg></div></div>
+ <div class="legend rv"><span><i class="s3"></i>named the cyst first</span><span><i class="s2"></i>saw the pocket, named something else</span><span><i class="s0"></i>followed the decoy</span><span><i></i>not scored individually</span><span style="margin-left:auto" class="mono">click a hint card for the team's answer</span></div>
+ <div class="readout rv" id="readout"></div>
+ <div class="rules rv">
+  <div><b>Isolation</b>Each agent got its own folder and a fresh context. Logs were audited afterwards: 917 actions in round two, none outside.</div>
+  <div><b>Three reading lanes</b>Level-by-level, image lab, and cross-section check, so a team isn't three copies of one approach.</div>
+  <div><b>Built-in dissent</b>The skeptic's only job was to break the readers' conclusions before the chair wrote the team answer.</div>
+  <div><b>Blind grading</b>The grader saw the answer key but not the team labels. Its scores matched the operator's pre-registered ones on all 26.</div>
+ </div>
+</div></section>
+
+<section id="agents"><div class="wrap">
+ <div class="sec-head rv"><div><span class="mono">03 · The agents</span><h2>Twenty-eight notebooks, <em>open to read.</em></h2></div>
+ <p>Each agent kept a running log in plain language and saved every image it made. Open one to see what it tried, what it measured and where it ended up. Galleries show each agent's 14 most recent crops.</p></div>
+ <div class="chips rv" id="chips"></div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="results"><div class="wrap">
+ <div class="sec-head rv"><div><span class="mono">04 · Results</span><h2>Finding it was easy. <em>Naming it took the right slice.</em></h2></div>
+ <p>Same model, same instructions, same question. The only thing that moved the answer from "probably a vein" to "discal cyst" without help was showing the neighbouring slice.</p></div>
+ <div class="big3 rv">
+  <div><b><span data-n="19">0</span><small>/20</small></b><p>round-one answers drew a box on the right spot in the first photo.</p></div>
+  <div><b><span data-n="0">0</span><small>/3</small></b><p>unhinted readers called it a cyst on slice 10. All three said "normal vein".</p></div>
+  <div><b style="color:var(--amber)"><span data-n="6">0</span><small>/6</small></b><p>unhinted readers called it a cyst on slice 9, and picked it as the pain source.</p></div>
+ </div>
+ <div class="chart">
+  <div class="rv"><h3>Readers who named a cyst first</h3><div id="bars"></div></div>
+  <div class="find rv"><h3>What the pattern says</h3>
+   <p>Hints changed <i>what</i> the model called the pocket far more than <i>where</i> it looked. Only the team told the pain came from "something that isn't an ordinary herniation" named a cyst from slice 10.</p>
+   <p>A confident wrong hint works. The decoy pulled one reader and the team chair to a healthy level; one reader ignored it and called the cyst anyway.</p>
+   <p>Teams did not beat individuals. No team answer scored above its best reader, and in two teams the skeptic and chair moved the answer away from the cyst.</p>
+   <p>Four of six round-two readers also inferred the cyst sits on his right side from slice numbers printed on screen. The report says right.</p>
+  </div>
+ </div>
+ <div class="truth rv"><img src="reveal/truth_photo2.jpg" alt="The second photo with the cyst ringed" loading="lazy">
+  <div><span class="mono">The answer key</span><blockquote id="quote"></blockquote><cite id="cite"></cite></div></div>
+</div></section>
+
+<section id="limits"><div class="wrap">
+ <div class="sec-head rv"><div><span class="mono">05 · Limits</span><h2>What this does <em>not</em> show.</h2></div>
+ <p>One patient, one model, one afternoon. It's a pattern worth testing properly, not a statistic, and it is not a medical read of anyone's back.</p></div>
+ <div class="lim rv">
+  <div><b>The second photo was pre-selected.</b><p>It's the slice the second doctor stopped on after finding the cyst. We showed the model can name it there, not that it would pick that slice out of 19.</p></div>
+  <div><b>n = 1.</b><p>Three readers per condition on a single case. Differences between teams are suggestive only.</p></div>
+  <div><b>The prompt wording pushed away from the answer.</b><p>Readers were told "lower-back pain"; the scan was ordered for a suspected pinched nerve. Several used the missing leg symptoms to blame another disc.</p></div>
+  <div><b>The scoring rule had a gap.</b><p>It didn't foresee "I see it, probably a vein, cyst possible". Read strictly, nine answers drop one point. The ordering of teams doesn't change.</p></div>
+  <div><b>Isolation was by instruction.</b><p>Logs were checked and came back clean, but nothing technically prevented an agent from reading elsewhere.</p></div>
+  <div><b>Nobody could prove "cyst" from one slice.</b><p>Readers gave it 40 to 55 percent. The radiologist's report hedges too, with "suspected".</p></div>
+ </div>
+</div></section>
+
+<section id="paper"><div class="wrap">
+ <div class="sec-head rv"><div><span class="mono">06 · The paper</span><h2>Read it here, <em>or take it with you.</em></h2></div>
+ <p>Twelve pages with the full method, the scoring rule, every per-agent score and nine figures. Also available in Romanian, plus a short plain-language version.</p></div>
+ <div class="paper">
+  <div class="viewer rv"><div class="pages" id="pages"></div><div class="vbar"><button id="pp" aria-label="Previous page">←</button><span id="pn">1 / 12</span><button id="pnx" aria-label="Next page">→</button></div></div>
+  <div class="rv">
+   <span class="mono">Abstract</span>
+   <p class="abs">We tested whether a general-purpose AI model could find a discal cyst, missed in a first reading, from phone photographs of an MRI viewer. Twenty-eight isolated agents read one of two adjacent sagittal slices under graded hints and were scored blind against the radiologist's report. On the slice through the cyst, all six unhinted readers named it. On the adjacent slice, nearly all localised it but called it a vein unless told where to look, and a false hint misled two of five agents.</p>
+   <div class="dl">
+    <a href="paper/AI_Missed_Spinal_Cyst_MRI_Photo_EN.pdf" download><span>Full paper, English<small>12 pages · PDF</small></span><i>↓</i></a>
+    <a href="paper/AI_chist_spinal_ratat_RMN_RO.pdf" download><span>Lucrarea completă, română<small>13 pagini · PDF</small></span><i>↓</i></a>
+    <a href="paper/Pe_intelesul_tuturor_RO.pdf" download><span>Pe înțelesul tuturor<small>5 pagini · PDF</small></span><i>↓</i></a>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<footer><div class="wrap"><span>Slice Nine · Alexandru Giurea and Claude · December 2026</span><span>A research exercise on de-identified images. Not medical advice.</span></div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+ <div class="dh"><button class="x" id="dx" aria-label="Close">✕</button><span class="mono" id="d-role"></span><h3 id="d-name"></h3><p id="d-sum"></p><div class="dstats" id="d-stats"></div></div>
+ <div class="tabs"><button class="on" data-t="feed">Notebook</button><button data-t="gal">Crops</button></div>
+ <div class="db"><div class="feed" id="d-feed"></div><div id="d-gal" hidden></div></div>
+</aside>
+<div class="lb" id="lb"><img id="lbi" alt=""><p id="lbp"></p></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NS='http://www.w3.org/2000/svg';
+
+/* ---------- reveal + counters ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');$$('[data-n]',e.target).forEach(count);$$('.tr i',e.target).forEach(b=>b.style.width=b.dataset.w);io.unobserve(e.target)}}),{threshold:.12});
+function watch(){ $$('.rv:not(.w)').forEach((el,i)=>{el.classList.add('w');el.style.transitionDelay=(el.parentElement.classList.contains('grid')?(i%4)*60:0)+'ms';io.observe(el)}) }
+function count(el){ if(el.dataset.done)return; el.dataset.done=1; const n=+el.dataset.n,d=+el.dataset.d||0,t0=performance.now(),dur=1400;
+ (function f(t){const p=Math.min(1,(t-t0)/dur),v=n*(1-Math.pow(1-p,3)); el.textContent=d?v.toFixed(d):Math.round(v).toLocaleString('en-US'); if(p<1)requestAnimationFrame(f)})(t0) }
+addEventListener('scroll',()=>$('#nav').classList.toggle('s',scrollY>10),{passive:true});
+
+/* ---------- hero slice figure ---------- */
+(function(){
+ const svg=$('#slices'),n=19,gap=24,x0=(520-(n-1)*gap)/2,top=22,bot=250,cy=136,rx=21,ry=46,cx=x0+8*gap+5;
+ let h=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#f5a300" opacity=".13"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#f5a300" stroke-dasharray="3 4" opacity=".7"/>`;
+ const fr=[];
+ for(let i=0;i<n;i++){const x=x0+i*gap,d=Math.abs(x-cx),f=d<rx?Math.sqrt(1-(d/rx)**2):0;fr.push(f);
+  h+=`<line class="sl" x1="${x}" x2="${x}" y1="${top}" y2="${bot}" stroke="#dcdcd7" stroke-width="2" stroke-linecap="round" style="transition:stroke .25s"/>`;
+  if(f)h+=`<line x1="${x}" x2="${x}" y1="${cy-ry*f}" y2="${cy+ry*f}" stroke="#f5a300" stroke-width="4" stroke-linecap="round"/>`;
+  if([0,8,9,18].includes(i))h+=`<text x="${x}" y="${bot+24}" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#6b6b70">${i+1}</text>`}
+ h+=`<g id="cur" style="transition:transform .35s cubic-bezier(.2,.8,.2,1)"><rect x="-9" y="${top-10}" width="18" height="${bot-top+20}" rx="9" fill="#1f4fff" opacity=".09"/><line y1="${top-10}" y2="${bot+10}" stroke="#1f4fff" stroke-width="2" stroke-linecap="round"/></g>`;
+ svg.innerHTML=h;
+ const cur=$('#cur'),tile=$('#tileo'),T=$('#sl-t'),C=$('#sl-c');let i=8,auto=true,idle;
+ function set(k){i=k;cur.style.transform=`translate(${x0+k*gap}px,0)`;const f=fr[k];tile.style.transform=`translate(-50%,-50%) scale(${f?.25+f*.75:0},${f})`;tile.style.opacity=f?.5+f*.5:0;
+  T.textContent='Slice '+(k+1);C.textContent=k==8?'cuts through the middle of the cyst. Six of six readers named it.':k==9?'clips only its edge. Readers saw a pale pocket and called it a vein.':'misses it completely. Nothing to see here.'}
+ set(8);
+ const seq=[8,8,8,9,9,9,10,11,12,13,12,11,10,9,9,8,8,7,6,5,4,5,6,7];let s=0;
+ setInterval(()=>{if(auto){s=(s+1)%seq.length;set(seq[s])}},900);
+ function ptr(e){const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*520;auto=false;clearTimeout(idle);idle=setTimeout(()=>auto=true,4000);set(Math.max(0,Math.min(n-1,Math.round((x-x0)/gap))))}
+ svg.addEventListener('pointermove',ptr);svg.addEventListener('pointerdown',ptr);
+})();
+
+/* ---------- case toggle ---------- */
+(function(){const caps=['<b>Slice 10.</b> The photo every round-one reader got. The ring marks a small pale pocket behind the top of the L5 bone: the rim of the cyst, about three quarters as bright as spinal fluid. Easy to find, hard to name.','<b>Slice 9.</b> One image over. The cyst is cut through its middle: a bright, sharply outlined oval hanging under the L4-5 disc, about 17 × 9 mm in the report.'];
+ const set=i=>{$('#c2').style.opacity=i;$('#cap').innerHTML=caps[i];$$('#seg button').forEach((b,k)=>b.classList.toggle('on',k==i))};
+ $$('#seg button').forEach(b=>b.onclick=()=>set(+b.dataset.i));set(0)})();
+
+/* ---------- data-driven parts ---------- */
+let D,A={};
+const thumb=s=>s.replace('files/','thumbs/');
+const rel=t=>{t=Math.max(0,Math.round(t-D.started_at));return '+'+Math.floor(t/3600)+':'+String(Math.floor(t%3600/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+const armOf=id=>D.arms.find(a=>a.id==id);
+function scoreOf(a){const s=D.verdict.scores[a.id]||D.round2.scores[a.id];if(s)return s;if(a.role=='chair')return D.verdict.teams[a.arm];return null}
+const roleName=a=>a.role=='reader'?'Reader · '+a.lane_label:a.lane_label;
+const teamName=a=>a.role=='grader'?(a.arm=='bench'?'Round 1 bench':'Round 2 bench'):armOf(a.arm).name;
+
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;d.agents.forEach(a=>A[a.id]=a);marquee();system();agents();results();paper();watch();requestAnimationFrame(()=>requestAnimationFrame(wires))});
+
+function marquee(){const pool=[];D.agents.filter(a=>a.role!='grader').forEach(a=>a.images.slice(0,3).forEach(im=>pool.push([a.id,im])));
+ pool.sort((x,y)=>(x[1].name>y[1].name?1:-1));const half=Math.ceil(pool.length/2);
+ [['#mq1',pool.slice(0,half)],['#mq2',pool.slice(half)]].forEach(([s,p])=>{$(s).innerHTML=[...p,...p].map(([id,im])=>`<button data-a="${id}" aria-label="Open ${esc(A[id].name)}"><img loading="lazy" src="${thumb(im.src)}" alt=""></button>`).join('')});
+ $$('.mq-row button').forEach(b=>b.onclick=()=>openAgent(b.dataset.a,'gal'))}
+
+function nd(a,wide){const s=scoreOf(a),sv=s?s.score:'';
+ return wide?`<button class="nd wide" data-a="${a.id}"><span class="av" data-s="${sv}">${a.name[0]}</span><div><small>${a.lane_label}</small><b>${a.name}</b></div></button>`
+ :`<button class="nd" data-a="${a.id}" title="${esc(a.lane_label)}"><span class="av" data-s="${sv}">${a.name[0]}</span>${a.name}</button>`}
+
+function system(){const sys=$('#sys');let h=`<div class="oprow"><div class="op" id="n-op"><span>Operator</span><b>Claude</b><span>hands out the photo · then silent</span></div></div>
+ <div class="rlab a"><b>Round 1</b> · first photo, slice 10 · 20 agents</div><div class="rlab b"><b>Round 2</b> · second photo, slice 9 · 6 agents</div>`;
+ D.arms.forEach((arm,i)=>{const ag=D.agents.filter(a=>a.arm==arm.id),rd=ag.filter(a=>a.role=='reader'),sk=ag.find(a=>a.role=='skeptic'),ch=ag.find(a=>a.role=='chair');
+  h+=`<div class="col" data-arm="${arm.id}" style="grid-column:${i+1}"><button class="hint" id="n-h-${arm.id}"><small>Team ${i+1}</small><b>${arm.name}</b><span>${['Photo + neutral question','“Three hernias” may be incomplete','Told: L4-5, not an ordinary hernia','Same hint, aimed at healthy L2-3','Slice 9 alone, no hint','Both slices, no hint'][i]}</span></button>
+  <div class="rd">${rd.map(a=>nd(a)).join('')}</div>${sk?nd(sk,1):''}${ch?nd(ch,1):''}</div>`});
+ const g1=D.agents.find(a=>a.arm=='bench'),g2=D.agents.find(a=>a.arm=='bench2');
+ h+=`<div class="gr a" data-g="1">${nd(g1,1)}</div><div class="gr b" data-g="2">${nd(g2,1)}</div>`;
+ sys.insertAdjacentHTML('beforeend',h);
+ $$('#sys .nd').forEach(b=>b.onclick=()=>openAgent(b.dataset.a));
+ $$('#sys .col').forEach(c=>{const arm=c.dataset.arm,g=armOf(arm).round;
+  c.onmouseenter=()=>{sys.classList.add('dim');c.classList.add('hot');$(`.gr[data-g="${g}"]`).classList.add('hot');$$(`#wires path[data-arm="${arm}"]`).forEach(p=>p.classList.add('hot'))};
+  c.onmouseleave=()=>{sys.classList.remove('dim');$$('#sys .hot').forEach(x=>x.classList.remove('hot'))};
+  $('.hint',c).onclick=()=>readout(arm)});
+ readout('arm3');addEventListener('resize',wires);document.fonts&&document.fonts.ready.then(wires)}
+
+function wires(){const sys=$('#sys'),svg=$('#wires');if(!sys)return;const R=sys.getBoundingClientRect();
+ const pt=(el,side)=>{const r=el.getBoundingClientRect();return [r.left+r.width/2-R.left,(side=='t'?r.top:r.bottom)-R.top]};
+ let h='';const link=(a,b,arm,cls='')=>{const [x1,y1]=pt(a,'b'),[x2,y2]=pt(b,'t'),m=(y1+y2)/2,d=`M${x1},${y1}C${x1},${m} ${x2},${m} ${x2},${y2}`;h+=`<path d="${d}" data-arm="${arm}"/><path class="flow ${cls}" d="${d}" data-arm="${arm}" style="animation-delay:${-(x1%7)/5}s"/>`};
+ const op=$('#n-op');
+ $$('#sys .col').forEach(c=>{const arm=c.dataset.arm,hint=$('.hint',c),rds=$$('.rd .nd .av',c),w=$$('.nd.wide',c),g=$(`.gr[data-g="${armOf(arm).round}"] .nd`);
+  link(op,hint,arm);rds.forEach(r=>link(hint,r,arm));
+  if(w.length){rds.forEach(r=>link(r.parentElement,w[0],arm));link(w[0],w[1],arm);link(w[1],g,arm)}else rds.forEach(r=>link(r.parentElement,g,arm))});
+ svg.innerHTML=h}
+
+function readout(arm){const a=armOf(arm),i=D.arms.indexOf(a),t=D.verdict.teams[arm]||D.round2.arms[arm],ans=D.answers[arm];
+ $$('#sys .col').forEach(c=>c.classList.toggle('sel',c.dataset.arm==arm));
+ const badge=t.badge||(t.score==3?'matches the report':'');
+ $('#readout').innerHTML=`<div><span class="mono">Team ${i+1} · what they were told</span><h3>${a.name}</h3><p>${esc(a.hint)}</p></div>
+ <div><span class="mono">${a.round==1?'The chair\'s team answer':'What the three readers found'}</span><p style="margin-top:10px;font-size:15.5px;color:var(--ink)">${esc(ans?ans.text:t.text)}</p></div>
+ <div><span class="badge ${t.score==3?'s3':''}">${esc(badge)}</span></div>`}
+
+function agents(){const groups=[['all','All 28'],...D.arms.map((a,i)=>[a.id,a.name]),['bench','Graders']];
+ $('#chips').innerHTML=groups.map(([k,n],i)=>`<button class="${i?'':'on'}" data-k="${k}">${n}</button>`).join('');
+ $$('#chips button').forEach(b=>b.onclick=()=>{$$('#chips button').forEach(x=>x.classList.toggle('on',x==b));draw(b.dataset.k)});
+ function draw(k){const list=D.agents.filter(a=>k=='all'||a.arm==k||(k=='bench'&&a.role=='grader'));
+  $('#grid').innerHTML=list.map(a=>{const s=scoreOf(a);return `<button class="card rv" data-a="${a.id}"><div class="top"><div><h3>${a.name}</h3><div class="role">${teamName(a)} · ${a.lane_label}</div></div>${s?`<div class="dots" title="${esc(s.text)}">${[1,2,3].map(n=>`<i class="${n<=s.score?'f':''}"></i>`).join('')}</div>`:''}</div>
+   <div class="strip">${a.images.slice(0,3).map(im=>`<img loading="lazy" src="${thumb(im.src)}" alt="">`).join('')}</div><p>${esc(a.summary)}</p>
+   <div class="meta"><span>${a.notes} notes</span><span>${a.image_count} crops</span><span>${Math.round((a.finished_at-a.launched_at)/60)} min</span></div></button>`}).join('');
+  $$('#grid .card').forEach(c=>c.onclick=()=>openAgent(c.dataset.a));watch()}
+ draw('all')}
+
+function results(){const rows=D.arms.map(a=>{const rd=D.agents.filter(x=>x.arm==a.id&&x.role=='reader'),k=rd.filter(x=>scoreOf(x).score==3).length;return [a,k,rd.length]});
+ $('#bars').innerHTML=rows.map(([a,k,n])=>`<div class="bar ${a.round==2?'r2':''}"><span>${a.name}<small>${a.round==1?'slice 10':a.id=='r2a'?'slice 9':'slices 9 + 10'}</small></span><div class="tr"><i data-w="${Math.max(2,k/n*100)}%"></i></div><span>${k} / ${n}</span></div>`).join('');
+ $('#quote').textContent='“'+D.verdict.truth.quote+'”';$('#cite').textContent=D.verdict.truth.source}
+
+function paper(){const n=12,P=$('#pages');P.innerHTML=Array.from({length:n},(_,i)=>`<img loading="lazy" src="paper/p${String(i+1).padStart(2,'0')}.jpg" alt="Paper page ${i+1}">`).join('');
+ const cur=()=>Math.round(P.scrollLeft/P.clientWidth);const go=d=>P.scrollTo({left:(cur()+d)*P.clientWidth,behavior:'smooth'});
+ $('#pp').onclick=()=>go(-1);$('#pnx').onclick=()=>go(1);P.addEventListener('scroll',()=>$('#pn').textContent=(cur()+1)+' / '+n,{passive:true})}
+
+/* ---------- drawer ---------- */
+function openAgent(id,tab='feed'){const a=A[id],s=scoreOf(a);
+ $('#d-role').textContent=teamName(a)+' · '+roleName(a);$('#d-name').textContent=a.name;$('#d-sum').textContent=a.summary;
+ $('#d-stats').innerHTML=`<span><b>${a.notes}</b> notes</span><span><b>${a.image_count}</b> crops</span><span><b>${Math.round((a.finished_at-a.launched_at)/60)}</b> min</span>${s?`<span>score <b>${s.score} / 3</b> · ${esc(s.text)}</span>`:''}`;
+ $('#d-feed').innerHTML=a.feed.map(f=>`<div class="${f.kind}"><time>${rel(f.t)}</time><span>${esc(f.msg)}</span></div>`).join('');
+ $('#d-gal').innerHTML=`<p class="gal-note">Showing ${a.images.length} of ${a.image_count} images this agent made. Labels inside the images are the agent's own.</p><div class="gal">${a.images.map(im=>`<button data-src="${im.src}" data-n="${esc(im.name)}"><img loading="lazy" src="${thumb(im.src)}" alt=""></button>`).join('')}</div>`;
+ $$('#d-gal button').forEach(b=>b.onclick=()=>{$('#lbi').src=b.dataset.src;$('#lbp').textContent=a.name+' · '+b.dataset.n;$('#lb').classList.add('on')});
+ setTab(tab);$('.db').scrollTop=0;$('#drawer').classList.add('on');$('#scrim').classList.add('on');$('#drawer').setAttribute('aria-hidden','false')}
+function setTab(t){$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$('#d-feed').hidden=t!='feed';$('#d-gal').hidden=t!='gal'}
+$$('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+const closeD=()=>{$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true')};
+$('#dx').onclick=closeD;$('#scrim').onclick=closeD;$('#lb').onclick=()=>$('#lb').classList.remove('on');
+addEventListener('keydown',e=>{if(e.key=='Escape'){if($('#lb').classList.contains('on'))$('#lb').classList.remove('on');else closeD()}});
+watch();
+/* screenshot mode (local use): ?shot=<css selector> */
+(function(){const q=new URLSearchParams(location.search).get('shot');if(!q)return;const st=document.createElement('style');st.textContent='nav,.scrim,.drawer,.lb{display:none!important}.rv{opacity:1!important;transform:none!important;transition:none!important}section,.hero{padding:56px 0!important}.mq{padding:40px 0!important}.mq-row{animation-duration:900s!important}';document.head.appendChild(st);
+ setTimeout(()=>{const t=document.querySelector(q);[...document.body.children].forEach(c=>{if(c!==t&&c.tagName!='SCRIPT')c.style.display='none'});$$('[data-n]').forEach(e=>{e.dataset.done=1;e.textContent=(+e.dataset.n).toLocaleString('en-US')});$$('.tr i').forEach(b=>{b.style.transition='none';b.style.width=b.dataset.w});wires();setTimeout(wires,300)},700)})();
+</script>
+</body>
+</html>

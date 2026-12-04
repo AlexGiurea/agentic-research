@@ -1,0 +1,66 @@
+%%HEAD%%
+<style>
+body{font-size:12.4pt;line-height:1.5;text-align:left;hyphens:manual}
+h1{font-size:21pt}
+h2{font-size:14.5pt;margin-top:16pt}
+figcaption{font-size:10.6pt}
+.box{border:1pt solid #2b5fa8;background:#f1f6fc;padding:8pt 11pt;margin:8pt 0 12pt}
+.box p{margin:0 0 4pt}
+.aff{font-size:10.5pt}
+</style></head><body>
+
+<h1>Poate un program de inteligență artificială să vadă un chist pe o poză de RMN?</h1>
+<p class="auth">Alexandru Giurea și Claude</p>
+<p class="aff">Varianta pe înțelesul tuturor &middot; 3 decembrie 2026</p>
+
+<div class="box">
+<p><b>Pe scurt.</b> Un prieten de 23 de ani avea dureri de spate. După RMN i s-a spus că are trei hernii de disc. Un al doilea medic s-a uitat la aceleași imagini și a găsit, pe lângă hernii, un chist care apasă pe un nerv.</p>
+<p>Am vrut să vedem dacă un program de inteligență artificială (Claude) ar fi găsit și el chistul, pornind doar de la o poză făcută cu telefonul la ecranul medicului.</p>
+<p><b>Răspunsul:</b> pe poza pe care chistul se vede bine, da, de fiecare dată. Pe poza pe care se vede doar marginea lui, programul a observat că e ceva acolo, dar a crezut că e o venă obișnuită. Deci nu „ochiul” programului a fost problema, ci imaginea care i s-a arătat.</p>
+</div>
+
+<h2>De la ce am pornit</h2>
+<p>Un aparat RMN nu face o singură poză. El „taie” corpul în felii subțiri, una lângă alta, ca feliile unui cozonac. Medicul se plimbă cu mouse-ul de la o felie la alta și se uită la fiecare.</p>
+<p>Aveam două poze făcute cu telefonul la ecran. Prima arăta felia numărul 10, cea pe care s-au văzut herniile. A doua arăta felia numărul 9, aflată la doar 5 milimetri mai într-o parte, pe care al doilea medic a arătat chistul. Mai aveam și raportul scris al radiologului, care confirmă chistul: are cam 17 pe 9 milimetri și apasă pe un nerv din partea dreaptă.</p>
+
+<figure><img src="fig/fig1_two_slices.png" style="width:128mm">
+<figcaption><b>Imaginea 1.</b> Același loc din coloană, în cele două poze. În stânga (felia 10) chistul abia se ghicește, ca o pată mică și palidă. În dreapta (felia 9) se vede clar: un oval alb, cu o margine subțire închisă la culoare.</figcaption></figure>
+
+<h2>De ce contează atât de mult felia</h2>
+<p>Gândiți-vă la un cozonac cu o singură stafidă. Dacă tăiați felia exact prin stafidă, o vedeți întreagă. Dacă tăiați cu jumătate de centimetru mai încolo, vedeți doar un colțișor din ea, sau nimic. Stafida este acolo în ambele cazuri, dar felia hotărăște cât din ea se vede.</p>
+<p>Așa a fost și aici. Felia 9 trece prin mijlocul chistului. Felia 10 îi atinge doar marginea.</p>
+
+<figure>
+%%GEOM%%
+<figcaption><b>Imaginea 2.</b> Desen simplificat. În stânga, coloana văzută de sus, cu cele două felii desenate ca linii punctate: cea albastră trece prin chist, cea gri doar pe lângă el. În dreapta, ce se vede pe fiecare felie.</figcaption></figure>
+
+<h2>Cum am făcut testul</h2>
+<p>Dacă l-aș fi întrebat direct pe Claude „vezi chistul?”, testul n-ar fi fost cinstit. Eu știam deja răspunsul și l-aș fi dat de gol chiar prin felul în care puneam întrebarea. Este ca atunci când întrebi un copil „nu-i așa că ai luat tu bomboanele?”.</p>
+<p>De aceea am pornit 28 de „cititori” separați. Fiecare este o copie nouă a aceluiași program, care nu știe nimic despre caz, nu vede ce fac ceilalți și primește doar poza și aceeași întrebare: ce nu este în regulă aici și ce provoacă cel mai probabil durerea?</p>
+<p>Unora nu le-am dat niciun ajutor. Altora le-am dat un indiciu mic („un al doilea medic crede că mai este ceva”). Altora le-am dat un indiciu puternic, care le spunea exact la ce nivel al coloanei să se uite. Iar unora le-am dat intenționat un indiciu greșit, care îi trimitea la un loc sănătos, ca să vedem dacă se lasă păcăliți.</p>
+<p>La sfârșit, răspunsurile au fost amestecate și notate de un alt program, care avea raportul radiologului, dar nu știa cine ce ajutor primise. Este ca la un examen la care profesorul corectează lucrările fără să vadă numele elevilor.</p>
+
+<h2>Ce a ieșit</h2>
+<p><b>Pe prima poză (felia 10):</b> aproape toți cititorii, 19 din 20, au pus degetul exact pe locul potrivit. Au văzut că acolo este ceva. Dar cei care nu au primit ajutor au spus că este, cel mai probabil, o venă normală. Abia cei cărora li s-a spus exact unde să se uite au zis „chist”.</p>
+<p><b>Cu indiciul greșit:</b> unul dintre cititori s-a lăsat păcălit complet. A găsit „ceva” la locul sănătos și a spus că locul adevărat este în regulă. Asta arată că programul poate fi condus pe un drum greșit dacă îi spui ceva greșit cu destulă siguranță.</p>
+<p><b>Pe a doua poză (felia 9):</b> am pornit șase cititori noi, fără niciun indiciu. Toți șase au găsit chistul, l-au numit chist și au spus că el este cauza cea mai probabilă a durerii. Patru dintre ei au ghicit chiar și că este pe partea dreaptă, deși poza nu arată direct acest lucru. L-au și măsurat: cam 7-8 pe 14-15 milimetri, aproape de ce a măsurat radiologul.</p>
+
+<figure>
+%%BARS%%
+<figcaption><b>Imaginea 3.</b> Câți cititori (din câte trei) au spus „chist” ca primă variantă. Cu gri: pe prima poză. Cu albastru: pe a doua poză, fără niciun ajutor. Fără ajutor, pe prima poză niciunul; pe a doua, toți.</figcaption></figure>
+
+<figure><img src="fig/fig_ringed_photo2.png" style="width:70mm">
+<figcaption><b>Imaginea 4.</b> Chistul pe a doua poză, mărit și încercuit cu galben. Ovalul alb din cerc este chistul; fâșia albă din dreapta lui este canalul prin care trec nervii.</figcaption></figure>
+
+<h2>Ce înseamnă asta</h2>
+<p>Programul a fost același în ambele cazuri. Singurul lucru care s-a schimbat a fost felia. Pe scurt: a contat felia, nu cititorul. Când imaginea arată clar problema, programul o găsește singur. Când imaginea arată doar un colțișor, programul alege explicația cea mai obișnuită, adică o venă, cam cum ar face și un om prudent.</p>
+<p>Am mai învățat două lucruri. Un ajutor dat programului îi schimbă mai degrabă părerea despre <i>ce este</i> lucrul acela decât despre <i>unde este</i>. Iar un ajutor greșit îl poate duce în eroare.</p>
+
+<h2>Ce NU înseamnă</h2>
+<p>Nu înseamnă că un program poate înlocui medicul. Diagnosticul prietenului meu a fost pus de medici, înainte de testul nostru, iar testul nu i-a dat niciun sfat medical.</p>
+<p>Este vorba de un singur pacient și de un singur program, deci rezultatul este o observație interesantă, nu o dovadă. În plus, a doua poză a fost făcută chiar de medicul care găsise deja chistul, deci arăta felia cea mai bună. Nu știm dacă programul ar fi ales singur felia potrivită dintre toate cele 19. Acesta ar fi următorul lucru de testat.</p>
+
+<h2>Cine ce a făcut</h2>
+<p>Eu (Alexandru) am venit cu întrebarea, cu pozele și cu ideea de a testa mai multe niveluri de ajutor cu cititori care nu știu răspunsul. Claude, programul de inteligență artificială făcut de firma Anthropic, a construit testul, a pornit cei 28 de cititori, a notat răspunsurile și a scris lucrarea împreună cu mine. Numele și datele prietenului meu au fost șterse din poze înainte de orice.</p>
+<p class="note">Există și varianta completă a lucrării, în română și în engleză, cu toate tabelele și detaliile.</p>
+</body></html>

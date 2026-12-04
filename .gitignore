@@ -1,0 +1,14 @@
+# raw agent working folders (large, local only)
+**/runs/
+**/science_context_pack.zip
+# build and tool state
+.vercel/
+.claude/
+__pycache__/
+*.pyc
+**/paper/_paper*.html
+# duplicate copies of the playground build
+01-slice-nine-mri-cyst/deploy/files/
+01-slice-nine-mri-cyst/deploy/reveal/
+01-slice-nine-mri-cyst/deploy/reading-room-mri/
+01-slice-nine-mri-cyst/deploy/state*.json

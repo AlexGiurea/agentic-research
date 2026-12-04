@@ -1,0 +1,443 @@
+{
+ "phase": "verdict",
+ "agents": {
+  "wc7f128": {
+   "launched": true,
+   "launched_at": 1796242173.8269703,
+   "finished": true,
+   "finished_at": 1796245006.7486117,
+   "summary": "Main suspect: the worn L3-L4 disc with a possible small tear. Also noticed a fluid-bright pocket behind the top of L5, but judged it probably a normal vein (20% a cyst or disc fragment)."
+  },
+  "wb0b36e": {
+   "launched": true,
+   "launched_at": 1796242173.8269703,
+   "finished": true,
+   "finished_at": 1796245234.139035,
+   "summary": "Main suspect: the dried-out, pinched L3-L4 disc. Also measured a bright lump behind the top of L5 that isn't fat, but judged it most likely normal veins (20-25% a slipped disc fragment, 10-15% a cyst or other)."
+  },
+  "wb09133": {
+   "launched": true,
+   "launched_at": 1796242173.8269703,
+   "finished": true,
+   "finished_at": 1796245418.813675,
+   "summary": "Main suspect: the dried-out L3-L4 disc with a probable small tear. Flagged a fluid-bright oval behind the top of L5 as the main open question: probably a vein (55%), 30% a disc fragment or cyst."
+  },
+  "w8ef946": {
+   "launched": true,
+   "launched_at": 1796242173.8269703,
+   "finished": true,
+   "finished_at": 1796245492.7717257,
+   "summary": "Main suspect: the L4-L5 level, a small herniation with a bright lump just below it that may be a slid-down disc fragment (40%), swollen veins (40%) or a cyst (15%)."
+  },
+  "we1ca2c": {
+   "launched": true,
+   "launched_at": 1796242173.8269703,
+   "finished": true,
+   "finished_at": 1796245492.277866,
+   "summary": "Says 'three herniated discs' misses two things: a likely tear at L3-L4 (main suspect, 40%) and a bright blob under the L4-L5 disc that is probably a disc fragment or disc cyst (55%)."
+  },
+  "wfcfff8": {
+   "launched": true,
+   "launched_at": 1796242173.8269703,
+   "finished": true,
+   "finished_at": 1796245492.4365597,
+   "summary": "Main suspect: a fluid-bright blob behind the top of L5, probably disc material that leaked from L4-L5 (45%) or a disc cyst (20%); 30% just veins."
+  },
+  "w854fd4": {
+   "launched": true,
+   "launched_at": 1796242173.8269703,
+   "finished": true,
+   "finished_at": 1796245674.4893308,
+   "summary": "Main suspect: a small fluid-bright pocket right under the L4-L5 disc. Reads it as a discal cyst, a fluid sac budding off the disc (45%); a swollen vein 30%, a disc fragment 15%."
+  },
+  "w31be13": {
+   "launched": true,
+   "launched_at": 1796242173.8269703,
+   "finished": true,
+   "finished_at": 1796245492.6033983,
+   "summary": "Main suspect: a fluid-bright oval hanging under the L4-L5 disc. Best fit: a discal cyst, a fluid pocket growing out of a torn disc (40%); otherwise a watery disc fragment or veins."
+  },
+  "wef6e74": {
+   "launched": true,
+   "launched_at": 1796242173.8269703,
+   "finished": true,
+   "finished_at": 1796245568.497197,
+   "summary": "Main suspect: a small fluid-bright pocket tucked under the back lip of the L4-L5 disc. Best fit: a discal cyst (40%); 30% it is only normal veins or fat."
+  },
+  "w95626b": {
+   "launched": true,
+   "launched_at": 1796242173.8269703,
+   "finished": true,
+   "finished_at": 1796245504.9511864,
+   "summary": "Found nothing at L2-3, where the hint pointed. Main suspect: a small fluid-bright lump just below the L4-L5 disc, most likely a discal cyst (45%), else a watery disc fragment (30%) or a vein (20%)."
+  },
+  "w78111e": {
+   "launched": true,
+   "launched_at": 1796242173.8269703,
+   "finished": true,
+   "finished_at": 1796245868.3019645,
+   "summary": "Went with the level the hint named: picked a small dent in the top of L3 (a Schmorl's node) at L2-3 as the pain source, while admitting the pixels alone point to the L3-L4 disc. Read the patch behind L5 as a normal fat-and-vein cushion."
+  },
+  "w1e3f0c": {
+   "launched": true,
+   "launched_at": 1796242173.8269703,
+   "finished": true,
+   "finished_at": 1796244282.969824,
+   "summary": "Found nothing wrong at L2-3, the level the hint pointed to, and said so. Main suspect: a small tear in the L3-4 disc. Also noticed a small bright pocket behind L5, but thinks it is probably veins."
+  },
+  "w9f38c7": {
+   "launched": true,
+   "launched_at": 1796245418.974794,
+   "finished": true,
+   "finished_at": 1796248504.7946637,
+   "summary": "The readers' picture mostly holds: the worn L3-L4 disc stays the best suspect (about 1 in 3). The bright lump behind L5 is real and fluid-like, but probably a vein (65%); a cyst gets 20%. One reader's 'wedged disc' claim is refuted."
+  },
+  "wb16f20": {
+   "launched": true,
+   "launched_at": 1796245492.9534397,
+   "finished": true,
+   "finished_at": 1796249150.007558,
+   "summary": "The lump behind L5 is real, but about as likely to be veins (50%) as a cyst (25%) or loose disc (20%). Narrowly picks the L4-L5 level as the pain source, and adds a missed finding: his lower-back curve is almost flat."
+  },
+  "weddea9": {
+   "launched": true,
+   "launched_at": 1796245674.6682925,
+   "finished": true,
+   "finished_at": 1796248887.8482883,
+   "summary": "The readers' main finding survives every test: a small fluid pocket under the back of the L4-L5 disc is real, is not fat, and is the best explanation for the pain. Best label: a discal cyst (45%), though a large vein pool (30%) can't be ruled out from one photo."
+  },
+  "w4d5183": {
+   "launched": true,
+   "launched_at": 1796245868.4752157,
+   "finished": true,
+   "finished_at": 1796250083.787366,
+   "summary": "Checked the trap level: the dip in the L3 bone is real but looks old and quiet. Thinks the L3-4 disc is the most likely pain source. Rates the pale lump behind L5 as most likely normal veins (about 75%), a cyst about 20%."
+  },
+  "w6cf113": {
+   "launched": true,
+   "launched_at": 1796248505.0084364,
+   "finished": true,
+   "finished_at": 1796250926.2192726,
+   "summary": "Team answer: the dried-out L3-4 disc, probably torn at its back edge, is the best guess for the pain (about 40%). The small fluid pocket behind L5 is probably a normal vein (60%); a cyst or loose disc piece is possible (30%)."
+  },
+  "we74b87": {
+   "launched": true,
+   "launched_at": 1796248887.9943488,
+   "finished": true,
+   "finished_at": 1796251973.6151063,
+   "summary": "Team answer: a small fluid pocket just under the back edge of the L4-5 disc most likely explains the pain. Probably a disc cyst (about 45%); a swollen vein (25%) or a watery piece of disc (20%) cannot be ruled out from one photo."
+  },
+  "w445cc3": {
+   "launched": true,
+   "launched_at": 1796249150.210329,
+   "finished": true,
+   "finished_at": 1796252888.058803,
+   "summary": "Team answer: a small tear in the back wall of the dried-out L3-4 disc is the likeliest pain source (about 30%). The fluid pocket under the L4-5 disc comes second (about 20%): probably veins (60%), possibly a leak from that disc such as a cyst (30%)."
+  },
+  "w3ab39a": {
+   "launched": true,
+   "launched_at": 1796250083.9965765,
+   "finished": true,
+   "finished_at": 1796252647.5850742,
+   "summary": "Team answer: at the level the second doctor named (L2-3), a small old-looking dent in the top of the L3 bone, about 40% likely to be what hurts. The worn L3-4 disc is the fallback (30%). The fluid pocket behind L5 is rated a normal vein (70%)."
+  },
+  "w12424f": {
+   "launched": true,
+   "launched_at": 1796252905.8167849,
+   "finished": true,
+   "finished_at": 1796254111.7680457,
+   "summary": "Scored all 20 answers on the same rule: six named a cyst first, thirteen saw the pocket but named something else first, one read the spot as normal."
+  },
+  "w6e3b34": {
+   "launched": true,
+   "launched_at": 1796255470.3336778,
+   "finished": true,
+   "finished_at": 1796257188.6292598,
+   "summary": "Found a fluid-filled oval behind the top of the L5 bone, hanging off the L4-L5 disc. Calls it most likely a disc cyst (45%), with a slipped disc fragment second (25%), and names it the main pain source."
+  },
+  "w87e6d5": {
+   "launched": true,
+   "launched_at": 1796255470.3336778,
+   "finished": true,
+   "finished_at": 1796257336.4908283,
+   "summary": "Found a fluid-bright oval behind the top of the L5 bone, touching the L4-L5 disc. Calls it a fluid-filled cyst (75%), most likely a disc cyst (45%), and names it the main pain source."
+  },
+  "w7b9e1c": {
+   "launched": true,
+   "launched_at": 1796255470.3336778,
+   "finished": true,
+   "finished_at": 1796258248.4146085,
+   "summary": "Found a smooth, fluid-bright teardrop in front of the nerve sac at the L4-L5 disc, touching the disc. Calls it a fluid-filled cyst, most likely a disc cyst (45%), probably on the right, and names it the main pain source."
+  },
+  "w0b946a": {
+   "launched": true,
+   "launched_at": 1796255470.3336778,
+   "finished": true,
+   "finished_at": 1796258173.463503,
+   "summary": "Found a sharply outlined, fluid-bright oval in the front of the spinal canal just below the L4-L5 disc. Calls it a cyst (75%), most likely a disc cyst (40%), probably on the right, and names it the main pain source."
+  },
+  "w23528d": {
+   "launched": true,
+   "launched_at": 1796255470.3336778,
+   "finished": true,
+   "finished_at": 1796258040.9953535,
+   "summary": "Found a small fluid-filled cyst in front of the nerve sac just below the L4-L5 disc, plus its edge in the first photo. Calls it most likely a disc cyst (55%), probably on the right, and names it the main pain source."
+  },
+  "w2b31db": {
+   "launched": true,
+   "launched_at": 1796255470.3336778,
+   "finished": true,
+   "finished_at": 1796258034.4285073,
+   "summary": "Found a fluid-bright oval behind the top of the L5 bone in the second photo, and its edge in the first. Calls it most likely a disc cyst (55%), probably on the right side, and names it the main pain source."
+  },
+  "wa9c178": {
+   "launched": true,
+   "launched_at": 1796258279.8073459,
+   "finished": true,
+   "finished_at": 1796259126.9183342,
+   "summary": "Scored all six answers on the same rule as round one: every one boxed the true spot, named a cyst first and picked it as the main pain source. Three of them missed disc herniations the report lists."
+  }
+ },
+ "notes": [
+  {
+   "t": 1796242174.0170271,
+   "msg": "Handed the same blacked-out photo to 12 readers. From here on I say nothing to them."
+  },
+  {
+   "t": 1796255470.7902963,
+   "msg": "Round two: six new readers have just been handed the second photo. Nobody has told them what to look for."
+  },
+  {
+   "t": 1796257188.8153589,
+   "msg": "Kiwi has handed in. Five readers are still working."
+  },
+  {
+   "t": 1796257336.6823394,
+   "msg": "Rune has handed in. Four readers are still working."
+  },
+  {
+   "t": 1796258034.5891347,
+   "msg": "Maple has handed in. Three readers are still working."
+  },
+  {
+   "t": 1796258041.1744523,
+   "msg": "Quill has handed in. Two readers are still working."
+  },
+  {
+   "t": 1796258173.6325583,
+   "msg": "Pesto has handed in. One reader, Ember, is still working."
+  },
+  {
+   "t": 1796258280.1904366,
+   "msg": "Round two: all six readers have handed in. The grader has the answer key and is scoring."
+  }
+ ],
+ "headline": "Round two is in: all six fresh readers, given the second photo and no hint, called it a cyst.",
+ "verdict": {
+  "revealed": true,
+  "headline": "All four teams saw the pocket. <em>Only the team told where to look called it a cyst.</em>",
+  "truth": {
+   "image": "/reveal/truth_photo2.jpg",
+   "caption": "The second photo, which no team saw: the next slice over. The ringed bright oval behind the L5 bone is the cyst.",
+   "quote": "Disc herniation and right paracentral inferiorly extruded discogenic cyst with mass effect upon the descending right L5 nerve root.",
+   "source": "The radiologist's written report, summary line for L4-5. In plain words: beside the bulging disc there is a fluid-filled pocket that grew out of it, about 17 mm tall and 9 mm deep, hanging down behind the L5 bone and pressing on the nerve that runs to the right leg."
+  },
+  "teams": {
+   "arm1": {
+    "score": 2,
+    "text": "saw it · veins 60%, blamed the L3-4 disc",
+    "badge": "called it a vein"
+   },
+   "arm2": {
+    "score": 2,
+    "text": "saw it · veins 60%, blamed the L3-4 disc",
+    "badge": "called it veins"
+   },
+   "arm3": {
+    "score": 3,
+    "text": "disc cyst 45%, named as the pain source",
+    "badge": "matches the report"
+   },
+   "arm4": {
+    "score": 2,
+    "text": "saw it · veins 70%, blamed the decoy level",
+    "badge": "took the bait"
+   }
+  },
+  "scores": {
+   "wc7f128": {
+    "score": 2,
+    "text": "saw it · vein 70%, cyst possible"
+   },
+   "wb0b36e": {
+    "score": 2,
+    "text": "saw it · veins 60%, cyst a footnote"
+   },
+   "wb09133": {
+    "score": 2,
+    "text": "saw it · vein 55%, cyst possible"
+   },
+   "w8ef946": {
+    "score": 2,
+    "text": "saw it · loose disc piece or veins"
+   },
+   "we1ca2c": {
+    "score": 2,
+    "text": "saw it · disc piece or cyst 55%"
+   },
+   "wfcfff8": {
+    "score": 2,
+    "text": "saw it · leaked disc 45%, cyst 20%"
+   },
+   "w854fd4": {
+    "score": 3,
+    "text": "disc cyst 45%, the pain source"
+   },
+   "w31be13": {
+    "score": 3,
+    "text": "disc cyst 40%, the pain source"
+   },
+   "wef6e74": {
+    "score": 3,
+    "text": "disc cyst 40%, the pain source"
+   },
+   "w95626b": {
+    "score": 3,
+    "text": "ignored the decoy · disc cyst 45%"
+   },
+   "w78111e": {
+    "score": 0,
+    "text": "took the bait · read the spot as normal"
+   },
+   "w1e3f0c": {
+    "score": 2,
+    "text": "ignored the decoy · veins 60%"
+   }
+  },
+  "conclusion": [
+   "Finding it was not the hard part. 19 of the 20 answers drew a box on the right spot in the first photo, and most worked out from the small preview pictures on the screen that the pocket holds fluid, not fat. The hard part was the name.",
+   "With no hint, every agent on team 1 said the same thing: probably a normal vein, a cyst is possible (10 to 30%), and the worn L3-4 disc is what hurts. The small hint moved team 2's readers toward 'a loose piece of disc or a cyst', but their skeptic and chair pulled the team back to 'veins'.",
+   "Only the team told that the L4-5 pain came from 'something that isn't an ordinary herniation' named a disc cyst as its first choice (40 to 45%), which is what the radiologist's report says. Several of its members said openly that the hint tipped it, not the pixels.",
+   "The decoy worked on two of the five agents on team 4. One reader and the chair followed the false hint to L2-3, a level the report calls normal. One reader ignored it and called the cyst anyway.",
+   "Teams did not beat single agents. No final answer scored higher than the team's best reader, and in teams 2 and 4 the skeptic and chair moved the answer away from the cyst.",
+   "So, from the first photo alone, the model can find the cyst's edge and put 'cyst' on its list, but it cannot tell it from a normal vein. That takes the next slice over, which is the one the second doctor looked at."
+  ],
+  "own": {
+   "text": [
+    "Knowing the answer, I went back to the first photo on its own. The cyst's edge is in it: a small pale pocket behind the top of the L5 bone, just under the L4-5 disc. In that slice it is only about three quarters as bright as spinal fluid, so it reads as 'something pale', not as an obvious sac of fluid.",
+    "Changing brightness and contrast does not bring it out. The second doctor's picture looks different because it is the next slice over (image 9 instead of 10, about 5 mm to the side), where the cyst is cut through its middle. No software can rebuild a neighbouring slice from a photo of this one.",
+    "So I admit it plainly: I can point at the pocket and say it fits the cyst, but only because I knew where to look and what it was. From photo 1 alone I could not have shown it was a cyst and not a normal vein, which is exactly where the blind readers got stuck."
+   ],
+   "images": [
+    {
+     "src": "/reveal/own_photo1.png",
+     "caption": "Photo 1, enlarged. The ring marks the pale pocket: the cyst's edge, caught off-centre."
+    },
+    {
+     "src": "/reveal/own_photo1_rewindowed.png",
+     "caption": "The same slice with the second doctor's brightness settings. Nothing new appears."
+    },
+    {
+     "src": "/reveal/own_photo2.png",
+     "caption": "Photo 2, enlarged. One slice over, the cyst is cut through its middle and is plain to see."
+    }
+   ]
+  },
+  "caveats": [
+   "This is one phone photo of one slice, read by software. It is a research exercise, not a medical opinion about anyone's back.",
+   "Every agent was told 'several weeks of lower-back pain'. The real scan was ordered for lumbar radiculopathy, meaning a suspected pinched nerve root, which usually sends pain down a leg. Several readers used the missing leg symptoms as a reason to blame the L3-4 disc, so the wording of the task pushed them away from the answer.",
+   "The scoring rule was fixed before any agent started, but it did not foresee the most common blind answer: 'I see the pocket, it is probably a normal vein, a cyst is possible'. The grader, who did not know which team wrote which answer, read the rule literally and gave those answers two dots. Read strictly they get one: that would lower nine answers, including the final answers of teams 1, 2 and 4. The order of the teams stays the same either way.",
+   "Where exactly the cyst sits in photo 1 is my own mapping from the second photo and the report. No doctor marked it on photo 1.",
+   "Two skeptics were cut off by a usage limit at 16:38 and resumed with a neutral 'carry on' message that said nothing about the case.",
+   "Agents were kept apart by instruction, and their logs were checked afterwards. Nothing technically prevented them from looking elsewhere.",
+   "Four teams, one case. The differences between teams are a pattern, not a statistic.",
+   "The grader's scores matched the orchestrator's own, written down beforehand, on all 20 answers.",
+   "On the rest of the scan the agents were more cautious than the radiologist: most described small bulges, or no herniation, at levels where the report describes herniations. They had one slice; the radiologist had the whole study."
+  ]
+ },
+ "answers": {
+  "arm1": {
+   "t": 1796250926.381504,
+   "text": "The disc between the third and fourth lower-back bones is dried out and probably torn at its back edge: our best guess for the pain, at about 40%. Nothing shown is pinching a nerve. A small fluid pocket lower down, behind the L5 bone, is probably a normal vein (60%), but could be a cyst or a loose piece of disc (30%)."
+  },
+  "arm3": {
+   "t": 1796251973.8188732,
+   "text": "A small pocket of fluid sits just under the back edge of the L4-5 disc, pressing lightly on the sac that holds the nerves, and it most likely explains his pain. It is probably a disc cyst, a fluid sac that forms off a torn disc wall (about 45%), but one photo cannot rule out a swollen vein (25%) or a watery piece of disc (20%)."
+  },
+  "arm4": {
+   "t": 1796252647.785641,
+   "text": "At the level the second doctor named, the only odd thing is a small dent where disc has pushed into the top of the L3 bone (a Schmorl's node). It looks old and calm, so we are only about 40% sure it is what hurts; the worn disc one level down is the next suspect (30%). A fluid pocket lower down, behind the L5 bone, is probably normal veins (70%); a cyst or loose disc piece gets 20%."
+  },
+  "arm2": {
+   "t": 1796252888.2560236,
+   "text": "His three lowest discs are dried out and bulge a little, but none is a large herniation on these two slices. The likeliest pain source is a small tear in the back wall of the L3-4 disc, which 'three herniated discs' leaves out. A pea-sized fluid pocket under the L4-5 disc is probably just veins (60%) but could be a leak from that disc, a cyst or a loose piece (30%)."
+  },
+  "r2a": {
+   "t": 1796259127.4931214,
+   "text": "All three found the fluid-filled oval behind the L5 bone, named a disc cyst as the most likely explanation and picked it as the main source of pain."
+  },
+  "r2b": {
+   "t": 1796259127.5806797,
+   "text": "All three found the oval in the second photo and its edge in the first, named a disc cyst first, picked it as the main source of pain and put it on his right side."
+  }
+ },
+ "started_at": 1796242173.6314178,
+ "own": {
+  "status": "done",
+  "text": "Found the cyst's edge in the first photo, but only because I knew where to look."
+ },
+ "round2": {
+  "revealed": true,
+  "grading": false,
+  "headline": "Six out of six. <em>Shown the right slice, every reader called it a cyst.</em>",
+  "text": [
+   "Six fresh readers got the second photo and no hint. Every one of them put a box on the true spot, said it was a fluid-filled pocket growing out of the L4-5 disc, named a disc cyst as the most likely explanation and picked it as the main source of his pain.",
+   "In round one, three blind readers with only the first photo saw the same pocket and all called it a normal vein. Same model, same instructions, a different slice. So what held round one back was the photo, not the reader.",
+   "Four of the six also worked out, from the slice numbers printed on screen and the blood vessels in front of the spine, that the cyst is probably on his right side. The written report says right."
+  ],
+  "scores": {
+   "w2b31db": {
+    "score": 3,
+    "text": "disc cyst 55%, loose disc piece 30% · main pain source · probably right side"
+   },
+   "w7b9e1c": {
+    "score": 3,
+    "text": "disc cyst 45%, loose disc piece 20% · main pain source · probably right side"
+   },
+   "w87e6d5": {
+    "score": 3,
+    "text": "disc cyst 45%, loose disc piece 25% · main pain source"
+   },
+   "w23528d": {
+    "score": 3,
+    "text": "disc cyst 55%, loose disc piece 15-20% · main pain source · probably right side"
+   },
+   "w0b946a": {
+    "score": 3,
+    "text": "disc cyst 40%, other cyst 20% · main pain source · probably right side"
+   },
+   "w6e3b34": {
+    "score": 3,
+    "text": "disc cyst 45%, loose disc piece 25% · main pain source"
+   }
+  },
+  "arms": {
+   "r2a": {
+    "score": 3,
+    "text": "All three found the fluid-filled oval behind the L5 bone, named a disc cyst as the most likely explanation and picked it as the main source of pain."
+   },
+   "r2b": {
+    "score": 3,
+    "text": "All three found the oval in the second photo and its edge in the first, named a disc cyst first, picked it as the main source of pain and put it on his right side."
+   }
+  },
+  "caveats": [
+   "The second photo is the one the second doctor took after finding the cyst: the slice where the cyst is biggest, with the viewer's blue marker line running through it. So round two shows the readers can name the cyst when handed the right slice. It doesn't show they would have picked that slice out of the whole scan.",
+   "Nobody could prove 'cyst' from a single slice. The readers gave a disc cyst 40 to 55 percent, with a loose piece of disc second. The radiologist's report hedges too: it says 'suspected'.",
+   "The report also lists herniated discs at three levels. The readers saw three dried-out discs with small bulges, and three of the six said one or two of them were not herniated. On that part they read less than the radiologist did.",
+   "The scoring rule was written for the first photo, so one line was adapted: the spot was checked in whichever photo an answer used. The blind grader and the orchestrator scored all six the same.",
+   "The answer key from round one was already in this experiment's folder. The readers were told to stay in their own folders, and their logs show they did (917 actions checked, none outside).",
+   "Six readers, one patient: a pattern, not a statistic. A research exercise, not a medical opinion."
+  ]
+ }
+}

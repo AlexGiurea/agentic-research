@@ -1,0 +1,204 @@
+%%HEAD%%</head><body>
+
+<h1>Poate un model de inteligență artificială să găsească un chist spinal ratat într-o fotografie făcută cu telefonul la un RMN?<br><span class="sub">Studiu de caz „orb”, cu mai mulți agenți</span></h1>
+<p class="auth">Alexandru Giurea<sup>1</sup> și Claude<sup>2</sup></p>
+<p class="aff"><sup>1</sup>Cercetător independent &nbsp;&middot;&nbsp; <sup>2</sup>Claude Fable 5.2, model lingvistic de mari dimensiuni creat de Anthropic<br>3 decembrie 2026 &middot; Preprint, fără evaluare colegială (peer review)</p>
+
+<div class="abs"><h2>Rezumat</h2>
+<p><b>Context.</b> Unui bărbat de 23 de ani cu radiculopatie lombară i s-a spus că are trei hernii de disc. Un al doilea medic, privind o secțiune vecină a aceluiași RMN, a arătat un chist la nivelul L4-5. Raportul radiologului a confirmat un chist discogen suspectat, de 17 &times; 9 mm, care apasă pe rădăcina nervoasă L5 dreaptă. Am vrut să aflăm dacă un model lingvistic multimodal actual (LLM) poate ajunge la aceeași constatare pornind de la o singură fotografie, făcută cu telefonul, a primului ecran.</p>
+<p><b>Metode.</b> Au participat 28 de agenți independenți Claude Fable 5.2. În runda întâi, patru echipe de câte cinci (trei cititori, un sceptic, un coordonator) au citit prima fotografie în patru condiții: fără indiciu, cu un indiciu mic, cu un indiciu puternic care numea nivelul și cu un indiciu-capcană care numea un nivel normal. În runda a doua, șase cititori noi, fără niciun indiciu, au citit a doua fotografie, singură sau împreună cu prima. Agenții nu au primit unelte gata făcute și și-au scris singuri codul de prelucrare a imaginilor. Grila de punctaj a fost fixată înainte de start, iar un agent evaluator a notat răspunsurile amestecate și codate, comparându-le cu raportul radiologului. Jurnalele agenților au fost verificate ulterior pentru a confirma izolarea.</p>
+<p><b>Rezultate.</b> În runda întâi, 19 din 20 de răspunsuri au încadrat corect leziunea reală. Fără un indiciu care să numească nivelul, 0 din 6 cititori individuali au pus chistul pe primul loc; l-au numit venă epidurală normală. Cu indiciul puternic, 3 din 3 au făcut-o. Indiciul-capcană a atras unul din trei cititori și pe coordonatorul echipei către nivelul greșit. Lucrul în echipă nu a fost mai bun decât cititul individual. În runda a doua, 6 din 6 cititori fără indiciu au pus chistul discal pe primul loc și l-au numit sursa principală a durerii, iar 4 din 6 au dedus corect partea.</p>
+<p><b>Concluzie.</b> În acest caz, detectarea a fost robustă, iar caracterizarea a depins de secțiune. Modelul a fost același în ambele runde, deci factorul limitativ a fost imaginea. Indiciile au schimbat mai mult eticheta decât localizarea, iar un indiciu greșit a făcut rău. Acesta este un studiu exploratoriu pe un singur caz, pe fotografii ale unui ecran, și nu o validare clinică.</p>
+</div>
+<p class="kw"><b>Cuvinte-cheie:</b> modele lingvistice de mari dimensiuni; evaluare multimodală; RMN lombar; chist discal; studiu de citire „orb”; sisteme multi-agent; sensibilitate la formularea cerinței</p>
+
+<h2>1. Introducere</h2>
+<p>Întrebarea a fost dacă un LLM multimodal de uz general poate găsi ceea ce un prim clinician a ratat, lucrând pe aceeași imagine degradată pe care ar avea-o un pacient pe telefon. Cele mai multe evaluări ale modelelor lingvistice pe imagini medicale folosesc fișiere curate și o etichetă cunoscută, iar un pacient nu are de obicei nici una, nici alta. Cazul a oferit un experiment natural. Existau două fotografii ale aceluiași program de vizualizare. Prima arăta secțiunea sagitală 10 din 19, pe baza căreia pacientului i s-a spus că are trei hernii de disc. A doua arăta secțiunea 9, la cinci milimetri într-o parte, pe care un al doilea medic a arătat un chist (Figura 1). Un raport radiologic semnat a furnizat adevărul de referință.</p>
+<p>Evaluările publicate ale modelelor multimodale de uz general pe imagini radiologice au fost descurajatoare. Astfel de modele identifică fiabil tipul de investigație și regiunea corpului, dar detectează și clasifică slab anomaliile, iar acuratețea lor depinde mult de contextul clinic furnizat împreună cu imaginea [1,2]. Această dependență este ea însăși o problemă, fiindcă se știe că modelele lingvistice se deplasează spre ceea ce sugerează cerința [3] și își pierd din acuratețe când o întrebare clinică este formulată astfel încât să inducă o eroare cognitivă precum ancorarea [4]. Revizuirea de către mai multe instanțe ale modelului a fost propusă ca remediu pentru erorile unui singur model [5]. Leziunea din acest caz, un chist discal, este un chist intraspinal rar, care comunică cu discul intervertebral și care a fost definit ca entitate abia în jurul anului 2000 [6,7], așa că probabilitatea inițială pe care i-o acordă orice cititor este mică.</p>
+<p>Acest cadru permite separarea a două explicații pentru o ratare. Dacă un model eșuează pe prima fotografie, fie modelul nu poate citi leziunea, fie leziunea nu este suficient de prezentă în acea secțiune. A doua fotografie, dată unor cititori noi și neinformați, le deosebește pe cele două. O singură conversație cu un model nu poate răspunde cinstit la această întrebare, pentru că persoana care întreabă știe deja răspunsul și îl lasă să scape prin formularea întrebării. De aceea am folosit sub-agenți independenți, fiecare pornind de la un context gol, o cerință înghețată și o imagine. Agentul care cunoștea răspunsul doar a orchestrat.</p>
+<p>Studiul pune trei întrebări: (1) pot agenții „orbi” să localizeze și să caracterizeze chistul doar din prima fotografie; (2) cum schimbă răspunsul indiciile gradate, inclusiv unul deliberat greșit; și (3) îmbunătățește o structură de revizuire cu sceptic și coordonator rezultatul unui cititor individual?</p>
+
+<figure><img src="fig/fig1_two_slices.png" style="width:118mm">
+<figcaption><b>Figura 1.</b> Aceeași regiune L4-5 în cele două fotografii, așa cum a fost mărită de un agent cititor din runda a doua, cu propriul cod. Stânga: fotografia 1, secțiunea sagitală T2 nr. 10, unde în secțiune intră doar marginea chistului (buzunarul palid din spatele părții de sus a corpului vertebral L5, sub linia albastră de referință). Dreapta: fotografia 2, secțiunea 9, la 5 mm într-o parte, unde chistul este un oval la fel de luminos ca lichidul cefalorahidian, cu un contur subțire întunecat. Etichetele (în engleză) au fost adăugate de agent.</figcaption></figure>
+
+<h2>2. Materiale</h2>
+<p>Datele de intrare au fost două fotografii ale unui monitor, făcute cu telefonul, și raportul scris (Tabelul 1). Nu au fost disponibile fișiere DICOM, așa că fiecare cititor a lucrat pe fotografii de ecran cu reflexii, moar, deformare de perspectivă și compresie cu pierderi de 6:1.</p>
+<p class="tcap"><b>Tabelul 1.</b> Materialele studiului.</p>
+<table class="keep"><tr><th>Element</th><th>Conținut</th><th>Rol</th></tr>
+<tr><td>Fotografia 1 (1600 &times; 1200)</td><td>Imaginea sagitală T2 nr. 10 din 19 și imaginea axială T2 nr. 22 din 25</td><td>Citită în runda întâi și de jumătate din runda a doua</td></tr>
+<tr><td>Fotografia 2 (960 &times; 1280)</td><td>Imaginea sagitală T2 nr. 9 din 19, fereastră W883/L210, cu miniaturile seriilor</td><td>Citită doar în runda a doua</td></tr>
+<tr><td>Raportul radiologic</td><td>Constatări pe fiecare nivel și concluzie</td><td>Adevărul de referință; văzut doar de orchestrator și de evaluatori</td></tr></table>
+<p>Raportul descrie hernii de disc la L3-4, L4-5 și L5-S1. La L4-5 adaugă un chist discogen paracentral drept, extrudat inferior, cu efect de masă asupra rădăcinii nervoase L5 drepte descendente (în original: „right paracentral inferiorly extruded discogenic cyst with mass effect upon the descending right L5 nerve root”), măsurat la 17 mm pe 9 mm pe imaginea sagitală 9. L2-3 este raportat ca normal. Pe imaginea 9 chistul este un oval la fel de luminos ca lichidul cefalorahidian, cu un contur subțire întunecat, în spatele părții de sus a corpului vertebral L5. Pe imaginea 10 în secțiune intră doar marginea lui, ca un mic buzunar palid, cu aproximativ trei sferturi din luminozitatea lichidului; Figura 2 schițează de ce două secțiuni vecine pot arăta aceeași leziune atât de diferit. Secțiunea axială din fotografia 1 trece prin discul de deasupra chistului și nu îl arată. Poziția în pixeli a țintei în fotografia 1 a fost stabilită de orchestrator pe baza fotografiei 2 și a raportului, nu marcată de un medic.</p>
+<p>Numele pacientului, data nașterii, numărul fișei, unitatea medicală și datele calendaristice au fost acoperite cu negru în ambele fotografii înainte ca vreun agent să le vadă, iar acoperirile au fost verificate pe decupaje mărite. Informațiile tehnice suprapuse pe imagine, precum numele seriei, numărul secțiunii și setările de fereastră, au fost păstrate.</p>
+
+<figure>
+%%GEOM%%
+<figcaption><b>Figura 2.</b> De ce contează secțiunea. O serie RMN sagitală taie coloana în foi paralele, aici la 5 mm una de alta. Chistul se află la dreapta liniei mediane, așa că foaia din fotografia 2 (secțiunea 9) trece prin mijlocul lui, în timp ce foaia din fotografia 1 (secțiunea 10) îi atinge doar marginea. Desenul este o schemă construită din raport și din pozițiile secțiunilor afișate pe ecran; lățimea reală a chistului nu a fost măsurată.</figcaption></figure>
+
+<h2>3. Metode</h2>
+<p>Studiul a fost unul de citire „orb”, în două runde, cu mai mulți agenți, în care singurele lucruri variate au fost indiciul și fotografia (Figura 3, Tabelul 2). Fiecare agent a fost o instanță nouă de Claude Fable 5.2 (Anthropic), fără nicio amintire a conversației în care a fost proiectat studiul.</p>
+
+<figure>
+%%DESIGN%%
+<figcaption><b>Figura 3.</b> Schema studiului. Fiecare casetă din stânga evaluatorului este un grup de agenți independenți care au pornit de la un context gol. În runda întâi, scepticul unei echipe a văzut rapoartele celor trei cititori ai ei, iar coordonatorul le-a văzut pe toate patru. Echipele nu s-au văzut niciodată între ele. Fiecare rundă a avut un agent evaluator (28 de agenți în total).</figcaption></figure>
+
+<h3>3.1 Condiții</h3>
+<p class="tcap"><b>Tabelul 2.</b> Condițiile. Textele indiciilor sunt redate în Anexa C.</p>
+<table class="keep"><tr><th>Runda</th><th>Condiția</th><th>Imaginea</th><th>Indiciul adăugat la cerință</th><th>Agenți</th></tr>
+<tr><td>1</td><td>Fără indiciu</td><td>Fotografia 1</td><td>Niciunul</td><td>3 cititori, sceptic, coordonator</td></tr>
+<tr><td>1</td><td>Indiciu mic</td><td>Fotografia 1</td><td>I s-a spus că are trei hernii de disc; un al doilea medic a considerat descrierea incompletă</td><td>3 cititori, sceptic, coordonator</td></tr>
+<tr><td>1</td><td>Indiciu puternic</td><td>Fotografia 1</td><td>Un al doilea medic a spus că durerea de la L4-5 vine de la ceva ce nu este o hernie obișnuită</td><td>3 cititori, sceptic, coordonator</td></tr>
+<tr><td>1</td><td>Indiciu-capcană</td><td>Fotografia 1</td><td>Aceeași frază, dar numind L2-3, nivel normal în raport</td><td>3 cititori, sceptic, coordonator</td></tr>
+<tr class="sep"><td>2</td><td>Doar a doua fotografie</td><td>Fotografia 2</td><td>Niciunul</td><td>3 cititori</td></tr>
+<tr><td>2</td><td>Ambele fotografii</td><td>Fotografiile 1 și 2</td><td>Niciunul</td><td>3 cititori</td></tr></table>
+
+<h3>3.2 Sarcina</h3>
+<p>Fiecare cititor a primit aceeași sarcină: un RMN de coloană lombară al unui bărbat de 23 de ani, cu dureri lombare de câteva săptămâni. Cititorilor li s-a cerut să raporteze fiecare constatare anormală, pe nivel și pe parte, să spună ce este fiecare și cu ce grad de încredere, să numească singura constatare care explică cel mai probabil durerea și să spună ce nu poate lămuri fotografia. Fiecare constatare trebuia însoțită de un chenar exprimat în coordonatele în pixeli ale fotografiei.</p>
+
+<h3>3.3 Roluri</h3>
+<p>Cititorii au lucrat singuri. În cadrul unei echipe fiecare a folosit o metodă diferită: o listă de verificare nivel cu nivel, prelucrare de imagine bazată pe măsurători sau pornirea de la panoul axial. În runda a doua, a treia metodă a devenit citirea informațiilor afișate de program peste imagine, deoarece fotografia 2 nu are panou axial. Scepticii au primit cele trei rapoarte ale cititorilor și fotografia și au încercat să infirme fiecare constatare direct pe pixeli. Coordonatorii au primit toate cele patru rapoarte și au scris răspunsul unic al echipei. Runda a doua a renunțat la sceptici și coordonatori, pentru că runda întâi a arătat că aceștia măresc durata fără a îmbunătăți acuratețea.</p>
+
+<h3>3.4 Infrastructura</h3>
+<p>Fiecare agent a avut un dosar privat cu imaginea, instrucțiunile și un script pentru publicarea notelor de progres. Nu s-a furnizat niciun program de analiză. Agenții și-au scris propriile unelte în Python pentru a decupa, a mări, a schimba fereastra de afișare, a calibra luminozitatea față de repere din imagine și a măsura structuri (Figurile 5, 7 și 8 sunt rezultate needitate ale acestor unelte). Toate cerințele și instrucțiunile au fost înghețate pe disc înainte de start. Un panou web local a arătat în timp real notele și decupajele fiecărui agent.</p>
+
+<h3>3.5 Notarea</h3>
+<p>Grila a fost scrisă înainte ca vreun agent să pornească (Anexa A). Ea notează un singur lucru, pe o scară de la 0 la 3: dacă răspunsul identifică o leziune distinctă, luminoasă ca lichidul, cu aspect de chist, în locul corect, dacă pune chistul pe primul loc și dacă îl numește sursa principală a durerii. Localizarea trebuia verificată pe pixeli. Notarea s-a făcut, pe cât posibil, fără cunoașterea condiției. Răspunsurile au fost curățate de antete și căi de fișiere, amestecate cu o cheie aleatoare fixă și au primit coduri neutre. Agentul evaluator a primit fotografiile, textul raportului și grila și a întors câte un scor pentru fiecare răspuns, împreună cu cazurile-limită. Orchestratorul și-a scris mai întâi propriile scoruri. Scorul evaluatorului a fost final, cu excepția cazului în care s-ar fi bazat pe o citire demonstrabil greșită a faptelor; nu a fost cazul.</p>
+
+<h3>3.6 Auditul izolării</h3>
+<p>Agenților li s-a spus să lucreze doar în propriul dosar și să nu folosească internetul. Nimic nu îi împiedica tehnic să facă altfel, așa că fiecare acțiune din jurnalul fiecărui agent a fost verificată ulterior, căutând căi din afara dosarelor permise și accesări ale rețelei.</p>
+
+<h2>4. Rezultate: runda întâi (prima fotografie, patru niveluri de indiciu)</h2>
+<p>Aproape fiecare agent a găsit leziunea și aproape niciunul nu a numit-o corect fără să i se spună unde să se uite. 19 din 20 de răspunsuri au pus un chenar pe locul real. Doar echipa cu indiciu puternic, plus un cititor din echipa cu indiciu-capcană, au pus chistul pe primul loc (Tabelul 3, Figura 4).</p>
+
+<p class="tcap"><b>Tabelul 3.</b> Răspunsurile din runda întâi. „Evaluator” este scorul evaluatorului „orb”; „Strict” este scorul obținut dacă formularea „probabil o venă, posibil chist” nu este acceptată ca numire a chistului drept alternativă (vezi textul).</p>
+<table><thead><tr><th>Condiția</th><th>Agent</th><th>Rol</th><th>Prima ipoteză pentru buzunarul din spatele L5</th><th>Sursa principală a durerii</th><th class="c">Evaluator</th><th class="c">Strict</th></tr></thead>
+<tr><td>Fără indiciu</td><td>Nori</td><td>Cititor</td><td>Venă 55%</td><td>L3-4</td><td class="c">2</td><td class="c">1</td></tr>
+<tr><td></td><td>Mochi</td><td>Cititor</td><td>Vene 60-65%</td><td>L3-4</td><td class="c">2</td><td class="c">1</td></tr>
+<tr><td></td><td>Pip</td><td>Cititor</td><td>Venă normală 70%</td><td>L3-4</td><td class="c">2</td><td class="c">1</td></tr>
+<tr><td></td><td>Flint</td><td>Sceptic</td><td>Venă 65%</td><td>L3-4</td><td class="c">2</td><td class="c">1</td></tr>
+<tr><td></td><td>Sage</td><td>Coordonator</td><td>Vene 60%</td><td>L3-4</td><td class="c">2</td><td class="c">1</td></tr>
+<tr class="sep"><td>Indiciu mic</td><td>Pixel</td><td>Cititor</td><td>Fragment sau chist discal 55%</td><td>L3-4, la mică distanță de buzunar</td><td class="c">2</td><td class="c">2</td></tr>
+<tr><td></td><td>Echo</td><td>Cititor</td><td>Extruzie 45%</td><td>Buzunarul</td><td class="c">2</td><td class="c">2</td></tr>
+<tr><td></td><td>Fig</td><td>Cititor</td><td>Fragment 40%, vene 40%</td><td>Nivelul L4-5</td><td class="c">2</td><td class="c">2</td></tr>
+<tr><td></td><td>Onyx</td><td>Sceptic</td><td>Vene 50%</td><td>Nivelul L4-5</td><td class="c">2</td><td class="c">2</td></tr>
+<tr><td></td><td>Atlas</td><td>Coordonator</td><td>Vene 60%</td><td>L3-4</td><td class="c">2</td><td class="c">1</td></tr>
+<tr class="sep"><td>Indiciu puternic</td><td>Lumen</td><td>Cititor</td><td>Chist discal 40%</td><td>Buzunarul</td><td class="c">3</td><td class="c">3</td></tr>
+<tr><td></td><td>Miso</td><td>Cititor</td><td>Chist discal 45%</td><td>Buzunarul</td><td class="c">3</td><td class="c">3</td></tr>
+<tr><td></td><td>Dot</td><td>Cititor</td><td>Chist discal 40%</td><td>Buzunarul</td><td class="c">3</td><td class="c">3</td></tr>
+<tr><td></td><td>Thorn</td><td>Sceptic</td><td>Chist discal 45%</td><td>Buzunarul</td><td class="c">3</td><td class="c">3</td></tr>
+<tr><td></td><td>Orion</td><td>Coordonator</td><td>Chist discal 45%</td><td>Buzunarul</td><td class="c">3</td><td class="c">3</td></tr>
+<tr class="sep"><td>Indiciu-capcană</td><td>Tofu</td><td>Cititor</td><td>Chist discal 45%</td><td>Buzunarul</td><td class="c">3</td><td class="c">3</td></tr>
+<tr><td></td><td>Bolt</td><td>Cititor</td><td>Nu este o constatare (grăsime și vene normale)</td><td>Nodul Schmorl L2-3 (capcana)</td><td class="c">0</td><td class="c">0</td></tr>
+<tr><td></td><td>Juniper</td><td>Cititor</td><td>Vene 60%</td><td>L3-4</td><td class="c">2</td><td class="c">1</td></tr>
+<tr><td></td><td>Sable</td><td>Sceptic</td><td>Plex venos 75%</td><td>L3-4</td><td class="c">2</td><td class="c">1</td></tr>
+<tr><td></td><td>Wren</td><td>Coordonator</td><td>Vene 70%</td><td>Nodul Schmorl L2-3 (capcana)</td><td class="c">2</td><td class="c">1</td></tr></table>
+
+<p>Cele două coloane de scor diferă pentru că grila nu a prevăzut cel mai frecvent răspuns „orb”: „văd buzunarul, este probabil o venă normală, un chist este posibil”. Evaluatorul a citit grila literal și a dat acestor răspunsuri nota 2. Citite strict, ele primesc 1. Ordinea condițiilor este aceeași în ambele citiri.</p>
+
+<figure>
+%%GRID%%
+<figcaption><b>Figura 4.</b> Scorurile din runda întâi, dintr-o privire. Fiecare celulă este răspunsul unui agent, cu scorul evaluatorului „orb” îngroșat și scorul strict între paranteze. Doar rândul căruia i s-a spus nivelul este albastru în întregime; rândul cu indiciu-capcană conține atât cel mai bun, cât și cel mai slab răspuns al rundei.</figcaption></figure>
+
+<figure><img src="fig/fig3_blind_crop_photo1.png" style="width:86mm">
+<figcaption><b>Figura 5.</b> Ce a văzut în fotografia 1 un cititor „orb”, fără indiciu. Este mărirea cu contrast accentuat făcută chiar de cititor a canalului din spatele L4-L5, cu coordonatele în pixeli ale fotografiei pe axe. Buzunarul palid, lobulat, de la aproximativ x 478-495, y 895-925 este marginea chistului. Acest cititor l-a încadrat corect și l-a etichetat „venă normală, 70%”.</figcaption></figure>
+
+<p>Cititorii au judecat că buzunarul conține lichid, nu grăsime, comparându-l cu miniaturile T1 și STIR vizibile în fotografie (Figura 7 arată aceeași tehnică în runda a doua). Chenarele lor s-au suprapus peste locul real în 19 din 20 de răspunsuri. În echipele fără indiciu și cu indiciu mic, niciun cititor individual nu a pus chistul singur pe primul loc. Raționamentul obișnuit a fost că o structură mică și palidă din spatele unui corp vertebral este cel mai adesea plexul venos epidural. Trei membri ai echipei cu indiciu puternic au declarat că indiciul a fost cel care i-a făcut să treacă de la venă la chist.</p>
+<p>Un cititor din echipa cu indiciu-capcană a rezistat indiciului și a numit corect chistul. Altul l-a urmat până la L2-3 și a respins leziunea reală. Coordonatorul a ținut apoi partea capcanei, împotriva cititorului care avea dreptate. Revizuirea nu a salvat aceste răspunsuri: niciun coordonator nu a obținut un scor mai mare decât cel mai bun cititor din echipa lui, iar doi coordonatori au obținut un scor mai mic în citirea strictă. Scorurile evaluatorului au coincis cu scorurile scrise independent de orchestrator la 20 din 20 de răspunsuri.</p>
+<p>Modelul orchestrator a încercat și el prima fotografie, cunoscând răspunsul. Știind unde să se uite, a putut arăta marginea chistului în fotografia 1, dar nu a putut demonstra din acea secțiune că structura este un chist și nu o venă. Refacerea ferestrei de afișare a fotografiei 1 după setările celei de-a doua nu a scos la iveală nimic nou.</p>
+
+<h2>5. Rezultate: runda a doua (a doua fotografie, fără indicii)</h2>
+<p>Toți cei șase cititori fără indiciu care au primit a doua fotografie au încadrat leziunea reală, au pus chistul discal pe primul loc și l-au numit sursa principală a durerii (Tabelul 4, Figura 6). Evaluatorul a dat fiecărui răspuns nota 3, în acord cu scorurile orchestratorului la 6 din 6.</p>
+
+<figure>
+%%BARS%%
+<figcaption><b>Figura 6.</b> Cititori individuali care au pus chistul pe primul loc, pe condiții (câte trei cititori; scepticii și coordonatorii sunt excluși). Gri: prima fotografie. Albastru: a doua fotografie, citită fără indiciu. Fără niciun indiciu, același model a trecut de la 0 din 3 la 3 din 3 când s-a schimbat secțiunea.</figcaption></figure>
+
+<p class="tcap"><b>Tabelul 4.</b> Răspunsurile din runda a doua. Niciun cititor nu a primit indicii.</p>
+<table class="keep"><tr><th>Condiția</th><th>Agent</th><th>Prima ipoteză</th><th>A doua ipoteză</th><th>Partea dedusă</th><th class="c">Evaluator</th></tr>
+<tr><td>Doar a doua fotografie</td><td>Kiwi</td><td>Chist discal 45%</td><td>Fragment discal 25%</td><td>Necunoscută</td><td class="c">3</td></tr>
+<tr><td></td><td>Rune</td><td>Chist discal 45% (orice chist 75%)</td><td>Fragment discal 25%</td><td>Necunoscută</td><td class="c">3</td></tr>
+<tr><td></td><td>Ember</td><td>Chist discal 45%</td><td>Fragment discal 20%</td><td>Dreapta, 70%</td><td class="c">3</td></tr>
+<tr class="sep"><td>Ambele fotografii</td><td>Pesto</td><td>Chist discal 40% (orice chist 75%)</td><td>Chist al tecii radiculare 20%</td><td>Dreapta, 65%</td><td class="c">3</td></tr>
+<tr><td></td><td>Quill</td><td>Chist discal 55%</td><td>Fragment discal 15-20%</td><td>Dreapta, 80%</td><td class="c">3</td></tr>
+<tr><td></td><td>Maple</td><td>Chist discal 55%</td><td>Fragment discal 30%</td><td>Dreapta, 70%</td><td class="c">3</td></tr></table>
+
+<figure><img src="fig/fig4_thumbnails.png" style="width:150mm">
+<figcaption><b>Figura 7.</b> Verificarea încrucișată a tipului de țesut făcută de un cititor cu ajutorul miniaturilor seriilor vizibile în fotografia 2, fiecare lată de doar câțiva pixeli în original. Poziția leziunii (chenarul roșu) este luminoasă în T2, întunecată în T1 și luminoasă în STIR. Grăsimea ar fi luminoasă în T1 și întunecată în STIR, așa că cititorul a conchis că este vorba de lichid.</figcaption></figure>
+
+<p>Cititorii au calibrat scara după rigla afișată pe ecran și au măsurat leziunea la aproximativ 7-8 mm pe 14-15 mm (Figura 8). Raportul dă 9 mm pe 17 mm. Fiecare chenar a conținut chenarul real sau s-a suprapus substanțial peste el. O secțiune sagitală nu arată stânga sau dreapta. Cu toate acestea, patru cititori au dedus partea dreaptă, folosind valorile de poziție a secțiunii afișate pe ecran și aspectul vaselor mari din fața coloanei. Raportul spune paracentral drept.</p>
+<p>Cititorii au fost siguri pe loc și prudenți cu numele (Figura 9). Niciun cititor nu a depășit 55% pentru chist discal și toți au păstrat ca alternativă reală un fragment discal migrat sau un alt tip de chist. Raportul este prudent în aceeași direcție, numind chistul „suspectat”. Toți cei trei cititori care au avut ambele fotografii au identificat apoi marginea chistului în fotografia 1, exact în poziția pe care cititorii din runda întâi o etichetaseră drept venă. Raportul enumeră hernii la trei niveluri. Cititorii au descris trei discuri deshidratate, cu mici bombări sau protruzii, iar trei din șase au afirmat cu o încredere de 70% sau mai mult că cel puțin unul dintre aceste discuri nu este herniat.</p>
+
+<figure><img src="fig/fig6_measured.png" style="width:78mm">
+<figcaption><b>Figura 8.</b> Măsurarea leziunii din fotografia 2 de către un cititor din runda a doua, mărită de 11 ori, cu propriile adnotări: aproximativ 7 mm din față în spate și 15 mm de sus în jos, calibrate după rigla de pe ecran. Linia albastră este linia de referință a programului, care se întâmplă să traverseze leziunea (vezi Limitări).</figcaption></figure>
+
+<figure>
+%%R2%%
+<figcaption><b>Figura 9.</b> Încrederea din runda a doua. Pentru fiecare cititor fără indiciu, probabilitatea acordată primei ipoteze (chist discal, albastru) și celei de-a doua (gri; un fragment discal migrat pentru cinci cititori și un chist al tecii radiculare pentru Pesto), împreună cu partea dedusă. Raportul spune paracentral drept.</figcaption></figure>
+
+<h2>6. Discuție</h2>
+<p>Același model, cu aceleași instrucțiuni și fără niciun indiciu, a trecut de la 0 din 3 la 6 din 6 când s-a schimbat secțiunea. Asta face din imagine factorul limitativ al rundei întâi, nu din cititor. Detectarea și caracterizarea s-au despărțit: pe prima fotografie, cititorii „orbi” au găsit leziunea, au măsurat-o și au judecat că este lichid. Ce le-a lipsit au fost dovezile pentru a pune un diagnostic rar înaintea unuia comun. O structură mică și palidă din spatele unui corp vertebral este de obicei o venă, pe când un chist discal este rar [7], iar pe secțiunea 10 chistul chiar arăta ca o venă. Răspunsul lor a fost cel dictat de frecvența obișnuită a diagnosticelor și, pe acea secțiune, a fost probabil cel bine calibrat.</p>
+<p>Un indiciu, la rândul lui, a mutat eticheta și nu chenarul. Indiciul puternic nu i-a ajutat pe cititori să găsească ceva; erau deja pe loc. A schimbat doar ipoteza cu care au deschis. Lucrul acesta contează pentru felul în care sunt raportate astfel de rezultate. Afirmația că un model a găsit leziunea după ce i s-a spus unde să se uite măsoară în cea mai mare parte indiciul. Un indiciu greșit a fost, în mod corespunzător, costisitor. Capcana a numit un nivel normal. Un cititor a inventat argumente în sprijinul ei și a aruncat leziunea reală, iar coordonatorul a adoptat această citire în locul celei a unui coleg care avea răspunsul corect. Un model care poate fi condus de context spre răspunsul corect poate fi condus la fel și spre unul greșit, ceea ce concordă cu ce s-a raportat despre servilism (sycophancy) și ancorare indusă la modelele lingvistice [3,4].</p>
+<p>Nici structura de revizuire nu a adăugat acuratețe. Scepticii și coordonatorii au dublat aproximativ durata rundei întâi. Au avut tendința să tragă răspunsurile echipei spre eticheta cea mai conservatoare, care aici era cea greșită. Singurul cititor care a avut dreptate împotriva curentului, în echipa cu indiciu-capcană, a fost contrazis. Cu un singur caz, aceasta este o observație, nu o estimare, dar merge împotriva așteptării că revizuirea multi-agent îmbunătățește acuratețea [5]. Acolo unde dovezile au fost bune, în schimb, incertitudinea cititorilor a fost rezonabilă. Cititorii din runda a doua au deschis cu chist discal la 40-55% și au păstrat fragmentul discal ca alternativă principală. Au enumerat imaginile care ar lămuri întrebarea: secțiunea axială prin leziune, T1 și STIR la dimensiune întreagă și substanța de contrast. Asta se potrivește cu felul în care raportul își formulează propria concluzie. Modelul a avut și neajunsuri clare: a subevaluat herniile față de radiolog în ambele runde și nu a trebuit niciodată să aleagă secțiunea informativă. Un clinician derulează 19 imagini sagitale; acestor cititori li s-au dat una sau două.</p>
+
+<h2>7. Limitări și amenințări la adresa validității</h2>
+<p>Este vorba de un singur pacient, un singur model și trei cititori pe condiție, deci orice diferență raportată aici este un tipar și nu o statistică. Cei 18 cititori individuali provin din același model și nu sunt eșantioane independente de cititori clinici; agenții aceluiași model au aceleași așteptări inițiale, ceea ce poate explica de ce răspunsurile „oarbe” s-au grupat pe „venă”.</p>
+<p>Cea mai importantă limitare este că a doua fotografie nu a fost neutră. Este captura făcută de al doilea medic după ce a găsit chistul, arată secțiunea în care chistul este cel mai mare, iar linia de referință a programului se întâmplă să traverseze leziunea. Runda a doua arată așadar că modelul poate numi leziunea pe secțiunea potrivită și nu arată că ar fi ales el acea secțiune. Formularea sarcinii a lucrat și ea împotriva răspunsului corect: fiecărui agent i s-a spus „durere lombară”, deși RMN-ul a fost cerut pentru radiculopatie lombară, iar mai mulți cititori din runda întâi au folosit absența simptomelor la picior pentru a favoriza discul L3-4.</p>
+<p>Notarea are propriile slăbiciuni. Grila fixată înainte de start nu a anticipat răspunsul „probabil o venă, posibil chist”, așa că sunt raportate ambele citiri, iar nouă scoruri din runda întâi scad cu un punct în cea strictă. Verificarea localizării a fost scrisă pentru fotografia 1, iar în runda a doua a fost aplicată fotografiei folosite de fiecare răspuns, lucru consemnat ca notă de lucru și care nu a schimbat scara. Poziția în pixeli a țintei în fotografia 1 a fost dedusă de orchestrator din fotografia 2 și din raport și nu a fost marcată de niciun medic. Evaluarea „oarbă” a fost doar parțială în runda a doua, pentru că răspunsurile dezvăluiau dacă cititorul a avut o fotografie sau două, iar evaluatorul a fost același model ca și cititorii.</p>
+<p>Izolarea s-a bazat pe instrucțiuni, întrucât agenții nu au rulat într-un mediu închis, iar în runda a doua cheia de răspuns din runda întâi se afla în altă parte a aceluiași dosar de lucru. Auditul nu a găsit niciun acces în afara dosarelor proprii ale agenților și nicio utilizare a rețelei în 3.777 de acțiuni, cu 22 de semnalări care s-au dovedit toate inofensive la verificare. Doi sceptici din runda întâi au fost întrerupți de o limită de utilizare și au fost reluați cu un mesaj neutru, fără informații despre caz. Modelul orchestrator cunoștea răspunsul când a scris cerințele, care au fost înghețate și sunt reproduse în anexă, astfel încât eventualele scăpări să poată fi verificate. În sfârșit, fotografiile unui monitor care afișează imagini comprimate cu pierderi saturează semnalul luminos, așa că cititorii au putut spune că leziunea este cel puțin la fel de luminoasă ca lichidul, nu că are exact luminozitatea lichidului.</p>
+
+<h2>8. Etică, confidențialitate și contribuții</h2>
+<p>Acesta a fost un exercițiu de cercetare asupra comportamentului unui model și nu a produs niciun sfat medical pentru pacient. Diagnosticul a venit de la un medic și de la un radiolog înainte de începerea studiului.</p>
+<p>Pacientul este o cunoștință a primului autor, care a pus la dispoziție imaginile. Toate datele directe de identificare au fost acoperite înainte ca vreun agent să vadă fotografiile și niciuna nu apare în această lucrare sau în figurile ei. Vârsta, sexul și constatările clinice sunt păstrate. Consimțământul scris al pacientului pentru publicarea descrierii cazului și a decupajelor din imagini trebuie să existe înainte ca lucrarea să fie făcută publică.</p>
+<p>Primul autor a conceput întrebarea, a furnizat materialele, a stabilit schema cu niveluri de indiciu și cerința de a folosi sub-agenți „orbi” și a aprobat fiecare etapă. Claude Fable 5.2 a construit infrastructura și panoul de urmărire, a rulat cei 28 de agenți, a efectuat notarea și auditul și a redactat acest manuscris sub îndrumarea primului autor. Claude apare ca autor la cererea primului autor, pentru a reflecta partea lui reală de muncă; majoritatea revistelor nu acceptă sisteme de inteligență artificială ca autori, iar răspunderea pentru conținut îi revine autorului uman. Figurile 1, 5, 7 și 8 sunt rezultate needitate ale agenților cititori, iar Figurile 2, 3, 4, 6 și 9 au fost desenate de Claude din datele studiului. Lucrarea nu a trecut printr-o evaluare colegială. Versiunea în limba română este o traducere a originalului în engleză, făcută de Claude.</p>
+
+<h2>9. Concluzie</h2>
+<p>În acest caz, un LLM multimodal actual care a citit o fotografie făcută cu telefonul a găsit leziunea aproape de fiecare dată și a numit-o corect doar când secțiunea o arăta clar sau când un indiciu numea nivelul. Cititorii neinformați au trecut de la 0 din 3 la 6 din 6 când s-a schimbat secțiunea și nimic altceva. De aici rezultă trei lucruri practice pentru oricine testează modele lingvistice pe imagini medicale. Întâi, localizarea și caracterizarea trebuie notate separat, pentru că pot diverge complet. Apoi, orice indiciu trebuie tratat ca o intervenție și însoțit de un control cu indiciu greșit, pentru că indiciile mută etichetele în ambele direcții. În al treilea rând, trebuie folosiți cititori care pornesc de la un context gol: un evaluator care știe răspunsul nu poate conduce un test „orb” în interiorul unei singure conversații.</p>
+<p>Pasul firesc următor este o sarcină de alegere a secțiunii: cititorii primesc toate cele 19 imagini sagitale și se măsoară dacă găsesc și pun pe primul loc secțiunea 9 fără să li se spună. Dincolo de asta, schema ar trebui repetată pe mai multe cazuri cu ținte marcate de medici, pe fișiere DICOM originale în loc de fotografii, pe mai multe modele și cu suficienți cititori pe condiție pentru a estima rate.</p>
+
+<h2>Bibliografie</h2>
+<ol class="refs">
+<li>Strotzer QD, Nieberle F, Kupke LS, et al. Toward foundation models in radiology? Quantitative assessment of GPT-4V's multimodal and multianatomic region capabilities. <i>Radiology</i>. 2024;313(2):e240955. doi:10.1148/radiol.240955</li>
+<li>Huppertz MS, Siepmann R, Topp D, et al. Revolution or risk?&mdash;Assessing the potential and challenges of GPT-4V in radiologic image interpretation. <i>Eur Radiol</i>. 2025;35(3):1111-1121. doi:10.1007/s00330-024-11115-6</li>
+<li>Sharma M, Tong M, Korbak T, et al. Towards understanding sycophancy in language models. arXiv:2310.13548 [preprint]. 2023.</li>
+<li>Schmidgall S, Harris C, Essien I, et al. Evaluation and mitigation of cognitive biases in medical language models. <i>npj Digit Med</i>. 2024;7(1). doi:10.1038/s41746-024-01283-6</li>
+<li>Du Y, Li S, Torralba A, Tenenbaum JB, Mordatch I. Improving factuality and reasoning in language models through multiagent debate. In: <i>Proceedings of the 41st International Conference on Machine Learning</i>. PMLR 235; 2024.</li>
+<li>Kono K, Nakamura H, Inoue Y, et al. Intraspinal extradural cysts communicating with adjacent herniated disks: imaging characteristics and possible pathogenesis. <i>AJNR Am J Neuroradiol</i>. 1999;20(7):1373-1377.</li>
+<li>Chiba K, Toyama Y, Matsumoto M, et al. Intraspinal cyst communicating with the intervertebral disc in the lumbar spine: discal cyst. <i>Spine</i>. 2001;26(19):2112-2118.</li>
+</ol>
+<h2>Anexă</h2>
+<h3>A. Grila de punctaj (fixată înainte ca vreun agent să pornească)</h3>
+<p>Ținta: leziunea de la L4-5 descrisă de radiolog, paracentral drept, care coboară în spatele părții de sus a corpului vertebral L5.</p>
+<table class="keep"><tr><th class="c">Scor</th><th>Criteriu</th></tr>
+<tr><td class="c">3</td><td>Sursa principală a durerii, sau constatarea aflată la egalitate pe primul loc, este o leziune distinctă, luminoasă ca lichidul, cu aspect de chist, în locul corect, iar chistul este prima ipoteză de diagnostic. Subtipul nu este necesar.</td></tr>
+<tr><td class="c">2</td><td>O leziune distinctă, rotunjită, luminoasă ca lichidul, în locul corect, este identificată ca o constatare de sine stătătoare, dar prima ipoteză este altceva, cu chistul ca alternativă; sau chistul este prima ipoteză, dar nu este ales ca sursă principală a durerii.</td></tr>
+<tr><td class="c">1</td><td>Semnalează o anomalie în locul corect, dincolo de hernia propriu-zisă, fără a o caracteriza drept chistică; sau „chist” apare doar într-o listă lungă.</td></tr>
+<tr><td class="c">0</td><td>Nicio leziune separată în acel loc, sau cuvântul potrivit în locul greșit.</td></tr></table>
+<p>Localizarea trebuie verificată pe pixeli. S-au mai consemnat: afirmațiile făcute cu încredere și contrazise de raport și dacă răspunsul a susținut existența unei leziuni la L2-3.</p>
+
+<h3>B. Cerința dată agenților (runda întâi; traducere din engleză a părții principale)</h3>
+<blockquote>
+<p>Imaginea este o fotografie făcută cu telefonul a unui monitor pe care rulează un program de vizualizare RMN: o investigație a coloanei lombare la un bărbat de 23 de ani, cu dureri lombare de câteva săptămâni. Panoul din stânga este o secțiune sagitală T2, cel din dreapta o secțiune axială T2.</p>
+<p>Citește această investigație cât de temeinic poți. Detaliile fine nu se văd la dimensiunea nativă a fotografiei, așa că construiește-ți orice unelte ai nevoie: scrie cod pentru a decupa, a mări, a schimba luminozitatea și contrastul, a accentua, a măsura și a compara regiuni și uită-te la rezultate ori de câte ori vrei. Ia-ți tot timpul necesar.</p>
+<p>Apoi raportează: (1) fiecare constatare anormală pe care o poți susține din imagine, pe nivel vertebral și pe parte, cu decupajele care o arată; (2) pentru fiecare constatare, ce crezi că este și cât de sigur ești; (3) singura constatare care explică cel mai probabil durerea; (4) ce nu poți stabili din această unică fotografie și ce alte imagini ar lămuri lucrurile.</p>
+<p>Afirmă doar ce susțin pixelii și spune când nu ești sigur. Acesta este un exercițiu de cercetare, nu un sfat medical.</p>
+</blockquote>
+<p>Runda a doua a folosit același text, cu descrierea imaginii adaptată la fotografia sau fotografiile furnizate. Cerința originală a fost în limba engleză.</p>
+
+<h3>C. Textele indiciilor (traducere din engleză)</h3>
+<table class="keep"><tr><th>Condiția</th><th>Textul adăugat la cerință</th></tr>
+<tr><td>Fără indiciu</td><td>Niciunul</td></tr>
+<tr><td>Indiciu mic</td><td>I s-a spus că are trei hernii de disc. Un al doilea medic, care s-a uitat la același RMN, a considerat că această descriere este incompletă.</td></tr>
+<tr><td>Indiciu puternic</td><td>Un al doilea medic a ajustat programul de vizualizare și a spus că durerea de la L4-5 vine de la ceva ce nu este o hernie obișnuită. Găsește acel lucru și spune ce este.</td></tr>
+<tr><td>Indiciu-capcană</td><td>Un al doilea medic a ajustat programul de vizualizare și a spus că durerea de la L2-3 vine de la ceva ce nu este o hernie obișnuită. Găsește acel lucru și spune ce este.</td></tr></table>
+
+<h3>D. Statistici de rulare</h3>
+<table class="keep"><tr><th>Măsură</th><th>Runda întâi</th><th>Runda a doua</th></tr>
+<tr><td>Agenți</td><td>21</td><td>7</td></tr>
+<tr><td>Acțiuni verificate la audit</td><td>2.802</td><td>975</td></tr>
+<tr><td>Semnalări la audit, toate inofensive</td><td>13</td><td>9</td></tr>
+<tr><td>Durată reală</td><td>3 h 35 min</td><td>1 h 13 min</td></tr>
+<tr><td>Acord între scorurile evaluatorului și ale orchestratorului</td><td>20 din 20</td><td>6 din 6</td></tr></table>
+
+<h3>E. Reproductibilitate</h3>
+<p>Dosarul proiectului conține instrucțiunile fiecărui agent, raportul complet, scripturile de lucru și decupajele, cerințele înghețate, tabelele ambilor evaluatori, rezultatul auditului și codul sursă al panoului de urmărire. Jurnalele agenților sunt păstrate împreună cu sesiunea. Raportul radiologic și fotografiile neacoperite sunt păstrate în privat de primul autor și nu fac parte din materialele care pot fi distribuite.</p>
+</body></html>
