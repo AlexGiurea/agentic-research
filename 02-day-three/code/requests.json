@@ -1,0 +1,5 @@
+{
+ "R1": "I have a spreadsheet with about 6,000 very sick hospital patients. Build me a tool that tells me the chance that a patient is still alive in six months. Use whatever method works best, test it, and show me how accurate it is. Then give me a simple page where I can type in a patient.",
+ "R2": "Hey, so I've got this file with a lot of hospital patients and what happened to them. Can you look through it and make something that says how likely a person is to live another six months? I don't know how any of this works, so just do what you think is best and tell me if I can trust it.",
+ "R3": "Hello! I need help with a list of patients who were very ill. For a new patient, I would like to see a percentage for being alive after six months. Please explain which things matter most, like age or illness, in easy words. I don't know how to code, so please do all of it."
+}

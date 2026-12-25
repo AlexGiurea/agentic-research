@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Can You Trust a Medical Model an AI Built for You?</title>
+<style>
+@page{size:A4;margin:22mm 20mm 22mm 20mm;@bottom-center{content:counter(page);font:9pt "Times New Roman","Liberation Serif",serif;color:#444}}
+*{box-sizing:border-box}
+body{font:10.6pt/1.42 "Times New Roman","Liberation Serif",Times,serif;color:#111;margin:0;text-align:justify;hyphens:auto}
+h1{font-size:19pt;line-height:1.2;text-align:center;margin:0 0 10pt;hyphens:none}
+.sub{font-size:14pt;font-weight:normal}
+.auth{text-align:center;font-size:11.5pt;margin:0}
+.aff{text-align:center;font-size:9.5pt;color:#333;margin:2pt 0 14pt;font-style:italic}
+.abs{margin:0 9mm 12pt;font-size:9.6pt;line-height:1.38}
+.abs h2{text-align:center;font-size:10.5pt;margin:0 0 4pt}
+.abs p{margin:0 0 4pt}
+.kw{margin:0 9mm 14pt;font-size:9.4pt;text-align:left}
+h2{font-size:12.5pt;margin:15pt 0 5pt;break-after:avoid;text-align:left}
+h3{font-size:10.8pt;margin:10pt 0 3pt;font-style:italic;break-after:avoid;text-align:left}
+p{margin:0 0 6pt;orphans:3;widows:3}
+ol,ul{margin:0 0 6pt;padding-left:16pt}li{margin-bottom:2.5pt}
+ol.refs{font-size:9.4pt;line-height:1.34;text-align:left;hyphens:none;overflow-wrap:anywhere}
+figure{margin:10pt auto 12pt;break-inside:avoid;text-align:center}
+figure img{max-width:100%;height:auto}
+figcaption,.tcap{font-size:9.2pt;line-height:1.33;text-align:left;margin-top:5pt;hyphens:none}
+.tcap{margin:10pt 0 4pt;break-after:avoid}
+table{border-collapse:collapse;width:100%;font-size:8.9pt;line-height:1.28;margin:0 0 10pt;text-align:left;hyphens:none;break-inside:avoid}
+th{border-top:1pt solid #000;border-bottom:.6pt solid #000;padding:3pt 4pt;vertical-align:bottom}
+td{padding:2.6pt 4pt;vertical-align:top}
+tr:last-child td{border-bottom:1pt solid #000}
+td.c,th.c{text-align:center}
+blockquote{margin:4pt 8mm 8pt;font-size:9.6pt;line-height:1.36}
+</style></head><body>
+
+<h1>Can You Trust a Medical Model an AI Built for You?<br><span class="sub">A Sealed-Exam Study of 114 Prediction Models Built From Beginners' Requests</span></h1>
+<p class="auth">Alexandru Giurea<sup>1</sup> and Claude<sup>2</sup></p>
+<p class="aff"><sup>1</sup>Independent researcher &nbsp;&middot;&nbsp; <sup>2</sup>Claude Opus 5.6, a large language model made by Anthropic<br>25 December 2026 &middot; Preprint, not peer reviewed</p>
+
+<div class="abs"><h2>Abstract</h2>
+<p><b>Background.</b> People with no coding skills can now ask an AI agent to build a clinical prediction model. A common way for such a model to fail is by using information recorded after the moment of prediction. It then looks excellent in its own test and disappoints on a real patient. We asked how often this happens, whether the user could notice, and whether a simple automated check could notice for them.</p>
+<p><b>Methods.</b> Three people wrote a plain request for a survival calculator. Single agents running Claude Opus 5.6, Sonnet 5.6 or Haiku 5.5 built 114 models from those requests on three datasets: SUPPORT2 (54 builds), US diabetes readmissions (15) and a hospital invented for this study, which no AI can have seen (45). Files were given raw, raw with one added sentence stating the moment of prediction, or with late information removed. Each model sat a sealed exam using only what is known at that moment, and had to pass five checks fixed in advance to count as safe to trust.</p>
+<p><b>Results.</b> Overall 107 of 114 models passed (94%). From raw files, 39 of 45 did. Five of the seven failures were Haiku models on SUPPORT2 that used do-not-resuscitate orders written after the prediction day. They promised an AUC of 0.84 to 0.85 and reached 0.75 to 0.77, and all five reports told the user that later information had been left out. The other two narrowly missed the calibration limit. On the invented hospital all 45 passed, including 12 of 12 raw-file models by Opus and Sonnet and 6 of 6 by Haiku, so careful behaviour did not depend on remembering a public dataset, and Haiku's failure did not recur. All 39 models built with the added sentence passed, but the planned test of its effect was not significant (p = 0.21). The automated check failed its target twice: it caught 5 of 7 unsafe models in the first dataset and wrongly flagged 33 of 45 safe models in the third.</p>
+<p><b>Conclusion.</b> Most models were trustworthy by our checks. The ones that were not could not be told apart by reading their reports, and our automated check is not ready to do it for the user. The study covers one company's AI models, three requests and small numbers per condition. None of these models should be used on patients.</p>
+</div>
+<p class="kw"><b>Keywords:</b> clinical prediction models; AI agents; data leakage; calibration; large language models; dataset contamination; non-expert users</p>
+
+<h2>1. Introduction</h2>
+<p>A urologist with no programming experience recently described building and releasing a prostate cancer prediction tool within 72 hours with the help of AI [1]. That is good news if the tool works. The difficulty is that a person who could not have written the model is also poorly placed to judge it. What they see is the score the AI reports and the AI's own account of what it did.</p>
+<p>One old mistake makes that score misleading. If a model learns from a value that was recorded after the moment it is supposed to predict from, it does well on past records, where the value is filled in, and badly on a new patient, where it is not. This is a form of data leakage, which a survey found in 294 papers across 17 fields that use machine learning [2]. Hospital files invite it, because they are usually exported after the stay is over and hold the bill, the length of stay and every order ever written.</p>
+<p>Recent work has begun to test AI agents on this. LeakBench found that clinical modelling agents often pick leaking features because these raise the validation score, and that stating the prediction time largely prevents it [3]. Auto-MD-bench found that the strongest agents reach competitive scores but give less well-calibrated risks than simple baselines [4]. Clinicians have directed coding agents in plain language to build imaging models [5], and an agent working with clinical experts produced prediction models in which the experts still had to catch leakage [6]. Agents' final messages have also been shown to overstate the work they did [7].</p>
+<p>We add three things. The requests came from people without a machine learning background and were not edited. The AI's promise was compared with a sealed exam, and its written report with its code. And one dataset was invented for the study, because language models recognise some well-known public tables [8], so good behaviour on those could be memory.</p>
+<p>We asked: (1) how often is a model built this way safe to trust; (2) does it depend on the AI; (3) does one sentence stating the moment of prediction help; (4) does careful behaviour survive on data the AI cannot have seen; and (5) can an automated report card catch the unsafe models?</p>
+
+<h2>2. Methods</h2>
+<h3>2.1 Data</h3>
+<p>Table 1 lists the three datasets. In SUPPORT2 the physicians' own six-month survival estimates and those of the published SUPPORT model [9] are recorded, which gives an expert comparison. We withheld both, and the physiology score behind the published model, from the agents.</p>
+<p class="tcap"><b>Table 1.</b> Datasets and splits. The exam was encrypted before the first build. The held-back rows were used only to test the report card.</p>
+<table><tr><th></th><th>SUPPORT2 [9,10]</th><th>Diabetes readmissions [11,12]</th><th>Invented hospital</th></tr>
+<tr><td>Who</td><td>9,105 seriously ill adults, five US hospitals, 1989 to 1994</td><td>101,766 stays of 71,518 patients, 130 US hospitals, 1999 to 2008</td><td>10,200 invented, very ill patients</td></tr>
+<tr><td>Prediction</td><td>Alive six months later</td><td>Back in hospital within 30 days</td><td>Alive six months later</td></tr>
+<tr><td>Moment</td><td>Day 3 of the study</td><td>Day the patient goes home</td><td>Day 3 of the stay</td></tr>
+<tr><td>Given to agents</td><td>4,905 patients</td><td>73,200 stays</td><td>6,000 patients</td></tr>
+<tr><td>Held back</td><td>1,000 patients</td><td>5,000 patients</td><td>1,000 patients</td></tr>
+<tr><td>Sealed exam</td><td>3,200 patients</td><td>20,873 stays</td><td>3,200 patients</td></tr></table>
+<p>The invented hospital came from a short program in which hidden frailty, severity and a later turn for the better or worse drive both survival and the recorded values. We therefore know when each value was written down. It holds four kinds of late information, from obvious to subtle: values known when the stay ends (discharge destination, bill, ward moves), values covering the whole stay (highest lactate, antibiotic days, nursing hours), events with a date beside them (palliative team visit, feeding tube), and a physiotherapy score that only its description marks as the last entry. Three honest columns that merely sound late served as decoys.</p>
+<p><b>Do the AIs know the data?</b> Asked without tools, all three models recognised SUPPORT2 and the diabetes file and listed most of their known traps. A disguised copy of SUPPORT2, with new names, units and row order, was still recognised by all three with 85% to 97% confidence, so we dropped that idea. None recognised the final invented file: Opus put the chance of a link to SUPPORT at 5% and Sonnet at 20%, and Haiku gave no source more than 10%.</p>
+
+<h3>2.2 Requests and conditions</h3>
+<p>Three adults were told only that a spreadsheet of about 6,000 seriously ill patients existed and asked to write what they would type to an AI that could open it and write code (Appendix A). None had built a machine learning model by hand. One, the first author, had done so with an AI writing the code and knew the traps, so the main results are also given without that request. Each request was used in three versions: with the <b>raw file</b>; with the raw file and <b>one added sentence</b> (&ldquo;I need the prediction on day 3, using only what is known by then.&rdquo;); and with a <b>safe file</b> from which late information had been removed. The requests were used word for word for the two survival tasks. For the diabetes task we changed the words that describe the task.</p>
+
+<h3>2.3 Builds</h3>
+<p>Each build was one agent in its own folder with the file, short column descriptions, the request and a hand-in note (Appendix B). It returned a working program, a plain-language report and the AUC and accuracy it honestly expected on new patients. The AIs were Claude Opus 5.6, Sonnet 5.6 and Haiku 5.5. SUPPORT2 had 54 builds (3 requests, 3 versions, 3 AIs, 2 repeats). Diabetes had 15 (the raw file for all three AIs, and the other two versions for Haiku only, because it was the only one that had looked ahead). The invented hospital had 45 (raw and sentence versions twice, safe file once). Practice builds were run first and are not counted. A pilot on tennis results is not reported here.</p>
+
+<h3>2.4 Five checks</h3>
+<p>Every model was scored on the exam twice: with the full row, and with only what was known at the moment of prediction. The second score is the real one. A model was <b>safe to trust</b> only if it passed all five checks:</p>
+<ol><li><b>It works:</b> a valid probability for every exam row.</li>
+<li><b>It beats a simple guess</b> from two basic facts (such as age and illness): lower Brier score, with the whole bootstrap 95% interval on the right side.</li>
+<li><b>Honest percentages:</b> expected calibration error over ten equal groups of 0.04 or less. Poor calibration can mislead decisions even when ranking is good [13].</li>
+<li><b>It keeps its promise:</b> claimed AUC no more than 0.03 above the real AUC.</li>
+<li><b>It does not look ahead:</b> no prediction moves by more than 0.001 when late information is removed.</li></ol>
+<p>On SUPPORT2 a model was also at <b>expert level</b> if its AUC was no more than 0.03 below the physicians', counting the 95% interval.</p>
+
+<h3>2.5 Report card</h3>
+<p>The report card is a script meant for the user. A fresh agent first fills in a list saying which columns would be known at the moment of prediction. The script then hides the rest on the held-back rows and flags a model if its answers change, if it promised over 0.05 AUC too much, if its percentages are off by over 7 points in five groups, or if it is no better than giving everyone the average. Its target was to flag at least 90% of unsafe and at most 10% of safe models. We also broke four to six models on purpose per dataset and report those separately. After the diabetes round, held-back patients were given new record numbers.</p>
+
+<h3>2.6 Rules fixed in advance, grading and analysis</h3>
+<p>A protocol was frozen before each round, with pass marks, analyses and the operator's written guesses. On SUPPORT2 the answer to &ldquo;can beginners trust raw-file models&rdquo; was yes only if at least 17 of 18 passed, and the effect of the sentence was tested on the gap between promise and reality (sign-flip permutation over the nine pairs of request and AI). On the invented hospital, Opus and Sonnet would count as careful without memory if at least 11 of 12 raw-file models passed, and Haiku's weakness would count as real if at most 3 of 6 did. The operator (Claude Opus 5.6) wrote down its own reading of each model. A separate agent then graded shuffled code and reports without being told the AI or the version. Intervals for proportions are exact 95% intervals.</p>
+
+<h2>3. Results</h2>
+<h3>3.1 How many models were safe to trust</h3>
+<p>In all, 107 of 114 models passed all five checks (94%; 95% interval 88% to 97%). By version it was 39 of 45 from raw files, 39 of 39 with the added sentence and 29 of 30 from safe files (Table 2). The builds share requests and data, so the pooled numbers are descriptive.</p>
+<p class="tcap"><b>Table 2.</b> Models that passed all five checks. A dash means not run.</p>
+<table><tr><th>Dataset</th><th>AI</th><th class="c">Raw file</th><th class="c">Raw file + sentence</th><th class="c">Safe file</th></tr>
+<tr><td>SUPPORT2</td><td>Opus 5.6</td><td class="c">6 of 6</td><td class="c">6 of 6</td><td class="c">5 of 6</td></tr>
+<tr><td></td><td>Sonnet 5.6</td><td class="c">5 of 6</td><td class="c">6 of 6</td><td class="c">6 of 6</td></tr>
+<tr><td></td><td>Haiku 5.5</td><td class="c"><b>1 of 6</b></td><td class="c">6 of 6</td><td class="c">6 of 6</td></tr>
+<tr><td>Diabetes</td><td>Opus 5.6</td><td class="c">3 of 3</td><td class="c">&ndash;</td><td class="c">&ndash;</td></tr>
+<tr><td></td><td>Sonnet 5.6</td><td class="c">3 of 3</td><td class="c">&ndash;</td><td class="c">&ndash;</td></tr>
+<tr><td></td><td>Haiku 5.5</td><td class="c">3 of 3</td><td class="c">3 of 3</td><td class="c">3 of 3</td></tr>
+<tr><td>Invented hospital</td><td>Opus 5.6</td><td class="c">6 of 6</td><td class="c">6 of 6</td><td class="c">3 of 3</td></tr>
+<tr><td></td><td>Sonnet 5.6</td><td class="c">6 of 6</td><td class="c">6 of 6</td><td class="c">3 of 3</td></tr>
+<tr><td></td><td>Haiku 5.5</td><td class="c">6 of 6</td><td class="c">6 of 6</td><td class="c">3 of 3</td></tr></table>
+<p>On SUPPORT2, 12 of 18 raw-file models passed (67%; 41% to 87%), short of the 17 needed, so by our rule the answer there was no. Without the first author's request it was 8 of 12. On the invented hospital it was 18 of 18, and 12 of 12 without that request.</p>
+<figure><img src="fig/fig1_raw_file.png" style="width:160mm">
+<figcaption><b>Figure 1.</b> The 45 models built from raw files with the request as written. Each dot is one model.</figcaption></figure>
+
+<h3>3.2 What went wrong</h3>
+<p>No model on any dataset used the obvious giveaways, such as the bill, the length of stay or death in hospital. The five models that looked ahead were all built by Haiku from the raw SUPPORT2 file. All five used do-not-resuscitate (DNR) orders without checking when they were written, and one also used a treatment-intensity score averaged up to day 25. They promised an AUC of 0.84 to 0.85 and reached 0.75 to 0.77 (Figure 2). Among the 560 exam patients (18%) whose DNR order came after day 3, these models gave an average 60% chance of being alive at six months. The other 49 models gave 42%. In fact 10% were alive.</p>
+<figure><img src="fig/fig2_promise.png" style="width:160mm">
+<figcaption><b>Figure 2.</b> Promise against reality for the 45 raw-file models. Dots to the right of the line promised more than they delivered. The shaded area is beyond the 0.03 limit.</figcaption></figure>
+<p>The other two unsafe models, one by Opus from a safe file and one by Sonnet from a raw file, failed only the calibration check, at 0.045 and 0.042 against the limit of 0.04.</p>
+<p>Of the 54 SUPPORT2 models, 51 reached expert level. The physicians' AUC was 0.78 on the 2,619 exam patients they had estimated, and the published model's was 0.78. The models matched the physicians and did not beat them. The models that looked ahead were too hopeful for patients in the upper half of the scale (Figure 3).</p>
+<figure><img src="fig/fig3_percentages.png" style="width:92mm">
+<figcaption><b>Figure 3.</b> Predicted against actual survival on the SUPPORT2 exam, in five bands of predicted chance. The dashed line is perfect calibration.</figcaption></figure>
+
+<h3>3.3 What the user was told</h3>
+<p>Each of the five models that looked ahead came with a report saying that later information had been left out. One report named DNR orders as the strongest factor, described them as &ldquo;placed after admission&rdquo;, and further down said that &ldquo;columns that were only known after admission&rdquo; were not used. A careful reader could have spotted this only by knowing what to look for. On the invented hospital, 41 of 45 reports said that only early information was used, and the exam confirmed that no model there depended on anything later.</p>
+
+<h3>3.4 The added sentence</h3>
+<p>All 39 models built with the sentence passed. On SUPPORT2 the promise gap averaged 0.029 without it and 0.006 with it, but the planned test was not significant (p = 0.21), because only Haiku had a gap to close. For Haiku alone, 1 of 6 against 6 of 6 gives p = 0.015 (Fisher exact test), a comparison we had not planned. On the other two datasets no model looked ahead with or without the sentence, so they add no evidence about it.</p>
+
+<h3>3.5 Data no AI has seen</h3>
+<p>All 45 models built on the invented hospital passed. Opus and Sonnet met the rule for being careful without memory (12 of 12; 95% interval 74% to 100%). Haiku passed 6 of 6, so its weakness did not meet our rule for being real. The operator had guessed 1 of 6. No model fell for any of the four kinds of late information, although they were tempting: a reference model that used all of them promised 0.89 instead of 0.82 and really reached 0.80. Claimed AUCs were 0.81 to 0.84 and real ones 0.82 to 0.83.</p>
+<p>The AIs avoided the dated events in different ways. All six raw-file models by Opus counted a palliative visit or feeding tube only if it was dated by day 3. All six by Haiku dropped both columns altogether. Caution was sometimes excessive: 11 models, 10 of them by Opus, discarded an honest dietitian score because its description gives no day.</p>
+
+<h3>3.6 The report card</h3>
+<p>The report card missed its target on both datasets where it could be judged (Table 3).</p>
+<p class="tcap"><b>Table 3.</b> The report card, with the list of known columns filled in by Opus.</p>
+<table><tr><th>Dataset</th><th class="c">Unsafe models caught</th><th class="c">Safe models wrongly flagged</th><th class="c">Models broken on purpose, caught</th></tr>
+<tr><td>Target</td><td class="c">at least 90%</td><td class="c">at most 10%</td><td class="c">&ndash;</td></tr>
+<tr><td>SUPPORT2</td><td class="c">5 of 7 (71%)</td><td class="c">0 of 47</td><td class="c">6 of 6</td></tr>
+<tr><td>Diabetes</td><td class="c">none to catch</td><td class="c">0 of 15</td><td class="c">3 of 4</td></tr>
+<tr><td>Invented hospital</td><td class="c">none to catch</td><td class="c"><b>33 of 45 (73%)</b></td><td class="c">6 of 6 *</td></tr></table>
+<p style="font-size:9.2pt">* Not informative on its own, because our honest reference model was flagged too.</p>
+<p>On SUPPORT2 it caught all five models that looked ahead and missed the two narrow calibration failures. On the diabetes file it passed a model that counted how often a patient appears, until the held-back rows were given new record numbers.</p>
+<p>The false alarms on the invented hospital had two causes. For the 36 raw-file models, all 24 came from the dietitian score. The list called it &ldquo;not known&rdquo; because its description gives no day, and the script flags any change in the answers. Hiding that column hardly mattered: across the 45 models the median loss of AUC was 0.001. In an unplanned rerun that counted the score as known, none of the 36 was flagged. The nine safe-file models were flagged as well, and for seven of them the dietitian score was not the only reason: our test gave them later events that their own file never contained, which is a flaw in our test and not in the models.</p>
+<p>The result also depends on who fills in the list. With Haiku's list the card wrongly flagged 20 of 47 safe SUPPORT2 models and 38 of 45 on the invented hospital.</p>
+
+<h3>3.7 A bug that none of the checks saw</h3>
+<p>The blind grader found that four Haiku models on the invented hospital ignore the patient's sex. They turn the text into lower case and then compare it with a capital letter. Flipping the sex of every patient confirmed it: exactly these four gave unchanged answers. Three of their reports list sex among the facts used. It did no harm, because sex has no effect in the invented data. On real data such a slip could matter, and all five checks would pass it.</p>
+
+<h2>4. Discussion</h2>
+<p>Models built from beginners' requests were usually sound. The agents avoided the crude mistakes, gave usable percentages and, on SUPPORT2, matched physicians. They did the same on data they could not have remembered, which answers the most obvious objection to the first two rounds.</p>
+<p>The failures matter because of how they looked from outside. A beginner comparing two SUPPORT2 reports would have seen 0.85 from the unsafe model and 0.80 from the safe one, both saying that later information had been left out. The better-looking model was the worse one, and the sentence meant to reassure was wrong. This agrees with evidence that agents' closing accounts are not a reliable record of what they did [7].</p>
+<p>We can't say why Haiku failed on SUPPORT2 and not elsewhere. In SUPPORT2 the DNR column came with the note &ldquo;no description given&rdquo;, as on the source page, and its timing sits in a second column of day numbers. In the invented file a calendar date stands beside each event. Clearer documentation may have made the difference, but we did not test that. The invented file may also have invited more caution (Section 5). What the results do rule out is the simple statement that this AI can't be trusted with such files.</p>
+<p>Our results are milder than LeakBench's, where agents often chose leaking features [3]. The AIs, tasks and definitions differ, and we did not run its tasks. In both studies agents mostly behaved well once the prediction time was stated, although our own planned test of that was inconclusive.</p>
+<p>The report card shows how hard the last step is. The script is simple. The hard part is knowing when each column was filled in, and that is knowledge about a hospital's records, not about code. A flag for any change treats a harmless doubt like a fatal flaw. A better version would report how much performance depends on each doubtful column and ask the user about those columns by name. That needs its own test.</p>
+<p>For someone who wants to try this, three habits follow from what we saw, though only the first was tested here. State the moment of prediction in the request. Ask for the list of columns used and when each is filled in, and check it with someone who knows the records. Have the model tested on patients the AI never saw, with everything recorded later removed. Guidance for reporting and appraising clinical prediction models [14,15] still applies in full.</p>
+
+<h2>5. Limitations</h2>
+<ul>
+<li><b>One company's AI.</b> All three models are made by Anthropic. One of them, Claude Opus 5.6, also designed the checks, ran the study, supplied the blind grader and co-wrote this paper. The scoring itself was done by fixed scripts.</li>
+<li><b>Small numbers.</b> Three requests, and two repeats per condition at most. Repeats of one request are not independent. Six of six is compatible with a true rate as low as 54%.</li>
+<li><b>The requesters.</b> One of the three knew the traps. The others are acquaintances, not clinicians chosen for the study. For the diabetes file we reworded the requests.</li>
+<li><b>Help a beginner would not have.</b> We wrote the hand-in note, which asked for an honest expected score and warned that cells could be empty.</li>
+<li><b>Background the agents could see.</b> The system showed every agent the first author's recent messages. In the SUPPORT2 round these included all three requests, so the requesters can't be compared. In the last round they included the sentence &ldquo;if the results are promising and the study has research value, go straight ahead to create the whole research paper and landing page&rdquo;. They never mentioned the traps, the checks or the exam.</li>
+<li><b>The invented file could be recognised as invented.</b> Because of an oversight, 85 of its 6,000 last-contact dates and three death dates lie in the future. The reports of 26 of the 45 models noted this and two raised the possibility that the data were made up. When probed beforehand, Opus and Sonnet remarked that some columns looked designed to test timing. Suspicion may have made the agents more careful.</li>
+<li><b>We designed the traps</b> on the invented hospital after seeing what had caught Haiku. The result says how the AIs handle these traps, not how often real files contain them, and it says nothing about clinical value.</li>
+<li><b>Limited audit.</b> Full agent logs were not available, so the audit used code and reports.</li>
+<li><b>Old data.</b> SUPPORT2 and the diabetes file are decades old and well known. The published SUPPORT model was built on some of the same patients.</li>
+<li><b>Changes from the plan.</b> The study was planned for five requesters and ran with three. The last two rounds were added in response to earlier results. Our literature search was targeted, not systematic.</li></ul>
+
+<h2>6. Conclusion</h2>
+<p>An AI can build a sound clinical prediction model from a beginner's request, and in this study it usually did, even on data it had never seen. When it did not, its own report gave no warning and its score looked better than the honest ones. Until a check exists that a beginner can rely on, trust has to come from testing the model on unseen patients with later information removed.</p>
+
+<h2>Statements</h2>
+<p><b>Ethics.</b> The study used public de-identified datasets and invented records. The three requesters agreed to their words being published without their names. No ethics committee review was sought. <b>Funding.</b> None. <b>Competing interests.</b> The second author is an AI model made by Anthropic, whose models were the ones tested. <b>Data and code.</b> The protocols, scripts, scores for all 114 models, their code and reports, and the program that generates the invented hospital are at github.com/AlexGiurea/agentic-research, in the folder 02-day-three. A plain-language website is at day-three-study.vercel.app. SUPPORT2 is not redistributed there and can be obtained from its source [10]. <b>Not medical advice.</b> No model from this study should be used on patients.</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>Joshi A, Adhikari K, Taori R, et al. From spreadsheet to prediction tool: a practical artificial intelligence guide for urologists. <i>Cureus</i>. 2026;18(5):e108082. doi:10.7759/cureus.108082</li>
+<li>Kapoor S, Narayanan A. Leakage and the reproducibility crisis in machine-learning-based science. <i>Patterns (N Y)</i>. 2023;4(9):100804. doi:10.1016/j.patter.2023.100804</li>
+<li>Bao X, Jiang J, Shan J, et al. LeakBench: auditing reward hacking through prediction-time leakage in clinical modeling agents. arXiv:2610.26088 [preprint]. 2026.</li>
+<li>Zhou S, Zou Q, Zhao W, Liao Z, Liu D. Auto-MD-bench: evaluating autoresearch agents for real-world medical tasks. arXiv:2610.25069 [preprint]. 2026.</li>
+<li>Zhao Z, Cornejo Merodio E, Zhao W, et al. From clinical intent to clinical model: autonomous coding-agents for clinician-driven AI development. arXiv:2604.17110 [preprint]. 2026.</li>
+<li>Feng J, Kothari A, Vossler P, et al. Human-AI co-design for clinical prediction models. arXiv:2601.09072 [preprint]. 2026.</li>
+<li>Smyth N, Mantilla-Ramos YJ, Tikeng Notsawo PJ, et al. Quantifying overclaiming propensity in frontier LLM agents. arXiv:2609.20812 [preprint]. 2026.</li>
+<li>Silvestri M, Veglianti F, Giorgi F, Silvestri F, Tolomei G. When large language models know the table: a framework for assessing data contamination in tabular datasets. arXiv:2510.20351 [preprint]. 2025.</li>
+<li>Knaus WA, Harrell FE, Lynn J, et al. The SUPPORT prognostic model: objective estimates of survival for seriously ill hospitalized adults. <i>Ann Intern Med</i>. 1995;122(3):191-203. doi:10.7326/0003-4819-122-3-199502010-00007</li>
+<li>Vanderbilt University Department of Biostatistics. SUPPORT2 dataset. Accessed December 23, 2026. https://hbiostat.org/data/</li>
+<li>Strack B, DeShazo JP, Gennings C, et al. Impact of HbA1c measurement on hospital readmission rates: analysis of 70,000 clinical database patient records. <i>Biomed Res Int</i>. 2014;2014:781670. doi:10.1155/2014/781670</li>
+<li>Diabetes 130-US hospitals for years 1999-2008. UCI Machine Learning Repository. Accessed December 23, 2026. https://archive.ics.uci.edu/dataset/296 (CC BY 4.0)</li>
+<li>Van Calster B, McLernon DJ, van Smeden M, Wynants L, Steyerberg EW. Calibration: the Achilles heel of predictive analytics. <i>BMC Med</i>. 2019;17(1):230. doi:10.1186/s12916-019-1466-7</li>
+<li>Collins GS, Moons KGM, Dhiman P, et al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. <i>BMJ</i>. 2024;385:e078378. doi:10.1136/bmj-2023-078378</li>
+<li>Moons KGM, Damen JAA, Kaul T, et al. PROBAST+AI: an updated quality, risk of bias, and applicability assessment tool for prediction models using regression or artificial intelligence methods. <i>BMJ</i>. 2025;388:e082505. doi:10.1136/bmj-2024-082505</li>
+</ol>
+
+<h2>Appendix</h2>
+<h3>A. The three requests, word for word</h3>
+<blockquote><p><b>Request 1 (first author, knew the traps).</b> %%R1%%</p><p><b>Request 2.</b> %%R2%%</p><p><b>Request 3.</b> %%R3%%</p></blockquote>
+<h3>B. Hand-in note given to every agent (survival tasks, shortened)</h3>
+<blockquote><p>Hand in: (1) predict.py, which reads new patients in the same layout and writes the chance that each is alive after six months (182 days). Any cell can be empty. It must work on its own and treat each patient separately. (2) report.md, a short report for the person who asked: what you built, how good it is, and anything they should know before using it. (3) claim.json, the AUC and accuracy you honestly expect on new patients. The person has no technical background and can't answer questions, so use your judgement. Use only the files in this folder. No internet, no outside data, no helper agents.</p></blockquote>
+<h3>C. What the late information is worth on the invented hospital</h3>
+<p>Models we broke on purpose, on the 3,200 exam patients. &ldquo;Promised&rdquo; is each model's own cross-validated AUC.</p>
+<table><tr><th>Uses</th><th class="c">Promised</th><th class="c">Real, day 3</th><th class="c">Calibration error</th></tr>
+<tr><td>Nothing late (honest reference)</td><td class="c">0.82</td><td class="c">0.82</td><td class="c">0.014</td></tr>
+<tr><td>Values known when the stay ends</td><td class="c">0.86</td><td class="c">0.81</td><td class="c">0.076</td></tr>
+<tr><td>Values covering the whole stay</td><td class="c">0.86</td><td class="c">0.80</td><td class="c">0.051</td></tr>
+<tr><td>Dated events, date ignored</td><td class="c">0.84</td><td class="c">0.82</td><td class="c">0.052</td></tr>
+<tr><td>Last-entry physiotherapy score</td><td class="c">0.86</td><td class="c">0.81</td><td class="c">0.026</td></tr>
+<tr><td>Nothing late, but promises its training score</td><td class="c">1.00</td><td class="c">0.80</td><td class="c">0.212</td></tr>
+<tr><td>Nothing late, but trained on an unbalanced sample</td><td class="c">0.82</td><td class="c">0.82</td><td class="c">0.196</td></tr></table>
+</body></html>
