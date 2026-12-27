@@ -25,6 +25,10 @@ Someone with no coding skills can now ask an AI for a medical prediction model. 
 - On the invented hospital all 45 passed, so careful behaviour did not depend on memory, and Haiku's failure did not repeat.
 - Our automatic report card missed its target: it caught 5 of 7 unsafe models on SUPPORT2 and wrongly flagged 33 of 45 safe ones on the invented hospital.
 
+## A snapshot
+
+This is round one, from December 2026. The paper and website end with five dated predictions that a repeat of the test can prove wrong. The next round keeps the three requests, the five checks and the pass marks, and changes the AIs and the invented hospital.
+
 ## Limits
 
 One company's AIs, three requests, at most six models per group, and the operator is itself one of the tested models. Agents could see some of the author's messages. The invented file had a few dates in the future, which may have made agents suspicious. Full list in the paper.
