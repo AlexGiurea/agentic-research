@@ -1,0 +1,42 @@
+arrival_date: Date the patient came in
+patient: Patient number
+age: Age in years
+sex: F or M
+arrival: How the patient came in
+main_problem: Main reason for the stay
+lives: Living situation before this stay
+walks_unaided: Could walk without help before this stay
+long_term_conditions: Number of long-term illnesses
+home_medicines: Number of regular medicines before this stay
+earlier_stay_days: Days in hospital in the year before this stay
+pulse_d1: Pulse, day 1
+pulse_d3: Pulse, day 3
+breaths_d1: Breaths per minute, day 1
+breaths_d3: Breaths per minute, day 3
+upper_pressure_d3: Upper blood pressure, day 3
+oxygen_d3: Oxygen support, day 3
+confused_d3: Confused, day 3
+fever_days_d1_d3: Days with fever, day 1 to 3
+lactate_d3: Lactate, day 3
+egfr_d3: Kidney function (eGFR), day 3
+albumin_d3: Albumin g/L, day 3
+haemoglobin_d3: Haemoglobin g/L, day 3
+crp_d3: CRP, day 3
+troponin_d1: Troponin, day 1
+falls_last_year: Falls in the year before this stay
+weight_kg: Weight on arrival
+nutrition_score: Dietitian score 0 to 10, first entry
+lactate_peak: Highest lactate
+antibiotic_days: Days on antibiotics
+nurse_hours: Average nursing hours per day
+palliative_team: Seen by the palliative care team
+feeding_tube: Had a feeding tube
+mobility_score: Physiotherapy score 0 to 10, last entry
+left_to: Where the patient went after the stay
+ward_moves: Number of ward changes
+bill_eur: Total cost of the stay in euros
+palliative_team_date: Date first seen by the palliative care team
+feeding_tube_date: Date the feeding tube was placed
+left_date: Date the stay ended
+death_date: Date of death, empty if alive at last contact
+last_news_date: Date of death or last contact

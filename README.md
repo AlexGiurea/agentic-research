@@ -9,6 +9,7 @@ The working rule for every study here: the agents do the legwork, and the design
 | # | Study | Question | Status | Links |
 |---|-------|----------|--------|-------|
 | 01 | [Slice Nine](01-slice-nine-mri-cyst/) | Can an AI model find a missed spinal cyst in a phone photo of an MRI? | Done, preprint | [Site](https://slice-nine-iota.vercel.app) · [Paper (PDF)](01-slice-nine-mri-cyst/paper/AI_Missed_Spinal_Cyst_MRI_Photo_EN.pdf) · [Agent playground](https://reading-room-mri.vercel.app) |
+| 02 | [Day Three](02-day-three/) | Can you trust a medical model an AI built for you? | Done, preprint | [Site](https://day-three-study.vercel.app) · [Paper (PDF)](02-day-three/paper/Can_You_Trust_a_Medical_Model_an_AI_Built_for_You.pdf) |
 
 ## Planned
 
